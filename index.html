@@ -1,0 +1,263 @@
+--- a/index.html
++++ b/index.html
+@@ -0,0 +1,260 @@
++<!DOCTYPE html>
++<html lang="en" class="scroll-smooth">
++<head>
++  <meta charset="UTF-8" />
++  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
++  <title>Saksham Jha — Portfolio</title>
++  <script src="https://cdn.tailwindcss.com"></script>
++  <link rel="preconnect" href="https://fonts.googleapis.com">
++  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
++  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
++  <script>/* see JS diff */</script>
++  <style>/* see CSS diff */</style>
++</head>
++<body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
++
++  <!-- Navigation -->
++  <header class="fixed top-0 inset-x-0 z-40 glass-nav border-b border-zinc-800/80">
++    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
++      <a href="#top" class="font-serif text-xl font-bold tracking-tight text-white flex items-center gap-2">
++        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span>
++        Saksham Jha
++      </a>
++      <nav class="hidden md:flex items-center gap-8 text-sm text-zinc-400">
++        <a href="#about" class="hover:text-white transition-colors">About</a>
++        <a href="#projects" class="hover:text-white transition-colors">Projects</a>
++        <a href="#credentials" class="hover:text-white transition-colors">Credentials</a>
++        <a href="#contact" class="hover:text-white transition-colors">Contact</a>
++      </nav>
++      <a href="#contact" class="text-xs font-mono uppercase tracking-wider px-4 py-2 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/20 transition-all">
++        Get in Touch
++      </a>
++    </div>
++  </header>
++
++  <!-- Hero Section -->
++  <main id="top" class="pt-32 pb-20 px-6">
++    <section class="max-w-6xl mx-auto py-12 md:py-20">
++      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-xs font-mono text-zinc-400 mb-6">
++        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
++        B.Tech Computer Science & Engineering · K.R. Mangalam University
++      </div>
++      <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-white leading-[1.1] max-w-4xl">
++        Building clean interfaces, full-stack web apps, and algorithmic solutions.
++      </h1>
++      <p class="mt-6 text-lg md:text-xl text-zinc-400 max-w-2xl leading-relaxed">
++        Hi, I’m <span class="text-zinc-100 font-medium">Saksham Jha</span>—a Computer Science Engineering undergraduate passionate about modern frontend architecture, interactive web experiences, and problem-solving through code.
++      </p>
++      <div class="mt-10 flex flex-wrap items-center gap-4">
++        <a href="#projects" class="px-6 py-3 rounded-lg bg-emerald-500 text-zinc-950 font-semibold text-sm hover:bg-emerald-400 transition-colors">
++          Explore Projects
++        </a>
++        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-200 font-medium text-sm hover:border-zinc-700 hover:bg-zinc-800/70 transition-all">
++          GitHub Profile ↗
++        </a>
++      </div>
++    </section>
++
++    <!-- About & Tech Stack -->
++    <section id="about" class="max-w-6xl mx-auto py-16 border-t border-zinc-800/80">
++      <div class="grid md:grid-cols-12 gap-12 items-start">
++        <div class="md:col-span-5">
++          <p class="text-xs font-mono uppercase tracking-widest text-emerald-400 mb-2">01 / Profile</p>
++          <h2 class="font-serif text-3xl font-bold text-white">Academic & Engineering Focus</h2>
++        </div>
++        <div class="md:col-span-7 space-y-6 text-zinc-400 leading-relaxed">
++          <p>
++            Currently pursuing my <strong class="text-zinc-200">B.Tech in Computer Science Engineering</strong> at <strong class="text-zinc-200">K.R. Mangalam University</strong> (Roll No. 2601410048), I combine foundational coursework in Data Structures, Algorithms, Engineering Mathematics, and Physics with hands-on web development and hackathon prototyping.
++          </p>
++          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2">
++            <div class="p-3.5 rounded-xl bg-surface border border-zinc-800/90">
++              <div class="text-xs font-mono text-zinc-500 mb-1">Frontend</div>
++              <div class="text-sm font-medium text-zinc-200">HTML5, CSS3, Tailwind, JS</div>
++            </div>
++            <div class="p-3.5 rounded-xl bg-surface border border-zinc-800/90">
++              <div class="text-xs font-mono text-zinc-500 mb-1">Core CS</div>
++              <div class="text-sm font-medium text-zinc-200">C/C++, Python, Algorithms</div>
++            </div>
++            <div class="p-3.5 rounded-xl bg-surface border border-zinc-800/90">
++              <div class="text-xs font-mono text-zinc-500 mb-1">Design & Tools</div>
++              <div class="text-sm font-medium text-zinc-200">Figma, Git, GitHub, Vercel</div>
++            </div>
++          </div>
++        </div>
++      </div>
++    </section>
++
++    <!-- Projects Section -->
++    <section id="projects" class="max-w-6xl mx-auto py-16 border-t border-zinc-800/80">
++      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
++        <div>
++          <p class="text-xs font-mono uppercase tracking-widest text-emerald-400 mb-2">02 / Selected Work</p>
++          <h2 class="font-serif text-3xl font-bold text-white">Featured Projects</h2>
++        </div>
++        <p class="text-sm text-zinc-400">Click any project card for architecture details & live links.</p>
++      </div>
++
++      <div class="grid md:grid-cols-3 gap-6">
++        <!-- Project 1 -->
++        <article onclick="openProjectModal('ecommerce')" class="group cursor-pointer rounded-2xl bg-surface border border-zinc-800/90 p-6 hover:border-emerald-500/40 hover:bg-surfaceHover transition-all card-glow flex flex-col justify-between">
++          <div>
++            <div class="flex items-center justify-between text-xs font-mono text-zinc-500 mb-4">
++              <span>WEB APPLICATION</span>
++              <span class="text-emerald-400 group-hover:translate-x-0.5 transition-transform">Details ↗</span>
++            </div>
++            <h3 class="text-xl font-semibold text-white mb-2 group-hover:text-emerald-300 transition-colors">
++              Multi-Category E-Commerce Storefront
++            </h3>
++            <p class="text-sm text-zinc-400 leading-relaxed mb-6">
++              Premium fashion and sportswear e-commerce platform priced in Euros featuring dynamic product modals, jersey collections, and interactive checkout flows.
++            </p>
++          </div>
++          <div class="flex flex-wrap gap-2">
++            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-zinc-900 text-zinc-300 border border-zinc-800">HTML/CSS</span>
++            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-zinc-900 text-zinc-300 border border-zinc-800">JavaScript</span>
++            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-zinc-900 text-zinc-300 border border-zinc-800">UI/UX</span>
++          </div>
++        </article>
++
++        <!-- Project 2 -->
++        <article onclick="openProjectModal('hackathon')" class="group cursor-pointer rounded-2xl bg-surface border border-zinc-800/90 p-6 hover:border-emerald-500/40 hover:bg-surfaceHover transition-all card-glow flex flex-col justify-between">
++          <div>
++            <div class="flex items-center justify-between text-xs font-mono text-zinc-500 mb-4">
++              <span>HACKATHON · TEAM BUILD JUST PUSH</span>
++              <span class="text-emerald-400 group-hover:translate-x-0.5 transition-transform">Details ↗</span>
++            </div>
++            <h3 class="text-xl font-semibold text-white mb-2 group-hover:text-emerald-300 transition-colors">
++              AARAMBHATHON Prototype
++            </h3>
++            <p class="text-sm text-zinc-400 leading-relaxed mb-6">
++              Rapid-prototyped engineering solution built with Team Build Just Push at K.R. Mangalam University’s flagship hackathon event.
++            </p>
++          </div>
++          <div class="flex flex-wrap gap-2">
++            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-zinc-900 text-zinc-300 border border-zinc-800">Rapid Prototyping</span>
++            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-zinc-900 text-zinc-300 border border-zinc-800">Git</span>
++          </div>
++        </article>
++
++        <!-- Project 3 -->
++        <article onclick="openProjectModal('interactive')" class="group cursor-pointer rounded-2xl bg-surface border border-zinc-800/90 p-6 hover:border-emerald-500/40 hover:bg-surfaceHover transition-all card-glow flex flex-col justify-between">
++          <div>
++            <div class="flex items-center justify-between text-xs font-mono text-zinc-500 mb-4">
++              <span>INTERACTIVE EXPERIENCE</span>
++              <span class="text-emerald-400 group-hover:translate-x-0.5 transition-transform">Details ↗</span>
++            </div>
++            <h3 class="text-xl font-semibold text-white mb-2 group-hover:text-emerald-300 transition-colors">
++              Interactive 3D Memory Showcase
++            </h3>
++            <p class="text-sm text-zinc-400 leading-relaxed mb-6">
++              Custom responsive web experience combining curated media galleries, video playback, and interactive 3D animations.
++            </p>
++          </div>
++          <div class="flex flex-wrap gap-2">
++            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-zinc-900 text-zinc-300 border border-zinc-800">3D Animation</span>
++            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-zinc-900 text-zinc-300 border border-zinc-800">DOM API</span>
++          </div>
++        </article>
++      </div>
++    </section>
++
++    <!-- Credentials & Certificates -->
++    <section id="credentials" class="max-w-6xl mx-auto py-16 border-t border-zinc-800/80">
++      <div class="mb-10">
++        <p class="text-xs font-mono uppercase tracking-widest text-emerald-400 mb-2">03 / Milestones</p>
++        <h2 class="font-serif text-3xl font-bold text-white">Credentials & Activities</h2>
++      </div>
++      <div class="grid sm:grid-cols-2 gap-4">
++        <div class="p-5 rounded-xl bg-surface border border-zinc-800/90 flex items-center justify-between gap-4">
++          <div>
++            <h3 class="font-medium text-white">AARAMBHATHON Participant</h3>
++            <p class="text-xs text-zinc-400 mt-1">K.R. Mangalam University · Team Build Just Push</p>
++          </div>
++          <button onclick="previewCertificate('AARAMBHATHON Hackathon Participation Certificate')" class="shrink-0 text-xs font-mono px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-700 text-zinc-300 hover:text-white hover:border-emerald-500/50 transition-colors">
++            Preview
++          </button>
++        </div>
++        <div class="p-5 rounded-xl bg-surface border border-zinc-800/90 flex items-center justify-between gap-4">
++          <div>
++            <h3 class="font-medium text-white">B.Tech CSE Undergraduate</h3>
++            <p class="text-xs text-zinc-400 mt-1">School of Engineering & Technology · KRMU</p>
++          </div>
++          <button onclick="previewCertificate('Academic Enrollment & Coursework Record')" class="shrink-0 text-xs font-mono px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-700 text-zinc-300 hover:text-white hover:border-emerald-500/50 transition-colors">
++            Preview
++          </button>
++        </div>
++      </div>
++    </section>
++
++    <!-- Contact Section -->
++    <section id="contact" class="max-w-6xl mx-auto py-16 border-t border-zinc-800/80">
++      <div class="grid md:grid-cols-12 gap-12">
++        <div class="md:col-span-5">
++          <p class="text-xs font-mono uppercase tracking-widest text-emerald-400 mb-2">04 / Contact</p>
++          <h2 class="font-serif text-3xl font-bold text-white mb-4">Let’s Connect</h2>
++          <p class="text-sm text-zinc-400 leading-relaxed mb-6">
++            Open to software engineering internships, hackathon collaborations, and frontend web projects.
++          </p>
++          <div class="space-y-3 text-sm">
++            <div class="flex items-center gap-3">
++              <span class="text-zinc-500 font-mono text-xs w-16">EMAIL</span>
++              <button onclick="copyEmail()" class="text-zinc-200 hover:text-emerald-400 transition-colors font-mono text-xs flex items-center gap-2">
++                <span id="email-text">saksham.jha@example.com</span>
++                <span id="copy-badge" class="px-2 py-0.5 rounded bg-zinc-800 text-zinc-400 text-[10px]">Copy</span>
++              </button>
++            </div>
++            <div class="flex items-center gap-3">
++              <span class="text-zinc-500 font-mono text-xs w-16">GITHUB</span>
++              <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="text-zinc-200 hover:text-emerald-400 transition-colors font-mono text-xs">
++                github.com/sakshamjha ↗
++              </a>
++            </div>
++          </div>
++        </div>
++
++        <form onsubmit="handleContactSubmit(event)" class="md:col-span-7 space-y-4 bg-surface p-6 rounded-2xl border border-zinc-800/90">
++          <div class="grid sm:grid-cols-2 gap-4">
++            <div>
++              <label class="block text-xs font-mono text-zinc-400 mb-1.5">Name</label>
++              <input type="text" required placeholder="Your name" class="w-full px-3.5 py-2.5 rounded-lg bg-zinc-950 border border-zinc-800 text-sm text-white focus:outline-none focus:border-emerald-500" />
++            </div>
++            <div>
++              <label class="block text-xs font-mono text-zinc-400 mb-1.5">Email</label>
++              <input type="email" required placeholder="you@domain.com" class="w-full px-3.5 py-2.5 rounded-lg bg-zinc-950 border border-zinc-800 text-sm text-white focus:outline-none focus:border-emerald-500" />
++            </div>
++          </div>
++          <div>
++            <label class="block text-xs font-mono text-zinc-400 mb-1.5">Message</label>
++            <textarea rows="4" required placeholder="Tell me about your project or opportunity..." class="w-full px-3.5 py-2.5 rounded-lg bg-zinc-950 border border-zinc-800 text-sm text-white focus:outline-none focus:border-emerald-500"></textarea>
++          </div>
++          <div class="flex items-center justify-between">
++            <span id="form-status" class="text-xs font-mono text-emerald-400"></span>
++            <button type="submit" class="px-5 py-2.5 rounded-lg bg-emerald-500 text-zinc-950 font-semibold text-sm hover:bg-emerald-400 transition-colors">
++              Send Message
++            </button>
++          </div>
++        </form>
++      </div>
++    </section>
++  </main>
++
++  <!-- Footer -->
++  <footer class="border-t border-zinc-800/80 py-8 px-6 text-center text-xs font-mono text-zinc-500">
++    © 2026 Saksham Jha · Built with HTML, Tailwind CSS & Vanilla JavaScript
++  </footer>
++
++  <!-- Modal -->
++  <div id="modal-backdrop" onclick="closeModal()" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
++    <div onclick="event.stopPropagation()" class="w-full max-w-lg rounded-2xl bg-surface border border-zinc-800 p-6 shadow-2xl">
++      <div class="flex items-start justify-between gap-4 mb-4">
++        <h3 id="modal-title" class="font-serif text-2xl font-bold text-white"></h3>
++        <button onclick="closeModal()" class="text-zinc-400 hover:text-white text-sm font-mono px-2 py-1 rounded bg-zinc-900">ESC</button>
++      </div>
++      <p id="modal-body" class="text-sm text-zinc-300 leading-relaxed mb-6"></p>
++      <div id="modal-actions" class="flex justify-end gap-3"></div>
++    </div>
++  </div>
++
++  <script>/* see JS diff */</script>
++</body>
++</html>
