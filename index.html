@@ -1,263 +1,290 @@
---- a/index.html
-+++ b/index.html
-@@ -0,0 +1,260 @@
-+<!DOCTYPE html>
-+<html lang="en" class="scroll-smooth">
-+<head>
-+  <meta charset="UTF-8" />
-+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-+  <title>Saksham Jha — Portfolio</title>
-+  <script src="https://cdn.tailwindcss.com"></script>
-+  <link rel="preconnect" href="https://fonts.googleapis.com">
-+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-+  <script>/* see JS diff */</script>
-+  <style>/* see CSS diff */</style>
-+</head>
-+<body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
-+
-+  <!-- Navigation -->
-+  <header class="fixed top-0 inset-x-0 z-40 glass-nav border-b border-zinc-800/80">
-+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-+      <a href="#top" class="font-serif text-xl font-bold tracking-tight text-white flex items-center gap-2">
-+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span>
-+        Saksham Jha
-+      </a>
-+      <nav class="hidden md:flex items-center gap-8 text-sm text-zinc-400">
-+        <a href="#about" class="hover:text-white transition-colors">About</a>
-+        <a href="#projects" class="hover:text-white transition-colors">Projects</a>
-+        <a href="#credentials" class="hover:text-white transition-colors">Credentials</a>
-+        <a href="#contact" class="hover:text-white transition-colors">Contact</a>
-+      </nav>
-+      <a href="#contact" class="text-xs font-mono uppercase tracking-wider px-4 py-2 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/20 transition-all">
-+        Get in Touch
-+      </a>
-+    </div>
-+  </header>
-+
-+  <!-- Hero Section -->
-+  <main id="top" class="pt-32 pb-20 px-6">
-+    <section class="max-w-6xl mx-auto py-12 md:py-20">
-+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-xs font-mono text-zinc-400 mb-6">
-+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-+        B.Tech Computer Science & Engineering · K.R. Mangalam University
-+      </div>
-+      <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-white leading-[1.1] max-w-4xl">
-+        Building clean interfaces, full-stack web apps, and algorithmic solutions.
-+      </h1>
-+      <p class="mt-6 text-lg md:text-xl text-zinc-400 max-w-2xl leading-relaxed">
-+        Hi, I’m <span class="text-zinc-100 font-medium">Saksham Jha</span>—a Computer Science Engineering undergraduate passionate about modern frontend architecture, interactive web experiences, and problem-solving through code.
-+      </p>
-+      <div class="mt-10 flex flex-wrap items-center gap-4">
-+        <a href="#projects" class="px-6 py-3 rounded-lg bg-emerald-500 text-zinc-950 font-semibold text-sm hover:bg-emerald-400 transition-colors">
-+          Explore Projects
-+        </a>
-+        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-200 font-medium text-sm hover:border-zinc-700 hover:bg-zinc-800/70 transition-all">
-+          GitHub Profile ↗
-+        </a>
-+      </div>
-+    </section>
-+
-+    <!-- About & Tech Stack -->
-+    <section id="about" class="max-w-6xl mx-auto py-16 border-t border-zinc-800/80">
-+      <div class="grid md:grid-cols-12 gap-12 items-start">
-+        <div class="md:col-span-5">
-+          <p class="text-xs font-mono uppercase tracking-widest text-emerald-400 mb-2">01 / Profile</p>
-+          <h2 class="font-serif text-3xl font-bold text-white">Academic & Engineering Focus</h2>
-+        </div>
-+        <div class="md:col-span-7 space-y-6 text-zinc-400 leading-relaxed">
-+          <p>
-+            Currently pursuing my <strong class="text-zinc-200">B.Tech in Computer Science Engineering</strong> at <strong class="text-zinc-200">K.R. Mangalam University</strong> (Roll No. 2601410048), I combine foundational coursework in Data Structures, Algorithms, Engineering Mathematics, and Physics with hands-on web development and hackathon prototyping.
-+          </p>
-+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2">
-+            <div class="p-3.5 rounded-xl bg-surface border border-zinc-800/90">
-+              <div class="text-xs font-mono text-zinc-500 mb-1">Frontend</div>
-+              <div class="text-sm font-medium text-zinc-200">HTML5, CSS3, Tailwind, JS</div>
-+            </div>
-+            <div class="p-3.5 rounded-xl bg-surface border border-zinc-800/90">
-+              <div class="text-xs font-mono text-zinc-500 mb-1">Core CS</div>
-+              <div class="text-sm font-medium text-zinc-200">C/C++, Python, Algorithms</div>
-+            </div>
-+            <div class="p-3.5 rounded-xl bg-surface border border-zinc-800/90">
-+              <div class="text-xs font-mono text-zinc-500 mb-1">Design & Tools</div>
-+              <div class="text-sm font-medium text-zinc-200">Figma, Git, GitHub, Vercel</div>
-+            </div>
-+          </div>
-+        </div>
-+      </div>
-+    </section>
-+
-+    <!-- Projects Section -->
-+    <section id="projects" class="max-w-6xl mx-auto py-16 border-t border-zinc-800/80">
-+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
-+        <div>
-+          <p class="text-xs font-mono uppercase tracking-widest text-emerald-400 mb-2">02 / Selected Work</p>
-+          <h2 class="font-serif text-3xl font-bold text-white">Featured Projects</h2>
-+        </div>
-+        <p class="text-sm text-zinc-400">Click any project card for architecture details & live links.</p>
-+      </div>
-+
-+      <div class="grid md:grid-cols-3 gap-6">
-+        <!-- Project 1 -->
-+        <article onclick="openProjectModal('ecommerce')" class="group cursor-pointer rounded-2xl bg-surface border border-zinc-800/90 p-6 hover:border-emerald-500/40 hover:bg-surfaceHover transition-all card-glow flex flex-col justify-between">
-+          <div>
-+            <div class="flex items-center justify-between text-xs font-mono text-zinc-500 mb-4">
-+              <span>WEB APPLICATION</span>
-+              <span class="text-emerald-400 group-hover:translate-x-0.5 transition-transform">Details ↗</span>
-+            </div>
-+            <h3 class="text-xl font-semibold text-white mb-2 group-hover:text-emerald-300 transition-colors">
-+              Multi-Category E-Commerce Storefront
-+            </h3>
-+            <p class="text-sm text-zinc-400 leading-relaxed mb-6">
-+              Premium fashion and sportswear e-commerce platform priced in Euros featuring dynamic product modals, jersey collections, and interactive checkout flows.
-+            </p>
-+          </div>
-+          <div class="flex flex-wrap gap-2">
-+            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-zinc-900 text-zinc-300 border border-zinc-800">HTML/CSS</span>
-+            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-zinc-900 text-zinc-300 border border-zinc-800">JavaScript</span>
-+            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-zinc-900 text-zinc-300 border border-zinc-800">UI/UX</span>
-+          </div>
-+        </article>
-+
-+        <!-- Project 2 -->
-+        <article onclick="openProjectModal('hackathon')" class="group cursor-pointer rounded-2xl bg-surface border border-zinc-800/90 p-6 hover:border-emerald-500/40 hover:bg-surfaceHover transition-all card-glow flex flex-col justify-between">
-+          <div>
-+            <div class="flex items-center justify-between text-xs font-mono text-zinc-500 mb-4">
-+              <span>HACKATHON · TEAM BUILD JUST PUSH</span>
-+              <span class="text-emerald-400 group-hover:translate-x-0.5 transition-transform">Details ↗</span>
-+            </div>
-+            <h3 class="text-xl font-semibold text-white mb-2 group-hover:text-emerald-300 transition-colors">
-+              AARAMBHATHON Prototype
-+            </h3>
-+            <p class="text-sm text-zinc-400 leading-relaxed mb-6">
-+              Rapid-prototyped engineering solution built with Team Build Just Push at K.R. Mangalam University’s flagship hackathon event.
-+            </p>
-+          </div>
-+          <div class="flex flex-wrap gap-2">
-+            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-zinc-900 text-zinc-300 border border-zinc-800">Rapid Prototyping</span>
-+            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-zinc-900 text-zinc-300 border border-zinc-800">Git</span>
-+          </div>
-+        </article>
-+
-+        <!-- Project 3 -->
-+        <article onclick="openProjectModal('interactive')" class="group cursor-pointer rounded-2xl bg-surface border border-zinc-800/90 p-6 hover:border-emerald-500/40 hover:bg-surfaceHover transition-all card-glow flex flex-col justify-between">
-+          <div>
-+            <div class="flex items-center justify-between text-xs font-mono text-zinc-500 mb-4">
-+              <span>INTERACTIVE EXPERIENCE</span>
-+              <span class="text-emerald-400 group-hover:translate-x-0.5 transition-transform">Details ↗</span>
-+            </div>
-+            <h3 class="text-xl font-semibold text-white mb-2 group-hover:text-emerald-300 transition-colors">
-+              Interactive 3D Memory Showcase
-+            </h3>
-+            <p class="text-sm text-zinc-400 leading-relaxed mb-6">
-+              Custom responsive web experience combining curated media galleries, video playback, and interactive 3D animations.
-+            </p>
-+          </div>
-+          <div class="flex flex-wrap gap-2">
-+            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-zinc-900 text-zinc-300 border border-zinc-800">3D Animation</span>
-+            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-zinc-900 text-zinc-300 border border-zinc-800">DOM API</span>
-+          </div>
-+        </article>
-+      </div>
-+    </section>
-+
-+    <!-- Credentials & Certificates -->
-+    <section id="credentials" class="max-w-6xl mx-auto py-16 border-t border-zinc-800/80">
-+      <div class="mb-10">
-+        <p class="text-xs font-mono uppercase tracking-widest text-emerald-400 mb-2">03 / Milestones</p>
-+        <h2 class="font-serif text-3xl font-bold text-white">Credentials & Activities</h2>
-+      </div>
-+      <div class="grid sm:grid-cols-2 gap-4">
-+        <div class="p-5 rounded-xl bg-surface border border-zinc-800/90 flex items-center justify-between gap-4">
-+          <div>
-+            <h3 class="font-medium text-white">AARAMBHATHON Participant</h3>
-+            <p class="text-xs text-zinc-400 mt-1">K.R. Mangalam University · Team Build Just Push</p>
-+          </div>
-+          <button onclick="previewCertificate('AARAMBHATHON Hackathon Participation Certificate')" class="shrink-0 text-xs font-mono px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-700 text-zinc-300 hover:text-white hover:border-emerald-500/50 transition-colors">
-+            Preview
-+          </button>
-+        </div>
-+        <div class="p-5 rounded-xl bg-surface border border-zinc-800/90 flex items-center justify-between gap-4">
-+          <div>
-+            <h3 class="font-medium text-white">B.Tech CSE Undergraduate</h3>
-+            <p class="text-xs text-zinc-400 mt-1">School of Engineering & Technology · KRMU</p>
-+          </div>
-+          <button onclick="previewCertificate('Academic Enrollment & Coursework Record')" class="shrink-0 text-xs font-mono px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-700 text-zinc-300 hover:text-white hover:border-emerald-500/50 transition-colors">
-+            Preview
-+          </button>
-+        </div>
-+      </div>
-+    </section>
-+
-+    <!-- Contact Section -->
-+    <section id="contact" class="max-w-6xl mx-auto py-16 border-t border-zinc-800/80">
-+      <div class="grid md:grid-cols-12 gap-12">
-+        <div class="md:col-span-5">
-+          <p class="text-xs font-mono uppercase tracking-widest text-emerald-400 mb-2">04 / Contact</p>
-+          <h2 class="font-serif text-3xl font-bold text-white mb-4">Let’s Connect</h2>
-+          <p class="text-sm text-zinc-400 leading-relaxed mb-6">
-+            Open to software engineering internships, hackathon collaborations, and frontend web projects.
-+          </p>
-+          <div class="space-y-3 text-sm">
-+            <div class="flex items-center gap-3">
-+              <span class="text-zinc-500 font-mono text-xs w-16">EMAIL</span>
-+              <button onclick="copyEmail()" class="text-zinc-200 hover:text-emerald-400 transition-colors font-mono text-xs flex items-center gap-2">
-+                <span id="email-text">saksham.jha@example.com</span>
-+                <span id="copy-badge" class="px-2 py-0.5 rounded bg-zinc-800 text-zinc-400 text-[10px]">Copy</span>
-+              </button>
-+            </div>
-+            <div class="flex items-center gap-3">
-+              <span class="text-zinc-500 font-mono text-xs w-16">GITHUB</span>
-+              <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="text-zinc-200 hover:text-emerald-400 transition-colors font-mono text-xs">
-+                github.com/sakshamjha ↗
-+              </a>
-+            </div>
-+          </div>
-+        </div>
-+
-+        <form onsubmit="handleContactSubmit(event)" class="md:col-span-7 space-y-4 bg-surface p-6 rounded-2xl border border-zinc-800/90">
-+          <div class="grid sm:grid-cols-2 gap-4">
-+            <div>
-+              <label class="block text-xs font-mono text-zinc-400 mb-1.5">Name</label>
-+              <input type="text" required placeholder="Your name" class="w-full px-3.5 py-2.5 rounded-lg bg-zinc-950 border border-zinc-800 text-sm text-white focus:outline-none focus:border-emerald-500" />
-+            </div>
-+            <div>
-+              <label class="block text-xs font-mono text-zinc-400 mb-1.5">Email</label>
-+              <input type="email" required placeholder="you@domain.com" class="w-full px-3.5 py-2.5 rounded-lg bg-zinc-950 border border-zinc-800 text-sm text-white focus:outline-none focus:border-emerald-500" />
-+            </div>
-+          </div>
-+          <div>
-+            <label class="block text-xs font-mono text-zinc-400 mb-1.5">Message</label>
-+            <textarea rows="4" required placeholder="Tell me about your project or opportunity..." class="w-full px-3.5 py-2.5 rounded-lg bg-zinc-950 border border-zinc-800 text-sm text-white focus:outline-none focus:border-emerald-500"></textarea>
-+          </div>
-+          <div class="flex items-center justify-between">
-+            <span id="form-status" class="text-xs font-mono text-emerald-400"></span>
-+            <button type="submit" class="px-5 py-2.5 rounded-lg bg-emerald-500 text-zinc-950 font-semibold text-sm hover:bg-emerald-400 transition-colors">
-+              Send Message
-+            </button>
-+          </div>
-+        </form>
-+      </div>
-+    </section>
-+  </main>
-+
-+  <!-- Footer -->
-+  <footer class="border-t border-zinc-800/80 py-8 px-6 text-center text-xs font-mono text-zinc-500">
-+    © 2026 Saksham Jha · Built with HTML, Tailwind CSS & Vanilla JavaScript
-+  </footer>
-+
-+  <!-- Modal -->
-+  <div id="modal-backdrop" onclick="closeModal()" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-+    <div onclick="event.stopPropagation()" class="w-full max-w-lg rounded-2xl bg-surface border border-zinc-800 p-6 shadow-2xl">
-+      <div class="flex items-start justify-between gap-4 mb-4">
-+        <h3 id="modal-title" class="font-serif text-2xl font-bold text-white"></h3>
-+        <button onclick="closeModal()" class="text-zinc-400 hover:text-white text-sm font-mono px-2 py-1 rounded bg-zinc-900">ESC</button>
-+      </div>
-+      <p id="modal-body" class="text-sm text-zinc-300 leading-relaxed mb-6"></p>
-+      <div id="modal-actions" class="flex justify-end gap-3"></div>
-+    </div>
-+  </div>
-+
-+  <script>/* see JS diff */</script>
-+</body>
-+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1020" />
+  <meta name="description" content="Portfolio of Saksham Jha, B.Tech CSE (Cyber Security) student at K.R. Mangalam, Gurgaon, Haryana." />
+  <title>Saksham Jha | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#home">saksham<span>jha.</span></a>
+      <button aria-expanded="false" aria-label="Toggle navigation" class="menu-btn" id="menuBtn">☰</button>
+      <nav aria-label="Main navigation" class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#journey">Journey</a>
+        <a href="#certificate">Certificate</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="nav-cta" href="#contact">Let's connect ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap hero" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow mono">Hello, world — welcome to my portfolio</div>
+        <h1>I'm <span class="gradient">Saksham Jha.</span><br />Exploring the world of Cyber Security.</h1>
+        <p>I'm currently pursuing a B.Tech in Computer Science and Engineering (Cyber Security) at K.R. Mangalam. I'm interested in technology, programming, and understanding how to build and protect digital systems.</p>
+        <div class="hero-actions">
+          <a class="button" href="#projects">Explore my work <span>↘</span></a>
+          <a class="button secondary" href="#about">More about me</a>
+          <a class="button secondary" href="#certificate">View my hackathon certificate ↓</a>
+        </div>
+        <div class="micro-note">Currently learning · Python · Linux · UI/UX · Computer Networks</div>
+      </div>
+
+      <div aria-label="Decorative profile illustration" class="visual">
+        <div class="orbit"></div>
+        <div class="profile-card">
+          <div class="avatar">
+            <svg aria-label="Abstract profile illustration" role="img" viewBox="0 0 240 190">
+              <defs>
+                <linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
+                  <stop stop-color="#b5a7ff"></stop>
+                  <stop offset="1" stop-color="#72e2c2"></stop>
+                </linearGradient>
+              </defs>
+              <circle cx="120" cy="72" fill="url(#g)" opacity=".95" r="42"></circle>
+              <path d="M43 183c4-47 31-72 77-72s73 25 77 72" fill="url(#g)" opacity=".72"></path>
+              <circle cx="183" cy="36" fill="#f4d58b" r="8"></circle>
+              <circle cx="48" cy="58" fill="#fff" opacity=".8" r="5"></circle>
+              <path d="M30 147l15-10m145-74 13-8" opacity=".5" stroke="#fff" stroke-linecap="round" stroke-width="2"></path>
+            </svg>
+          </div>
+          <h3>Saksham Jha</h3>
+          <p>B.Tech CSE · Cyber Security</p>
+          <div class="status"><i></i> Open to learning &amp; opportunities</div>
+        </div>
+        <div class="float-tag tag-one">✦ Curious by nature</div>
+        <div class="float-tag tag-two">⌘ Learning by building</div>
+      </div>
+    </div>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <div class="mono">01 / A little introduction</div>
+            <h2>About me</h2>
+          </div>
+          <p>A quick snapshot of who I am, what interests me, and the direction I'm growing in.</p>
+        </div>
+        <div class="about-grid reveal">
+          <div class="about-quote">
+            <div class="quote-mark">“</div>
+            <blockquote>Stay curious. Keep building. Get a little better every day.</blockquote>
+            <small>My approach to learning</small>
+          </div>
+          <div class="about-copy">
+            <p>Hi! I'm <strong style="color:var(--text)">Saksham Jha</strong>, a B.Tech Computer Science and Engineering student specializing in Cyber Security at K.R. Mangalam.</p>
+            <p>I'm building my foundation in computer science and cyber security through coursework, hands-on practice, and personal projects. I'm eager to keep learning and develop solutions to real-world problems.</p>
+            <p><strong style="color:var(--text)">Based in:</strong> Gurgaon, Haryana, India.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <div class="mono">02 / What I'm exploring</div>
+            <h2>Skills &amp; interests</h2>
+          </div>
+          <p>These are learning areas, not claims of professional expertise. Update the list as you gain experience.</p>
+        </div>
+        <div class="skills-grid reveal">
+          <article class="skill-card">
+            <div class="skill-icon">⌘</div>
+            <h3>Programming</h3>
+            <p>Learning to write clear code and solve problems with logic.</p>
+            <div class="chips">
+              <span class="chip">Python</span>
+              <span class="chip">Problem solving</span>
+            </div>
+          </article>
+          <article class="skill-card">
+            <div class="skill-icon">▤</div>
+            <h3>Systems &amp; tools</h3>
+            <p>Exploring operating systems, command-line tools, and how computers connect.</p>
+            <div class="chips">
+              <span class="chip">Linux</span>
+              <span class="chip">Computer Networks</span>
+            </div>
+          </article>
+          <article class="skill-card">
+            <div class="skill-icon">✳</div>
+            <h3>Design thinking</h3>
+            <p>Learning to make digital experiences clear, useful, and easy to navigate.</p>
+            <div class="chips">
+              <span class="chip">UI/UX</span>
+              <span class="chip">User experience</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <div class="mono">03 / Things I've made</div>
+            <h2>Featured projects</h2>
+          </div>
+          <p>My project showcase will grow as I complete coursework, experiments, and hands-on cyber security projects.</p>
+        </div>
+        <div class="projects-grid reveal">
+          <article class="project">
+            <div class="project-art" style="background:linear-gradient(135deg,#8a403b,#d36a4c)"><span>F</span></div>
+            <div class="project-body">
+              <div class="project-type">E-commerce website · HTML + CSS</div>
+              <h3><a href="https://saksham-e-commerce.vercel.app" target="_blank" rel="noopener noreferrer">FASHIONISTA — Store UI ↗</a></h3>
+              <p>A responsive fashion storefront featuring product cards, categories, filters, a featured product section, and a newsletter form.</p>
+              <div class="project-foot">
+                <span>HTML5</span>
+                <span>CSS3</span>
+                <span>Flexbox &amp; Grid</span>
+                <span><a href="https://saksham-e-commerce.vercel.app" target="_blank" rel="noopener noreferrer">Open project ↗</a></span>
+              </div>
+            </div>
+          </article>
+          <article class="project">
+            <div class="project-art"><span>⌨</span></div>
+            <div class="project-body">
+              <div class="project-type">Coming soon</div>
+              <h3>Cyber Security Projects</h3>
+              <p>Hands-on projects and practical experiments will be featured here as I build my skills.</p>
+              <div class="project-foot">
+                <span>Cyber Security</span>
+                <span>Learning</span>
+              </div>
+            </div>
+          </article>
+          <article class="project">
+            <div class="project-art" style="background:linear-gradient(135deg,#43345d,#17504e)"><span>✧</span></div>
+            <div class="project-body">
+              <div class="project-type">Coming soon</div>
+              <h3>Programming Projects</h3>
+              <p>Programming assignments and applications developed during my B.Tech journey will appear here.</p>
+              <div class="project-foot">
+                <span>Programming</span>
+                <span>Problem Solving</span>
+              </div>
+            </div>
+          </article>
+          <article class="project">
+            <div class="project-art" style="background:linear-gradient(135deg,#4c3a40,#233c59)"><span>◈</span></div>
+            <div class="project-body">
+              <div class="project-type">Coming soon</div>
+              <h3>Web &amp; Technology</h3>
+              <p>New experiments and useful digital builds will be added as I continue learning.</p>
+              <div class="project-foot">
+                <span>Technology</span>
+                <span>Practice</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="journey">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <div class="mono">04 / My path so far</div>
+            <h2>Education &amp; journey</h2>
+          </div>
+          <p>My current academic journey and future milestones.</p>
+        </div>
+        <div class="timeline reveal">
+          <article class="timeline-card">
+            <span class="timeline-dot"></span>
+            <div>
+              <div class="sub">2026 – 2030 · Currently pursuing</div>
+              <h3>B.Tech — Computer Science &amp; Engineering (Cyber Security)</h3>
+              <p>K.R. Mangalam, Gurgaon, Haryana. Focused on building a strong foundation in computing and cyber security.</p>
+            </div>
+          </article>
+          <article class="timeline-card">
+            <span class="timeline-dot" style="background:var(--yellow);box-shadow:0 0 15px #f4d58b77"></span>
+            <div>
+              <div class="sub">Next milestone</div>
+              <h3>Learning &amp; Practical Experience</h3>
+              <p>Working towards developing practical skills through coursework, projects, and continuous learning.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="certificate-section" id="certificate">
+      <div class="wrap">
+        <div class="section-head visible">
+          <div>
+            <div class="mono">05 / Recognition</div>
+            <h2>Achievements &amp; certifications</h2>
+          </div>
+          <p>Hackathon participation and milestones from my learning journey.</p>
+        </div>
+        <div class="projects-grid visible">
+          <article class="project certificate-card">
+            <div class="project-body">
+              <img alt="Aarambhathon 2.0 certificate of participation awarded to Saksham Jha" class="certificate-preview" decoding="async" loading="eager" src="assets/Aarambhathon_2_Certificate.jpg" />
+              <div class="project-type">Certificate of Participation · 19–20 November 2026</div>
+              <h3>AARAMBHATHON 2.0</h3>
+              <p><strong>Certificate preview:</strong> The certificate is displayed below in this section.</p>
+              <p>Participated in the exclusive hackathon for first-year students, organised by K.R. Mangalam University. The certificate recognises creativity, innovation, teamwork and problem-solving while developing innovative solutions.</p>
+              <div class="project-foot">
+                <span>K.R. Mangalam University</span>
+                <span>Hackathon</span>
+              </div>
+              <p style="margin-top:18px">
+                <a class="button" download="Saksham-Jha-Aarambhathon-2.0-Certificate.pdf" href="assets/Aarambhathon_2_Certificate.pdf" rel="noopener" target="_blank">View / Download Certificate ↗</a>
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="contact-panel reveal">
+          <div>
+            <div class="mono">06 / Say hello</div>
+            <h2>Have an idea?<br /><span class="gradient">Let's connect.</span></h2>
+            <p>I'm always interested in learning, collaborating, and meeting people who enjoy building things. You can reach me through the details here.</p>
+            <a class="button" href="mailto:saksham.ahj2007@gmail.com">Send me an email ↗</a>
+          </div>
+          <div class="contact-details">
+            <a class="contact-link" href="mailto:saksham.ahj2007@gmail.com"><span>Email</span><b>saksham.ahj2007@gmail.com ↗</b></a>
+            <a class="contact-link" href="https://www.linkedin.com/in/saksham-jha-b56880431/" rel="noopener noreferrer" target="_blank"><span>LinkedIn</span><b>saksham-jha-b56880431 ↗</b></a>
+            <a class="contact-link" href="https://github.com/sakshamahj2007-ux" rel="noopener noreferrer" target="_blank"><span>GitHub</span><b>sakshamahj2007-ux ↗</b></a>
+            <a class="contact-link" href="#home"><span>Location</span><b>Gurgaon, Haryana, India</b></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© <span id="year"></span> Saksham Jha. Made with curiosity.</span>
+      <a href="#home">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
