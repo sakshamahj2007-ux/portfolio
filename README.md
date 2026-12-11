@@ -1,75 +1,92 @@
-[github_portfolio_readme.md](https://github.com/user-attachments/files/36112970/github_portfolio_readme.md)
-# Saksham Jha — Personal Portfolio
+# saksham.ops — Personal Portfolio
 
-A modern, responsive personal portfolio website showcasing my journey as a **B.Tech Computer Science & Engineering (Cyber Security)** student at **K.R. Mangalam University**, along with my projects, technical interests, and hackathon achievements.
+A clean, modular personal portfolio for **Saksham Jha**, B.Tech Computer Science & Engineering (Cyber Security) undergraduate at K.R. Mangalam University, Gurgaon, Haryana.
 
----
-
-## Live Preview & Featured Projects
-
-* **FASHIONISTA — Store UI:** [saksham-e-commerce.vercel.app](https://saksham-e-commerce.vercel.app)  
-  *A responsive fashion storefront featuring product cards, categories, filters, a featured product section, and a newsletter form built with HTML5 & CSS3.*
-* **Build Just Push ARB:** [build-just-push-arb.onrender.com](https://build-just-push-arb.onrender.com/)  
-  *A deployed web application hosted on Render showcasing hands-on full-stack/web development work.*
+Built with zero heavy frameworks using semantic HTML5, modern CSS3, and vanilla JavaScript, the site showcases hands-on web applications, core technical skills, and an ongoing journey into systems and defensive security.
 
 ---
 
-## Sections Included
+## Featured Projects
 
-1. **Hero & Introduction:** Quick overview of my academic focus, current learning stack, and status.
-2. **About Me:** Personal approach to learning and background based in Gurgaon, Haryana, India.
-3. **Skills & Interests:** Current focus areas across Programming (`Python`), Systems & Tools (`Linux`, `Computer Networks`), and Design Thinking (`UI/UX`).
-4. **Featured Projects:** Interactive cards linking to live deployed projects alongside upcoming Cyber Security and Programming builds.
-5. **Education & Journey:** Academic timeline (`2026 – 2030`) and upcoming milestones.
-6. **Achievements & Certifications:** Participation certificate and details from **Aarambhathon 2.0** (K.R. Mangalam University).
-7. **Contact:** Direct links to Email, LinkedIn, and GitHub.
+### 1. LevelPage (AccessAble AI)
+* **Category:** Web & Apps · Hackathon Sprint Build
+* **Live Demo:** [build-just-push-arb.onrender.com](https://build-just-push-arb.onrender.com/)
+* **Source Code:** [github.com/sakshamahj2007-ux](https://github.com/sakshamahj2007-ux)
+* **Tech Stack:** `Python` · `Flask` · `PyMuPDF` · `Tesseract OCR` · `JavaScript`
+
+**Overview:**  
+Built during a 12-hour hackathon sprint to make dense academic PDFs and scanned handwritten notes accessible for neurodivergent readers. LevelPage pairs server-side document extraction and optical character recognition with real-time browser reading adaptations.
+
+**Key Highlights:**
+* Dual-language OCR pipeline supporting both English and Hindi scanned documents.
+* Real-time **Bionic Reading** and **OpenDyslexic** typography toggles without page reloads.
+* Client-side **Web Speech API** narration with adjustable reading speed controls.
 
 ---
 
-## Tech Stack
+### 2. FASHIONISTA — Store UI
+* **Category:** Web & Apps · Responsive E-Commerce Front-End
+* **Live Demo:** [saksham-e-commerce.vercel.app](https://saksham-e-commerce.vercel.app)
+* **Source Code:** [github.com/sakshamahj2007-ux](https://github.com/sakshamahj2007-ux)
+* **Tech Stack:** `HTML5` · `CSS3` · `Flexbox & Grid` · `Responsive UI`
 
-* **HTML5** — Semantic structure and accessibility
-* **CSS3** — Custom dark theme, CSS Grid, Flexbox, responsive design, and subtle animations
-* **JavaScript (Vanilla)** — Mobile navigation toggle, scroll-reveal animations, and dynamic footer year
-* **Google Fonts** — `Manrope` & `DM Mono`
+**Overview:**  
+A modern, responsive fashion storefront designed around clean visual merchandising, clear product hierarchy, and smooth browsing across desktop and mobile screens.
+
+**Key Highlights:**
+* Multi-column product catalog grid with clean card styling and pricing badges.
+* Structured category browsing layout paired with a dedicated featured collection showcase.
+* Mobile-first CSS Grid and Flexbox architecture with an interactive newsletter signup form.
+
+---
+
+## Portfolio Features & UX
+
+* **Full-Width Responsive Layout:** Edge-to-edge dark midnight-navy interface (`#0b1020`) accented with lavender (`#9d8cff`) and mint (`#74e0c1`), calibrated across desktop, tablet, and mobile screens.
+* **Interactive Hero & Bounded Motion:** Features `saksham.ops` live status indicators, a glowing mint beacon beside the hero name, an orbit profile card, and bounded cursor-reactive floating pills (`±22px`).
+* **Cursor Spotlight & Clean Pointer UX:** Tracks pointer position across cards and buttons for a subtle radial spotlight glow while keeping static text free of distracting I-beam selection cursors.
+* **Quick Jump Command Palette (`Ctrl + K` / `Cmd + K`):** Keyboard-accessible navigation dialog to jump to any section, inspect project modals, or copy the contact email in one step.
+* **Interactive Project Detail Modals:** Clicking any project card opens an accessible modal displaying full project context, key highlights, tech stack badges, and external links.
+* **Zig-Zag Education & Journey Timeline:** Visualizes academic progression (`2026 – 2030`) alongside upcoming practical security and systems milestones.
 
 ---
 
 ## Project Structure
 
 ```text
-├── index.html                              # Main portfolio webpage
-├── assets/
-│   ├── Aarambhathon_2_Certificate.jpg      # Certificate preview image
-│   └── Aarambhathon_2_Certificate.pdf      # Downloadable certificate PDF
-└── README.md                               # Repository documentation
+portfolio/
+├── index.html      # Semantic markup, sections, project modal, and Quick Jump dialog
+├── style.css       # Full-width layout, custom properties, glow effects, and responsive rules
+├── script.js       # Mobile nav, cursor spotlight, bounded float motion, modals, and Ctrl+K shortcut
+└── README.md       # Project documentation
 ```
 
-*(Note: Depending on your setup, custom styles and scripts are either embedded directly inside `index.html` or linked via `style.css` and `script.js`.)*
+---
+
+## Current Focus & Learning Roadmap
+
+* **Programming & Problem Solving:** Python scripting, JavaScript fundamentals, and Data Structures & Algorithms (Java).
+* **Systems & Networking:** Linux administration, command-line workflows, and TCP/IP network protocols.
+* **Cyber Security Fundamentals:** Defensive security concepts, system hardening, and hands-on lab environments.
 
 ---
 
-## Getting Started Locally
+## Running Locally & Deployment
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/sakshamahj2007-ux/<your-repo-name>.git
-   ```
-2. **Navigate into the project folder:**
-   ```bash
-   cd <your-repo-name>
-   ```
-3. **Run the site:**
-   Open `index.html` directly in any web browser, or use the **Live Server** extension in VS Code.
+No build tools or package installations are required:
 
----
+```bash
+git clone https://github.com/sakshamahj2007-ux/portfolio.git
+cd portfolio
+```
 
-## Connect With Me
-
-* **GitHub:** [@sakshamahj2007-ux](https://github.com/sakshamahj2007-ux)
-* **LinkedIn:** [Saksham Jha](https://www.linkedin.com/in/saksham-jha-b56880431/)
-* **Email:** [saksham.ahj2007@gmail.com](mailto:saksham.ahj2007@gmail.com)
+* **Local Preview:** Open `index.html` directly in any modern browser or serve locally with `python -m http.server 8000`.
+* **Deployment:** Ready for zero-config static hosting on **Vercel**, **Netlify**, or **GitHub Pages**.
 
 ---
 
-© 2026 Saksham Jha. Made with curiosity.
+## Contact
+
+* **Email:** `saksham.ahj2007@gmail.com`
+* **LinkedIn:** [linkedin.com/in/saksham-jha-b56880431](https://www.linkedin.com/in/saksham-jha-b56880431/)
+* **GitHub:** [github.com/sakshamahj2007-ux](https://github.com/sakshamahj2007-ux)
