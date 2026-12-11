@@ -102,7 +102,7 @@ const PROJECTS = {
       'Draggable floating Picture-in-Picture (PiP) call overlay and 180° top-card flip for across-the-table conversations.'
     ],
     stack: ['HTML5', 'Tailwind CSS', 'JavaScript', 'Tesseract.js', 'Web Speech API'],
-    liveUrl: '#',
+    liveUrl: '', // Add your deployed Vercel/Render URL here when live
     repoUrl: 'https://github.com/sakshamahj2007-ux'
   }
 };
@@ -134,7 +134,14 @@ function openProjectModal(key) {
     .map((tech) => `<span>${tech}</span>`)
     .join('');
 
-  modalLiveLink.href = data.liveUrl;
+  if (data.liveUrl && data.liveUrl !== '#') {
+    modalLiveLink.href = data.liveUrl;
+    modalLiveLink.style.display = 'inline-flex';
+  } else {
+    modalLiveLink.removeAttribute('href');
+    modalLiveLink.style.display = 'none';
+  }
+
   modalRepoLink.href = data.repoUrl;
 
   projectModal.classList.add('open');
