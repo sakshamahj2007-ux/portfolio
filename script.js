@@ -90,6 +90,20 @@ const PROJECTS = {
     stack: ['HTML5', 'CSS3', 'Flexbox & Grid', 'Responsive UI'],
     liveUrl: 'https://saksham-e-commerce.vercel.app',
     repoUrl: 'https://github.com/sakshamahj2007-ux'
+  },
+  vanisetu: {
+    category: 'Web & Apps',
+    title: 'VaniSetu — Live Translation Studio',
+    description:
+      'Universal real-time translation and accessibility studio built to bridge spoken, visual, and call communication across 496 languages. Combines live speech recognition, client-side Tesseract OCR, bidirectional call translation with a draggable Picture-in-Picture overlay, and a 180° flippable face-to-face split-screen mode.',
+    highlights: [
+      '4-module communication workspace featuring Live Mic speech-to-speech, Scan Lens OCR, Live Call Translator, and Stranger Bridge.',
+      'Client-side camera and image OCR powered by Tesseract.js paired with Web Speech synthesis, speed/pitch controls, and RTL script support.',
+      'Draggable floating Picture-in-Picture (PiP) call overlay and 180° top-card flip for across-the-table conversations.'
+    ],
+    stack: ['HTML5', 'Tailwind CSS', 'JavaScript', 'Tesseract.js', 'Web Speech API'],
+    liveUrl: '#',
+    repoUrl: 'https://github.com/sakshamahj2007-ux'
   }
 };
 
