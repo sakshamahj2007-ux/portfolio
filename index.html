@@ -434,6 +434,84 @@
       color: var(--muted);
     }
 
+    .splash-voice-btn {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      z-index: 6;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(17, 26, 48, 0.9);
+      border: 1px solid rgba(116, 224, 193, 0.45);
+      color: var(--text);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.76rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .splash-voice-btn:hover {
+      border-color: var(--mint);
+      transform: translateY(-1px);
+    }
+
+    .splash-voice-btn.needs-click {
+      border-color: var(--yellow);
+      color: var(--yellow);
+      box-shadow: 0 0 22px rgba(244, 213, 139, 0.35);
+      animation: pulseVoicePrompt 1.3s ease-in-out infinite;
+    }
+
+    @keyframes pulseVoicePrompt {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .splash-tap-hint {
+      margin-top: 20px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: rgba(244, 213, 139, 0.12);
+      border: 1px solid rgba(244, 213, 139, 0.45);
+      color: var(--yellow);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      pointer-events: none;
+    }
+
+    .splash-tap-hint.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .splash-skip-btn {
+      background: none;
+      border: 0;
+      color: var(--muted);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 8px;
+      justify-self: center;
+      margin-top: 2px;
+      transition: color 0.2s ease;
+    }
+
+    .splash-skip-btn:hover {
+      color: var(--text);
+    }
+
     @keyframes slashSweepLeft {
       0% { opacity: 0; transform: rotate(-16deg) translate(-40%, -90px); }
       40% { opacity: 1; }
@@ -1577,6 +1655,12 @@
     <div class="splash-curtain splash-curtain-top" aria-hidden="true"></div>
     <div class="splash-curtain splash-curtain-bottom" aria-hidden="true"></div>
 
+    <!-- Voice Toggle / Audio Unlock Button -->
+    <button class="splash-voice-btn glow-btn" id="splashVoiceBtn" type="button" aria-pressed="true">
+      <span id="splashVoiceIcon">🔊</span>
+      <span id="splashVoiceLabel">Voice: ON</span>
+    </button>
+
     <!-- Diagonal Light Slashes -->
     <div class="splash-slashes" aria-hidden="true">
       <span class="slash slash-mint"></span>
@@ -1626,6 +1710,11 @@
         <span>BUILDING · BREAKING · SECURING</span>
         <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
       </div>
+
+      <!-- Prompt shown only if the browser blocks initial autoplay -->
+      <div class="splash-tap-hint" id="splashTapHint">
+        🔊 Tap anywhere or click Voice to hear intro
+      </div>
     </div>
 
     <!-- Bottom Telemetry Loader -->
@@ -1637,6 +1726,7 @@
         <span id="splashStatus">BOOTING SECURITY KERNEL</span>
         <span id="splashPercent">0%</span>
       </div>
+      <button class="splash-skip-btn" id="splashSkipBtn" type="button">Skip Intro →</button>
     </div>
   </div>
 
@@ -2010,52 +2100,53 @@
     const splashFill = document.getElementById('splashFill');
     const splashPercent = document.getElementById('splashPercent');
     const splashStatus = document.getElementById('splashStatus');
+    const splashVoiceBtn = document.getElementById('splashVoiceBtn');
+    const splashVoiceIcon = document.getElementById('splashVoiceIcon');
+    const splashVoiceLabel = document.getElementById('splashVoiceLabel');
+    const splashTapHint = document.getElementById('splashTapHint');
+    const splashSkipBtn = document.getElementById('splashSkipBtn');
 
     let splashExitTimer = null;
     let splashHideTimer = null;
     let splashProgressTimer = null;
     let splashVoiceTimer = null;
+    let autoplayCheckTimer = null;
+    let voiceEnabled = true;
     let voiceActuallySpoken = false;
+    let voiceAttemptInFlight = false;
+    let speechSessionLocked = false;
+    let autoSpeechAttempted = false;
     let soundActuallyPlayed = false;
+    let unlockGestureHandler = null;
     let cachedDeepVoice = null;
     let sharedAudioCtx = null;
 
-    /**
-     * Selects the deepest, most authoritative male announcer voice available
-     * on the user's browser/OS for the startup tagline.
-     */
-    function selectDeepestVoice() {
-      if (!('speechSynthesis' in window)) return null;
-      const voices = window.speechSynthesis.getVoices();
-      if (!voices.length) return null;
+    function updateVoiceButtonUI(needsClick = false) {
+      if (!splashVoiceBtn || !splashVoiceIcon || !splashVoiceLabel) return;
+      splashVoiceBtn.setAttribute('aria-pressed', String(voiceEnabled));
 
-      const englishVoices = voices.filter((v) => /^en/i.test(v.lang));
-      const pool = englishVoices.length ? englishVoices : voices;
-
-      const priorityPatterns = [
-        /Andrew|Brian|Christopher|Steffan|Eric/i,
-        /UK English Male|George|Daniel|Arthur|Ryan/i,
-        /Guy|David|Mark|Alex|Fred|Male/i
-      ];
-
-      for (const pattern of priorityPatterns) {
-        const match = pool.find((v) => pattern.test(v.name));
-        if (match) {
-          cachedDeepVoice = match;
-          return cachedDeepVoice;
-        }
+      if (!voiceEnabled) {
+        splashVoiceIcon.textContent = '🔇';
+        splashVoiceLabel.textContent = 'Voice: OFF';
+        splashVoiceBtn.classList.remove('needs-click');
+        if (splashTapHint) splashTapHint.classList.remove('is-visible');
+        return;
       }
 
-      cachedDeepVoice = pool[0];
-      return cachedDeepVoice;
+      if (needsClick && !voiceActuallySpoken) {
+        splashVoiceIcon.textContent = '🔊';
+        splashVoiceLabel.textContent = 'Voice: Tap to Speak';
+        splashVoiceBtn.classList.add('needs-click');
+        if (splashTapHint) splashTapHint.classList.add('is-visible');
+      } else {
+        splashVoiceIcon.textContent = '🔊';
+        splashVoiceLabel.textContent = 'Voice: ON';
+        splashVoiceBtn.classList.remove('needs-click');
+        if (splashTapHint) splashTapHint.classList.remove('is-visible');
+      }
     }
 
-    if ('speechSynthesis' in window) {
-      selectDeepestVoice();
-      window.speechSynthesis.onvoiceschanged = selectDeepestVoice;
-    }
-
-    function getAudioContext() {
+    function getSharedAudioContext() {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       if (!AudioCtx) return null;
       if (!sharedAudioCtx || sharedAudioCtx.state === 'closed') {
@@ -2064,298 +2155,404 @@
       return sharedAudioCtx;
     }
 
-    /**
-     * Synthesizes the FC Mobile-inspired boot sound effect via Web Audio API:
-     * crisp transient crack + sub-bass drop + rising stadium synth swell.
-     */
-    function playDarkSubBassAudio(isUserGesture = false) {
+    /* FC Mobile-inspired stadium transient snap, sub-bass punch, and synth swell */
+    function playDarkSubBassAudio(forcePlay = false) {
+      if (!voiceEnabled || (soundActuallyPlayed && !forcePlay)) return;
       try {
-        const ctx = getAudioContext();
-        if (!ctx) return false;
+        const ctx = getSharedAudioContext();
+        if (!ctx) return;
 
         if (ctx.state === 'suspended') {
           ctx.resume().catch(() => {});
         }
-
-        // Wait for a user gesture if the browser keeps AudioContext suspended on initial load
-        if (ctx.state !== 'running' && !isUserGesture) {
-          return false;
+        if (ctx.state !== 'running' && !forcePlay) {
+          return;
         }
 
         soundActuallyPlayed = true;
-        const now = ctx.currentTime + 0.01;
+        const now = ctx.currentTime + 0.02;
 
-        function triggerTransientShot(startTime, durationSec, peakGain, startFreq, endFreq) {
-          const sampleCount = Math.floor(ctx.sampleRate * durationSec);
-          const buffer = ctx.createBuffer(1, sampleCount, ctx.sampleRate);
-          const channel = buffer.getChannelData(0);
-          for (let i = 0; i < sampleCount; i++) {
-            const progress = i / sampleCount;
-            const env = Math.pow(1 - progress, 2.3);
-            channel[i] = (Math.random() * 2 - 1) * env;
-          }
-
-          const src = ctx.createBufferSource();
-          src.buffer = buffer;
-
-          const filter = ctx.createBiquadFilter();
-          filter.type = 'bandpass';
-          filter.frequency.setValueAtTime(startFreq, startTime);
-          filter.frequency.exponentialRampToValueAtTime(endFreq, startTime + durationSec);
-          filter.Q.setValueAtTime(1.4, startTime);
-
-          const gain = ctx.createGain();
-          gain.gain.setValueAtTime(peakGain, startTime);
-          gain.gain.exponentialRampToValueAtTime(0.001, startTime + durationSec);
-
-          src.connect(filter).connect(gain).connect(ctx.destination);
-          src.start(startTime);
-          src.stop(startTime + durationSec + 0.01);
+        // 1. Crisp opening stadium transient snap (noise burst through bandpass)
+        const bufferSize = Math.floor(ctx.sampleRate * 0.14);
+        const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.024));
         }
+        const noise = ctx.createBufferSource();
+        noise.buffer = noiseBuffer;
 
-        // Opening transient snap + sub-bass thump
-        triggerTransientShot(now, 0.14, 0.78, 2600, 380);
-        triggerTransientShot(now + 0.48, 0.12, 0.55, 2100, 320);
+        const snapFilter = ctx.createBiquadFilter();
+        snapFilter.type = 'bandpass';
+        snapFilter.frequency.setValueAtTime(1950, now);
+        snapFilter.Q.setValueAtTime(1.4, now);
 
+        const snapGain = ctx.createGain();
+        snapGain.gain.setValueAtTime(0.65, now);
+        snapGain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+
+        noise.connect(snapFilter);
+        snapFilter.connect(snapGain);
+        snapGain.connect(ctx.destination);
+        noise.start(now);
+
+        // 2. Heavy sub-bass kick drop on boot impact
         const subOsc = ctx.createOscillator();
         const subGain = ctx.createGain();
         subOsc.type = 'sine';
-        subOsc.frequency.setValueAtTime(135, now);
-        subOsc.frequency.exponentialRampToValueAtTime(40, now + 0.55);
-        subGain.gain.setValueAtTime(0.46, now);
-        subGain.gain.exponentialRampToValueAtTime(0.001, now + 0.6);
-        subOsc.connect(subGain).connect(ctx.destination);
+        subOsc.frequency.setValueAtTime(145, now);
+        subOsc.frequency.exponentialRampToValueAtTime(34, now + 0.55);
+
+        subGain.gain.setValueAtTime(0.001, now);
+        subGain.gain.linearRampToValueAtTime(0.55, now + 0.015);
+        subGain.gain.exponentialRampToValueAtTime(0.001, now + 0.9);
+
+        subOsc.connect(subGain);
+        subGain.connect(ctx.destination);
         subOsc.start(now);
-        subOsc.stop(now + 0.62);
+        subOsc.stop(now + 0.92);
 
-        // Rising stadium synth swell leading into the voiceover
-        [220, 329.63, 440].forEach((freq, idx) => {
-          const swellOsc = ctx.createOscillator();
-          const swellFilter = ctx.createBiquadFilter();
-          const swellGain = ctx.createGain();
+        // 3. Rising stadium synth power-chord swell
+        const chordFreqs = [110, 164.81, 220, 329.63];
+        const swellFilter = ctx.createBiquadFilter();
+        swellFilter.type = 'lowpass';
+        swellFilter.frequency.setValueAtTime(240, now + 0.08);
+        swellFilter.frequency.exponentialRampToValueAtTime(2600, now + 0.85);
 
-          swellOsc.type = 'sawtooth';
-          const start = now + 0.06 + idx * 0.05;
-          swellOsc.frequency.setValueAtTime(freq * 0.96, start);
-          swellOsc.frequency.exponentialRampToValueAtTime(freq, start + 0.55);
+        const swellGain = ctx.createGain();
+        swellGain.gain.setValueAtTime(0.001, now + 0.08);
+        swellGain.gain.linearRampToValueAtTime(0.16, now + 0.52);
+        swellGain.gain.exponentialRampToValueAtTime(0.001, now + 1.45);
 
-          swellFilter.type = 'lowpass';
-          swellFilter.frequency.setValueAtTime(340, start);
-          swellFilter.frequency.exponentialRampToValueAtTime(1450, start + 0.52);
+        swellFilter.connect(swellGain);
+        swellGain.connect(ctx.destination);
 
-          swellGain.gain.setValueAtTime(0.001, start);
-          swellGain.gain.linearRampToValueAtTime(0.065, start + 0.24);
-          swellGain.gain.exponentialRampToValueAtTime(0.001, start + 0.72);
-
-          swellOsc.connect(swellFilter).connect(swellGain).connect(ctx.destination);
-          swellOsc.start(start);
-          swellOsc.stop(start + 0.75);
+        chordFreqs.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          osc.type = idx % 2 === 0 ? 'sawtooth' : 'triangle';
+          osc.frequency.setValueAtTime(freq, now + 0.08);
+          osc.connect(swellFilter);
+          osc.start(now + 0.08);
+          osc.stop(now + 1.48);
         });
 
-        // Second low-end slam synchronized with "IT'S IN THE CODE." wipe
-        const slamOsc = ctx.createOscillator();
-        const slamGain = ctx.createGain();
-        slamOsc.type = 'sawtooth';
-        slamOsc.frequency.setValueAtTime(118, now + 0.9);
-        slamOsc.frequency.exponentialRampToValueAtTime(42, now + 1.65);
+        // 4. Secondary punch at 0.52s matching brand slam
+        const hit2Osc = ctx.createOscillator();
+        const hit2Gain = ctx.createGain();
+        hit2Osc.type = 'triangle';
+        hit2Osc.frequency.setValueAtTime(115, now + 0.52);
+        hit2Osc.frequency.exponentialRampToValueAtTime(38, now + 1.15);
 
-        const slamFilter = ctx.createBiquadFilter();
-        slamFilter.type = 'lowpass';
-        slamFilter.frequency.setValueAtTime(420, now + 0.9);
-        slamFilter.frequency.exponentialRampToValueAtTime(95, now + 1.65);
+        hit2Gain.gain.setValueAtTime(0.001, now + 0.52);
+        hit2Gain.gain.linearRampToValueAtTime(0.42, now + 0.54);
+        hit2Gain.gain.exponentialRampToValueAtTime(0.001, now + 1.2);
 
-        slamGain.gain.setValueAtTime(0.36, now + 0.9);
-        slamGain.gain.exponentialRampToValueAtTime(0.001, now + 1.7);
-
-        slamOsc.connect(slamFilter).connect(slamGain).connect(ctx.destination);
-        slamOsc.start(now + 0.9);
-        slamOsc.stop(now + 1.72);
-
-        // Metallic tension sweep
-        const sweepOsc = ctx.createOscillator();
-        const sweepGain = ctx.createGain();
-        sweepOsc.type = 'sine';
-        sweepOsc.frequency.setValueAtTime(85, now + 0.52);
-        sweepOsc.frequency.exponentialRampToValueAtTime(240, now + 1.15);
-        sweepGain.gain.setValueAtTime(0.001, now + 0.52);
-        sweepGain.gain.linearRampToValueAtTime(0.14, now + 0.95);
-        sweepGain.gain.exponentialRampToValueAtTime(0.001, now + 1.25);
-        sweepOsc.connect(sweepGain).connect(ctx.destination);
-        sweepOsc.start(now + 0.52);
-        sweepOsc.stop(now + 1.28);
-
-        return true;
-      } catch (e) {
-        return false;
+        hit2Osc.connect(hit2Gain);
+        hit2Gain.connect(ctx.destination);
+        hit2Osc.start(now + 0.52);
+        hit2Osc.stop(now + 1.22);
+      } catch (err) {
+        // Ignore Web Audio restriction errors silently
       }
     }
 
-    /**
-     * Speaks "It's... in the code." using the Web Speech API with a dramatic hold
-     * after speech ends before dismissing the splash screen.
-     */
+    function pickDeepAnnouncerVoice() {
+      if (cachedDeepVoice) return cachedDeepVoice;
+      if (!('speechSynthesis' in window)) return null;
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices || !voices.length) return null;
+
+      const preferred = [
+        'Microsoft Guy Online (Natural)',
+        'Microsoft Christopher Online (Natural)',
+        'Google UK English Male',
+        'Daniel',
+        'Alex',
+        'Microsoft David'
+      ];
+
+      for (const name of preferred) {
+        const match = voices.find((v) => v.name.includes(name));
+        if (match) {
+          cachedDeepVoice = match;
+          return match;
+        }
+      }
+
+      const englishMale = voices.find((v) => /en/i.test(v.lang) && /male|david|mark|george|daniel|guy/i.test(v.name));
+      cachedDeepVoice = englishMale || voices.find((v) => /en/i.test(v.lang)) || voices[0];
+      return cachedDeepVoice;
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => {
+        cachedDeepVoice = null;
+        pickDeepAnnouncerVoice();
+      };
+    }
+
     function speakIntimidatingLine(onFinish, isAutoAttempt = false) {
+      if (!voiceEnabled || voiceActuallySpoken || voiceAttemptInFlight) {
+        return false;
+      }
+
       if (!('speechSynthesis' in window)) {
-        if (onFinish) onFinish();
+        if (!isAutoAttempt && onFinish) onFinish();
         return false;
       }
 
       try {
-        // Only cancel if an utterance is actively queued/speaking to prevent Chromium drop bugs
-        if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
-          window.speechSynthesis.cancel();
+        if (isAutoAttempt && (window.speechSynthesis.speaking || window.speechSynthesis.pending)) {
+          return false;
         }
         if (window.speechSynthesis.paused) {
           window.speechSynthesis.resume();
         }
 
         const utterance = new SpeechSynthesisUtterance("It's... in the code.");
-        const voice = cachedDeepVoice || selectDeepestVoice();
-        if (voice) utterance.voice = voice;
-
-        utterance.pitch = 0.28;
-        utterance.rate = 0.76;
+        const chosenVoice = pickDeepAnnouncerVoice();
+        if (chosenVoice) {
+          utterance.voice = chosenVoice;
+        }
+        utterance.pitch = 0.42;
+        utterance.rate = 0.82;
         utterance.volume = 1.0;
 
         // Retain reference so Chromium does not garbage-collect the utterance mid-speech
         window.__bootUtterance = utterance;
+        voiceAttemptInFlight = true;
+        if (isAutoAttempt) {
+          autoSpeechAttempted = true;
+        }
 
         let finished = false;
-        const complete = () => {
+        const completeOnce = () => {
           if (finished) return;
           finished = true;
-          clearTimeout(fallbackTimer);
+          voiceAttemptInFlight = false;
           if (onFinish) onFinish();
         };
 
-        const fallbackTimer = setTimeout(() => {
-          if (voiceActuallySpoken) complete();
-        }, 3400);
-
         utterance.onstart = () => {
           voiceActuallySpoken = true;
+          voiceAttemptInFlight = false;
+          speechSessionLocked = true;
+          cleanupBootGestureListeners();
+          updateVoiceButtonUI(false);
           if (splashStatus) {
             splashStatus.textContent = "ACCESS GRANTED · IT'S IN THE CODE.";
           }
         };
 
         utterance.onend = () => {
-          voiceActuallySpoken = true;
-          setTimeout(complete, 950);
+          setTimeout(completeOnce, 420);
         };
 
-        utterance.onerror = (err) => {
-          clearTimeout(fallbackTimer);
-          if (isAutoAttempt && (err.error === 'not-allowed' || err.error === 'interrupted')) {
+        utterance.onerror = (ev) => {
+          voiceAttemptInFlight = false;
+          if (ev && (ev.error === 'not-allowed' || ev.error === 'interrupted')) {
+            speechSessionLocked = false;
             return;
           }
           if (!isAutoAttempt) {
-            complete();
+            completeOnce();
           }
         };
 
         window.speechSynthesis.speak(utterance);
         return true;
-      } catch (e) {
+      } catch (err) {
+        voiceAttemptInFlight = false;
+        speechSessionLocked = false;
         if (!isAutoAttempt && onFinish) onFinish();
         return false;
       }
     }
 
     function triggerIntimidatingBootMedia() {
+      if (!bootSplash || bootSplash.classList.contains('is-exiting') || bootSplash.classList.contains('is-hidden')) {
+        return;
+      }
+
+      voiceEnabled = true;
+      updateVoiceButtonUI(false);
+
       if (!soundActuallyPlayed) {
         playDarkSubBassAudio(true);
       }
 
-      if (!voiceActuallySpoken) {
+      if (!speechSessionLocked && !voiceActuallySpoken && !voiceAttemptInFlight) {
+        speechSessionLocked = true;
+        cleanupBootGestureListeners();
         clearTimeout(splashExitTimer);
-        splashExitTimer = setTimeout(dismissBootSplash, 4800);
-
+        clearTimeout(autoplayCheckTimer);
         clearTimeout(splashVoiceTimer);
-        speakIntimidatingLine(() => {
-          dismissBootSplash();
-        }, false);
+
+        splashExitTimer = setTimeout(dismissBootSplash, 5200);
+
+        const startSpeech = () => {
+          speakIntimidatingLine(() => {
+            dismissBootSplash();
+          }, false);
+        };
+
+        // Flush any blocked/pending autoplay utterance so Chromium cannot play both back-to-back
+        if (autoSpeechAttempted && 'speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          setTimeout(startSpeech, 30);
+        } else {
+          startSpeech();
+        }
+      }
+    }
+
+    function cleanupBootGestureListeners() {
+      if (unlockGestureHandler) {
+        window.removeEventListener('pointerdown', unlockGestureHandler);
+        window.removeEventListener('keydown', unlockGestureHandler);
+        unlockGestureHandler = null;
       }
     }
 
     function dismissBootSplash() {
-      if (!bootSplash || bootSplash.classList.contains('is-exiting')) return;
+      if (!bootSplash || bootSplash.classList.contains('is-exiting') || bootSplash.classList.contains('is-hidden')) {
+        return;
+      }
       clearTimeout(splashExitTimer);
-      clearTimeout(splashHideTimer);
-      clearInterval(splashProgressTimer);
+      clearTimeout(splashProgressTimer);
       clearTimeout(splashVoiceTimer);
+      clearTimeout(autoplayCheckTimer);
+      cleanupBootGestureListeners();
+
+      if (splashFill) splashFill.style.width = '100%';
+      if (splashPercent) splashPercent.textContent = '100%';
 
       bootSplash.classList.add('is-exiting');
       document.body.classList.remove('splash-lock');
 
       splashHideTimer = setTimeout(() => {
-        bootSplash.classList.remove('is-playing', 'is-exiting');
         bootSplash.classList.add('is-hidden');
-      }, 640);
+      }, 650);
     }
 
     function runBootSplash() {
       if (!bootSplash) return;
+
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         bootSplash.classList.add('is-hidden');
+        document.body.classList.remove('splash-lock');
         return;
       }
 
       clearTimeout(splashExitTimer);
       clearTimeout(splashHideTimer);
-      clearInterval(splashProgressTimer);
+      clearTimeout(splashProgressTimer);
       clearTimeout(splashVoiceTimer);
+      clearTimeout(autoplayCheckTimer);
       voiceActuallySpoken = false;
+      voiceAttemptInFlight = false;
+      speechSessionLocked = false;
+      autoSpeechAttempted = false;
       soundActuallyPlayed = false;
+      updateVoiceButtonUI(false);
 
       bootSplash.classList.remove('is-playing', 'is-exiting', 'is-hidden');
-      void bootSplash.offsetWidth;
-      bootSplash.classList.add('is-playing');
       document.body.classList.add('splash-lock');
 
-      let pct = 0;
-      if (splashFill) splashFill.style.width = '0%';
-      if (splashPercent) splashPercent.textContent = '0%';
-      if (splashStatus) splashStatus.textContent = 'BOOTING SECURITY KERNEL';
+      requestAnimationFrame(() => {
+        bootSplash.classList.add('is-playing');
+      });
 
+      // Attempt automatic audio + speech on startup
+      playDarkSubBassAudio(false);
+
+      splashVoiceTimer = setTimeout(() => {
+        if (!speechSessionLocked && !voiceActuallySpoken && !voiceAttemptInFlight) {
+          speakIntimidatingLine(() => {
+            dismissBootSplash();
+          }, true);
+        }
+      }, 420);
+
+      // If browser blocks initial autoplay, highlight the Voice button & keep splash ready for tap
+      autoplayCheckTimer = setTimeout(() => {
+        if (voiceEnabled && !voiceActuallySpoken) {
+          updateVoiceButtonUI(true);
+          if (splashStatus) {
+            splashStatus.textContent = 'TAP SCREEN OR CLICK VOICE TO ACTIVATE';
+          }
+          clearTimeout(splashExitTimer);
+          splashExitTimer = setTimeout(dismissBootSplash, 9000);
+        }
+      }, 1350);
+
+      let pct = 0;
       splashProgressTimer = setInterval(() => {
-        pct = Math.min(100, pct + 4);
+        pct = Math.min(100, pct + 3);
         if (splashFill) splashFill.style.width = `${pct}%`;
         if (splashPercent) splashPercent.textContent = `${pct}%`;
 
-        if (pct === 48 && splashStatus) {
-          splashStatus.textContent = 'VERIFYING INTEGRITY · SAKSHAM.OPS';
-        } else if (pct === 88 && splashStatus) {
-          splashStatus.textContent = voiceActuallySpoken
-            ? 'ACCESS GRANTED'
-            : 'CLICK ANYWHERE FOR AUDIO · ACCESS GRANTED';
+        if (splashStatus && !voiceActuallySpoken && !splashTapHint.classList.contains('is-visible')) {
+          if (pct < 38) splashStatus.textContent = 'BOOTING SECURITY KERNEL';
+          else if (pct < 76) splashStatus.textContent = 'LOADING DEFENSIVE MODULES';
+          else splashStatus.textContent = 'INITIALIZING SAKSHAM.OPS';
         }
 
-        if (pct >= 100) clearInterval(splashProgressTimer);
-      }, 105);
+        if (pct >= 100) {
+          clearInterval(splashProgressTimer);
+        }
+      }, 72);
 
-      playDarkSubBassAudio(false);
-      splashVoiceTimer = setTimeout(() => {
-        if (voiceActuallySpoken) return;
-        speakIntimidatingLine(() => {
-          dismissBootSplash();
-        }, true);
-      }, 350);
-
-      splashExitTimer = setTimeout(dismissBootSplash, 4800);
+      splashExitTimer = setTimeout(dismissBootSplash, 3400);
     }
 
     if (bootSplash) {
       runBootSplash();
-      const unlockOnFirstGesture = () => {
-        if (!voiceActuallySpoken || !soundActuallyPlayed) {
-          triggerIntimidatingBootMedia();
+
+      unlockGestureHandler = (e) => {
+        if (e.target && e.target.closest('#splashVoiceBtn, #splashSkipBtn')) {
+          return;
         }
-        window.removeEventListener('pointerdown', unlockOnFirstGesture);
-        window.removeEventListener('keydown', unlockOnFirstGesture);
+        if (voiceEnabled && !speechSessionLocked && !voiceActuallySpoken && !voiceAttemptInFlight) {
+          triggerIntimidatingBootMedia();
+        } else if (!soundActuallyPlayed) {
+          playDarkSubBassAudio(true);
+        }
+        cleanupBootGestureListeners();
       };
-      window.addEventListener('pointerdown', unlockOnFirstGesture);
-      window.addEventListener('keydown', unlockOnFirstGesture);
+      window.addEventListener('pointerdown', unlockGestureHandler);
+      window.addEventListener('keydown', unlockGestureHandler);
+
+      if (splashVoiceBtn) {
+        splashVoiceBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (!speechSessionLocked && !voiceActuallySpoken && !voiceAttemptInFlight) {
+            triggerIntimidatingBootMedia();
+            return;
+          }
+
+          voiceEnabled = !voiceEnabled;
+          if (!voiceEnabled) {
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            voiceAttemptInFlight = false;
+            speechSessionLocked = false;
+            updateVoiceButtonUI(false);
+          } else {
+            voiceActuallySpoken = false;
+            speechSessionLocked = false;
+            soundActuallyPlayed = false;
+            triggerIntimidatingBootMedia();
+          }
+        });
+      }
+
+      if (splashSkipBtn) {
+        splashSkipBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+          dismissBootSplash();
+        });
+      }
     }
 
     /* =========================================================
@@ -2364,32 +2561,27 @@
     const menuBtn = document.getElementById('menuBtn');
     const navLinks = document.getElementById('navLinks');
 
-    function closeMenu() {
-      if (!menuBtn || !navLinks) return;
-      navLinks.classList.remove('open');
-      menuBtn.setAttribute('aria-expanded', 'false');
-      menuBtn.textContent = '☰';
-    }
-
     if (menuBtn && navLinks) {
       menuBtn.addEventListener('click', () => {
-        const open = navLinks.classList.toggle('open');
-        menuBtn.setAttribute('aria-expanded', String(open));
-        menuBtn.textContent = open ? '✕' : '☰';
+        const isOpen = navLinks.classList.toggle('open');
+        menuBtn.setAttribute('aria-expanded', String(isOpen));
       });
 
       navLinks.querySelectorAll('a').forEach((link) => {
-        link.addEventListener('click', closeMenu);
+        link.addEventListener('click', () => {
+          navLinks.classList.remove('open');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        });
       });
     }
 
     const yearEl = document.getElementById('year');
     if (yearEl) {
-      yearEl.textContent = new Date().getFullYear();
+      yearEl.textContent = String(new Date().getFullYear());
     }
 
     /* =========================================================
-       3. Cursor-Tracking Spotlight & Bounded Hero Float Pills
+       3. Cursor-Tracking Spotlight Glow on Cards & Buttons
        ========================================================= */
     document.querySelectorAll('.glow-box, .glow-btn').forEach((el) => {
       el.addEventListener('pointermove', (e) => {
@@ -2399,43 +2591,65 @@
       });
     });
 
+    /* =========================================================
+       4. Hero Floating Tags Subtle Parallax
+       ========================================================= */
     const heroVisual = document.getElementById('heroVisual');
-    const floatTags = document.querySelectorAll('.float-tag');
+    const floatTags = document.querySelectorAll('[data-float-speed]');
 
     if (heroVisual && floatTags.length) {
       heroVisual.addEventListener('pointermove', (e) => {
         const rect = heroVisual.getBoundingClientRect();
-        const normX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-        const normY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+        const normX = (e.clientX - rect.left) / rect.width - 0.5;
+        const normY = (e.clientY - rect.top) / rect.height - 0.5;
 
         floatTags.forEach((tag) => {
-          const dir = Number(tag.dataset.floatSpeed || 1);
-          const offsetX = Math.max(-22, Math.min(22, normX * 18 * dir));
-          const offsetY = Math.max(-22, Math.min(22, normY * 16 * dir));
-          tag.style.transform = `translate3d(${offsetX}px, ${offsetY}px, 0)`;
+          const speed = Number(tag.dataset.floatSpeed || 1);
+          tag.style.transform = `translate3d(${normX * 14 * speed}px, ${normY * 14 * speed}px, 0)`;
         });
       });
 
       heroVisual.addEventListener('pointerleave', () => {
         floatTags.forEach((tag) => {
-          tag.style.transform = 'translate3d(0, 0, 0)';
+          tag.style.transform = '';
         });
       });
     }
 
     /* =========================================================
-       4. Project Details Modal Data & Controllers
+       5. Scroll Reveal IntersectionObserver
+       ========================================================= */
+    const revealEls = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      revealEls.forEach((el) => observer.observe(el));
+    } else {
+      revealEls.forEach((el) => el.classList.add('visible'));
+    }
+
+    /* =========================================================
+       6. Project Details Modal
        ========================================================= */
     const PROJECTS = {
       levelpage: {
         category: 'Web & Apps',
         title: 'LevelPage (AccessAble AI)',
         description:
-          'Built during a 12-hour hackathon sprint to make dense academic PDFs and scanned handwritten notes accessible for neurodivergent readers. Combines server-side PDF extraction and Tesseract OCR with real-time browser typography controls and synchronized Web Speech synthesis.',
+          'Multi-sensory web document reader designed to make PDFs and scanned academic notes accessible through bilingual OCR, dyslexia-friendly typography, and synchronized audio playback.',
         highlights: [
-          'Dual-language OCR pipeline supporting both English and Hindi scanned documents.',
-          'Real-time Bionic Reading & OpenDyslexic font toggles without page reloads.',
-          'Client-side Web Speech API narration with adjustable reading speed.'
+          'Extracts text from both digital PDFs and scanned documents with English & Hindi OCR.',
+          'Supports OpenDyslexic typography, Bionic Reading emphasis, and customizable contrast themes.',
+          'Includes integrated Text-to-Speech playback controls for hands-free study.'
         ],
         stack: ['Python', 'Flask', 'PyMuPDF', 'Tesseract OCR', 'JavaScript'],
         liveUrl: 'https://build-just-push-arb.onrender.com/',
@@ -2445,11 +2659,11 @@
         category: 'Web & Apps',
         title: 'FASHIONISTA — Store UI',
         description:
-          'Designed and built a responsive fashion e-commerce storefront focused on clean visual merchandising and effortless product discovery. Combines structured CSS Grid and Flexbox layouts with interactive category filtering, featured product showcases, and a streamlined newsletter signup flow.',
+          'Clean, responsive fashion e-commerce storefront crafted with semantic HTML5 and modern CSS Grid & Flexbox layouts for smooth browsing across desktop and mobile viewports.',
         highlights: [
-          'Responsive multi-column product catalog with clean card hierarchy and pricing badges.',
-          'Structured category browsing layout paired with a dedicated featured collection section.',
-          'Mobile-first Flexbox and CSS Grid architecture with an interactive newsletter signup form.'
+          'Structured product cards with hover micro-interactions and curated collection sections.',
+          'Responsive multi-column grid adapting seamlessly across breakpoints.',
+          'Interactive newsletter subscription flow with accessible form states.'
         ],
         stack: ['HTML5', 'CSS3', 'Flexbox & Grid', 'Responsive UI'],
         liveUrl: 'https://saksham-e-commerce.vercel.app',
@@ -2459,11 +2673,11 @@
         category: 'Web & Apps',
         title: 'VaniSetu — Live Translation Studio',
         description:
-          'Universal real-time translation and accessibility studio built to bridge spoken, visual, and call communication across 496 languages. Combines live speech recognition, client-side Tesseract OCR, bidirectional call translation with a draggable Picture-in-Picture overlay, and a 180° flippable face-to-face split-screen mode.',
+          'Real-time multilingual communication suite combining live speech recognition, camera/image OCR extraction, bidirectional call translation, and a 180-degree flippable face-to-face split-screen mode across 496 languages.',
         highlights: [
-          '4-module communication workspace featuring Live Mic speech-to-speech, Scan Lens OCR, Live Call Translator, and Stranger Bridge.',
-          'Client-side camera and image OCR powered by Tesseract.js paired with Web Speech synthesis, speed/pitch controls, and RTL script support.',
-          'Draggable floating Picture-in-Picture (PiP) call overlay and 180° top-card flip for across-the-table conversations.'
+          'Real-time voice-to-voice and text translation supporting 496 languages and dialects.',
+          'Client-side camera & image OCR powered by Tesseract.js for instant sign and document translation.',
+          '180° flippable face-to-face split-screen mode built for in-person bilingual conversations.'
         ],
         stack: ['HTML5', 'Tailwind CSS', 'JavaScript', 'Tesseract.js', 'Web Speech API'],
         liveUrl: 'https://vanisetu-neon.vercel.app/',
@@ -2478,8 +2692,8 @@
     const modalHighlights = document.getElementById('modalHighlights');
     const modalStack = document.getElementById('modalStack');
     const modalLiveLink = document.getElementById('modalLiveLink');
-    const modalLiveNote = document.getElementById('modalLiveNote');
     const modalRepoLink = document.getElementById('modalRepoLink');
+    const modalLiveNote = document.getElementById('modalLiveNote');
     const modalCloseTop = document.getElementById('modalCloseTop');
     const modalCloseBottom = document.getElementById('modalCloseBottom');
 
@@ -2491,51 +2705,32 @@
       modalTitle.textContent = data.title;
       modalDesc.textContent = data.description;
 
-      modalHighlights.innerHTML = data.highlights
-        .map((item) => `<li>${item}</li>`)
-        .join('');
+      modalHighlights.innerHTML = data.highlights.map((item) => `<li>${item}</li>`).join('');
+      modalStack.innerHTML = data.stack.map((tech) => `<span>${tech}</span>`).join('');
 
-      modalStack.innerHTML = data.stack
-        .map((tech) => `<span>${tech}</span>`)
-        .join('');
-
-      modalLiveLink.style.display = 'inline-flex';
-      if (modalLiveNote) {
-        modalLiveNote.hidden = true;
-        modalLiveNote.textContent = '';
-      }
-
-      if (data.liveUrl && data.liveUrl !== '#') {
+      modalRepoLink.href = data.repoUrl || 'https://github.com/sakshamahj2007-ux';
+      if (data.liveUrl) {
         modalLiveLink.href = data.liveUrl;
-        modalLiveLink.target = '_blank';
-        modalLiveLink.onclick = null;
+        modalLiveLink.hidden = false;
+        modalLiveNote.hidden = true;
       } else {
         modalLiveLink.href = '#';
-        modalLiveLink.removeAttribute('target');
-        modalLiveLink.onclick = (e) => {
-          e.preventDefault();
-          if (modalLiveNote) {
-            modalLiveNote.textContent = 'Deployment pending — add a live URL to activate this button.';
-            modalLiveNote.hidden = false;
-          }
-        };
+        modalLiveLink.hidden = true;
+        modalLiveNote.textContent = 'Deployment preview URL pending — inspect source on GitHub.';
+        modalLiveNote.hidden = false;
       }
-
-      modalRepoLink.href = data.repoUrl;
 
       projectModal.classList.add('open');
       projectModal.setAttribute('aria-hidden', 'false');
-      document.body.style.overflow = 'hidden';
     }
 
     function closeProjectModal() {
       if (!projectModal) return;
       projectModal.classList.remove('open');
       projectModal.setAttribute('aria-hidden', 'true');
-      document.body.style.overflow = '';
     }
 
-    document.querySelectorAll('.project-card[data-project]').forEach((card) => {
+    document.querySelectorAll('[data-project]').forEach((card) => {
       card.addEventListener('click', () => openProjectModal(card.dataset.project));
       card.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
@@ -2554,20 +2749,18 @@
     }
 
     /* =========================================================
-       5. Quick Jump Command Palette (Ctrl+K / Cmd+K)
+       7. Quick Jump Command Palette (Ctrl + K)
        ========================================================= */
     const quickJumpBtn = document.getElementById('quickJumpBtn');
     const quickJumpModal = document.getElementById('quickJumpModal');
-    const jumpCloseBtn = document.getElementById('jumpCloseBtn');
     const jumpInput = document.getElementById('jumpInput');
+    const jumpCloseBtn = document.getElementById('jumpCloseBtn');
     const jumpList = document.getElementById('jumpList');
 
     function openQuickJump() {
       if (!quickJumpModal) return;
-      closeProjectModal();
       quickJumpModal.classList.add('open');
       quickJumpModal.setAttribute('aria-hidden', 'false');
-      document.body.style.overflow = 'hidden';
       if (jumpInput) {
         jumpInput.value = '';
         filterJumpItems('');
@@ -2579,14 +2772,14 @@
       if (!quickJumpModal) return;
       quickJumpModal.classList.remove('open');
       quickJumpModal.setAttribute('aria-hidden', 'true');
-      document.body.style.overflow = '';
     }
 
     function filterJumpItems(query) {
       if (!jumpList) return;
-      const q = query.trim().toLowerCase();
+      const term = query.trim().toLowerCase();
       jumpList.querySelectorAll('li').forEach((li) => {
-        li.style.display = li.textContent.toLowerCase().includes(q) ? '' : 'none';
+        const text = li.textContent.toLowerCase();
+        li.style.display = text.includes(term) ? '' : 'none';
       });
     }
 
@@ -2597,33 +2790,8 @@
         if (e.target === quickJumpModal) closeQuickJump();
       });
     }
-
     if (jumpInput) {
       jumpInput.addEventListener('input', (e) => filterJumpItems(e.target.value));
-    }
-
-    function copyEmailFeedback(btn) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText('saksham.ahj2007@gmail.com').catch(() => {});
-      } else {
-        const temp = document.createElement('textarea');
-        temp.value = 'saksham.ahj2007@gmail.com';
-        document.body.appendChild(temp);
-        temp.select();
-        document.execCommand('copy');
-        document.body.removeChild(temp);
-      }
-      if (!btn) return;
-      const original = btn.textContent;
-      btn.textContent = 'Copied: saksham.ahj2007@gmail.com ✓';
-      setTimeout(() => {
-        btn.textContent = original;
-      }, 2200);
-    }
-
-    const copyEmailBtn = document.getElementById('copyEmailBtn');
-    if (copyEmailBtn) {
-      copyEmailBtn.addEventListener('click', () => copyEmailFeedback(copyEmailBtn));
     }
 
     if (jumpList) {
@@ -2634,55 +2802,61 @@
           closeQuickJump();
 
           if (action === 'scroll' && target) {
-            document.querySelector(target)?.scrollIntoView({ behavior: 'smooth' });
+            const section = document.querySelector(target);
+            if (section) section.scrollIntoView({ behavior: 'smooth' });
           } else if (action === 'project' && target) {
             openProjectModal(target);
           } else if (action === 'copy-email') {
-            copyEmailFeedback(copyEmailBtn);
+            copyEmailToClipboard();
           }
         });
       });
     }
 
-    /* =========================================================
-       6. Global Keyboard Shortcuts & Scroll Reveal Observer
-       ========================================================= */
     document.addEventListener('keydown', (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
-        if (quickJumpModal?.classList.contains('open')) {
+        if (quickJumpModal && quickJumpModal.classList.contains('open')) {
           closeQuickJump();
         } else {
+          closeProjectModal();
           openQuickJump();
         }
       } else if (e.key === 'Escape') {
-        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-        dismissBootSplash();
-        closeMenu();
         closeProjectModal();
         closeQuickJump();
       }
     });
 
-    const revealEls = document.querySelectorAll('.reveal');
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    /* =========================================================
+       8. Copy Email Action
+       ========================================================= */
+    const copyEmailBtn = document.getElementById('copyEmailBtn');
 
-    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-      revealEls.forEach((el) => el.classList.add('visible'));
-    } else {
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('visible');
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.08 }
-      );
+    function copyEmailToClipboard() {
+      const email = 'saksham.ahj2007@gmail.com';
+      const tempInput = document.createElement('input');
+      tempInput.value = email;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+      } catch (err) {
+        if (navigator.clipboard) navigator.clipboard.writeText(email).catch(() => {});
+      }
+      document.body.removeChild(tempInput);
 
-      revealEls.forEach((el) => observer.observe(el));
+      if (copyEmailBtn) {
+        const originalText = copyEmailBtn.textContent;
+        copyEmailBtn.textContent = 'Copied: saksham.ahj2007@gmail.com ✓';
+        setTimeout(() => {
+          copyEmailBtn.textContent = originalText;
+        }, 2400);
+      }
+    }
+
+    if (copyEmailBtn) {
+      copyEmailBtn.addEventListener('click', copyEmailToClipboard);
     }
   </script>
 </body>
