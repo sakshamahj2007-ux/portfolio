@@ -2018,6 +2018,7 @@
     let voiceActuallySpoken = false;
     let soundActuallyPlayed = false;
     let cachedDeepVoice = null;
+    let sharedAudioCtx = null;
 
     /**
      * Selects the deepest, most authoritative male announcer voice available
@@ -2054,25 +2055,35 @@
       window.speechSynthesis.onvoiceschanged = selectDeepestVoice;
     }
 
+    function getAudioContext() {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return null;
+      if (!sharedAudioCtx || sharedAudioCtx.state === 'closed') {
+        sharedAudioCtx = new AudioCtx();
+      }
+      return sharedAudioCtx;
+    }
+
     /**
      * Synthesizes the FC Mobile-inspired boot sound effect via Web Audio API:
      * crisp transient crack + sub-bass drop + rising stadium synth swell.
      */
-    function playDarkSubBassAudio() {
+    function playDarkSubBassAudio(isUserGesture = false) {
       try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return false;
-        const ctx = new AudioCtx();
+        const ctx = getAudioContext();
+        if (!ctx) return false;
+
         if (ctx.state === 'suspended') {
           ctx.resume().catch(() => {});
         }
-        if (ctx.state !== 'running') {
-          ctx.close().catch(() => {});
+
+        // Wait for a user gesture if the browser keeps AudioContext suspended on initial load
+        if (ctx.state !== 'running' && !isUserGesture) {
           return false;
         }
 
         soundActuallyPlayed = true;
-        const now = ctx.currentTime;
+        const now = ctx.currentTime + 0.01;
 
         function triggerTransientShot(startTime, durationSec, peakGain, startFreq, endFreq) {
           const sampleCount = Math.floor(ctx.sampleRate * durationSec);
@@ -2190,7 +2201,14 @@
       }
 
       try {
-        window.speechSynthesis.cancel();
+        // Only cancel if an utterance is actively queued/speaking to prevent Chromium drop bugs
+        if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+          window.speechSynthesis.cancel();
+        }
+        if (window.speechSynthesis.paused) {
+          window.speechSynthesis.resume();
+        }
+
         const utterance = new SpeechSynthesisUtterance("It's... in the code.");
         const voice = cachedDeepVoice || selectDeepestVoice();
         if (voice) utterance.voice = voice;
@@ -2198,6 +2216,9 @@
         utterance.pitch = 0.28;
         utterance.rate = 0.76;
         utterance.volume = 1.0;
+
+        // Retain reference so Chromium does not garbage-collect the utterance mid-speech
+        window.__bootUtterance = utterance;
 
         let finished = false;
         const complete = () => {
@@ -2207,14 +2228,20 @@
           if (onFinish) onFinish();
         };
 
-        const fallbackTimer = setTimeout(complete, 3200);
+        const fallbackTimer = setTimeout(() => {
+          if (voiceActuallySpoken) complete();
+        }, 3400);
 
         utterance.onstart = () => {
           voiceActuallySpoken = true;
+          if (splashStatus) {
+            splashStatus.textContent = "ACCESS GRANTED · IT'S IN THE CODE.";
+          }
         };
 
         utterance.onend = () => {
-          setTimeout(complete, 900);
+          voiceActuallySpoken = true;
+          setTimeout(complete, 950);
         };
 
         utterance.onerror = (err) => {
@@ -2222,13 +2249,12 @@
           if (isAutoAttempt && (err.error === 'not-allowed' || err.error === 'interrupted')) {
             return;
           }
-          complete();
+          if (!isAutoAttempt) {
+            complete();
+          }
         };
 
         window.speechSynthesis.speak(utterance);
-        if (window.speechSynthesis.paused) {
-          window.speechSynthesis.resume();
-        }
         return true;
       } catch (e) {
         if (!isAutoAttempt && onFinish) onFinish();
@@ -2236,16 +2262,14 @@
       }
     }
 
-    function triggerIntimidatingBootMedia(forceReplay = false) {
-      if (voiceActuallySpoken && soundActuallyPlayed && !forceReplay) return;
-
-      if (!soundActuallyPlayed || forceReplay) {
-        playDarkSubBassAudio();
+    function triggerIntimidatingBootMedia() {
+      if (!soundActuallyPlayed) {
+        playDarkSubBassAudio(true);
       }
 
-      if (!voiceActuallySpoken || forceReplay) {
+      if (!voiceActuallySpoken) {
         clearTimeout(splashExitTimer);
-        splashExitTimer = setTimeout(dismissBootSplash, 4600);
+        splashExitTimer = setTimeout(dismissBootSplash, 4800);
 
         clearTimeout(splashVoiceTimer);
         speakIntimidatingLine(() => {
@@ -2302,13 +2326,15 @@
         if (pct === 48 && splashStatus) {
           splashStatus.textContent = 'VERIFYING INTEGRITY · SAKSHAM.OPS';
         } else if (pct === 88 && splashStatus) {
-          splashStatus.textContent = 'ACCESS GRANTED';
+          splashStatus.textContent = voiceActuallySpoken
+            ? 'ACCESS GRANTED'
+            : 'CLICK ANYWHERE FOR AUDIO · ACCESS GRANTED';
         }
 
         if (pct >= 100) clearInterval(splashProgressTimer);
       }, 105);
 
-      playDarkSubBassAudio();
+      playDarkSubBassAudio(false);
       splashVoiceTimer = setTimeout(() => {
         if (voiceActuallySpoken) return;
         speakIntimidatingLine(() => {
@@ -2316,21 +2342,19 @@
         }, true);
       }, 350);
 
-      splashExitTimer = setTimeout(dismissBootSplash, 4400);
+      splashExitTimer = setTimeout(dismissBootSplash, 4800);
     }
 
     if (bootSplash) {
       runBootSplash();
       const unlockOnFirstGesture = () => {
         if (!voiceActuallySpoken || !soundActuallyPlayed) {
-          triggerIntimidatingBootMedia(false);
+          triggerIntimidatingBootMedia();
         }
-        if (voiceActuallySpoken && soundActuallyPlayed) {
-          window.removeEventListener('click', unlockOnFirstGesture);
-          window.removeEventListener('keydown', unlockOnFirstGesture);
-        }
+        window.removeEventListener('pointerdown', unlockOnFirstGesture);
+        window.removeEventListener('keydown', unlockOnFirstGesture);
       };
-      window.addEventListener('click', unlockOnFirstGesture);
+      window.addEventListener('pointerdown', unlockOnFirstGesture);
       window.addEventListener('keydown', unlockOnFirstGesture);
     }
 
