@@ -460,38 +460,108 @@
       transform: translateY(-1px);
     }
 
-    .splash-voice-btn.needs-click {
-      border-color: var(--yellow);
-      color: var(--yellow);
-      box-shadow: 0 0 22px rgba(244, 213, 139, 0.35);
-      animation: pulseVoicePrompt 1.3s ease-in-out infinite;
-    }
-
-    @keyframes pulseVoicePrompt {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.05); }
-    }
-
-    .splash-tap-hint {
-      margin-top: 20px;
-      padding: 9px 18px;
-      border-radius: 999px;
-      background: rgba(244, 213, 139, 0.12);
-      border: 1px solid rgba(244, 213, 139, 0.45);
-      color: var(--yellow);
-      font-family: 'DM Mono', monospace;
-      font-size: 0.76rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+    /* Pre-Boot Audio / Volume Permission Gate */
+    .boot-splash.is-gated .splash-stage,
+    .boot-splash.is-gated .splash-footer,
+    .boot-splash.is-gated .splash-voice-btn {
       opacity: 0;
-      transform: translateY(6px);
-      transition: opacity 0.3s ease, transform 0.3s ease;
       pointer-events: none;
     }
 
-    .splash-tap-hint.is-visible {
-      opacity: 1;
-      transform: translateY(0);
+    .splash-gate {
+      position: relative;
+      z-index: 8;
+      width: min(440px, 100%);
+      padding: 30px 26px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, rgba(21, 31, 57, 0.94), rgba(11, 16, 32, 0.96));
+      border: 1px solid rgba(116, 224, 193, 0.35);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.85), 0 0 40px rgba(116, 224, 193, 0.12);
+      text-align: center;
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+
+    .splash-gate.is-hidden {
+      display: none;
+    }
+
+    .splash-gate-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(116, 224, 193, 0.12);
+      border: 1px solid rgba(116, 224, 193, 0.32);
+      color: var(--mint);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .splash-gate h2 {
+      margin: 0 0 10px;
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text);
+    }
+
+    .splash-gate p {
+      margin: 0 0 22px;
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    .splash-gate-actions {
+      display: grid;
+      gap: 10px;
+    }
+
+    .splash-gate-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 13px 20px;
+      border-radius: 13px;
+      background: linear-gradient(110deg, var(--mint), #9d8cff);
+      color: #0b1020;
+      font-weight: 800;
+      font-size: 0.94rem;
+      border: 0;
+      box-shadow: 0 12px 30px rgba(116, 224, 193, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .splash-gate-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px rgba(116, 224, 193, 0.38);
+    }
+
+    .splash-gate-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 11px 18px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.86rem;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .splash-gate-secondary:hover {
+      border-color: rgba(237, 242, 255, 0.35);
+      color: var(--text);
     }
 
     .splash-skip-btn {
@@ -502,58 +572,65 @@
       font-size: 0.72rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      padding: 4px 8px;
       justify-self: center;
+      padding: 6px 12px;
       margin-top: 2px;
       transition: color 0.2s ease;
     }
 
     .splash-skip-btn:hover {
-      color: var(--text);
+      color: var(--mint);
     }
 
+    /* Splash Animations */
     @keyframes slashSweepLeft {
-      0% { opacity: 0; transform: rotate(-16deg) translate(-40%, -90px); }
-      40% { opacity: 1; }
-      100% { opacity: 0; transform: rotate(-16deg) translate(40%, -90px); }
+      0% { opacity: 0; transform: rotate(-16deg) translate(-45%, -90px); }
+      35% { opacity: 0.85; }
+      100% { opacity: 0; transform: rotate(-16deg) translate(45%, -90px); }
     }
 
     @keyframes slashSweepRight {
-      0% { opacity: 0; transform: rotate(-16deg) translate(40%, 90px); }
-      40% { opacity: 1; }
-      100% { opacity: 0; transform: rotate(-16deg) translate(-40%, 90px); }
-    }
-
-    @keyframes emblemDrop {
-      0% { opacity: 0; transform: scale(1.9) translateY(-16px); }
-      100% { opacity: 1; transform: scale(1) translateY(0); }
-    }
-
-    @keyframes shockwaveExpand {
-      0% { opacity: 0.9; transform: scale(0.7); }
-      100% { opacity: 0; transform: scale(3.4); }
-    }
-
-    @keyframes brandSlam {
-      0% { opacity: 0; letter-spacing: 0.45em; transform: scale(1.45); }
-      100% { opacity: 1; letter-spacing: 0.22em; transform: scale(1); }
+      0% { opacity: 0; transform: rotate(-16deg) translate(45%, 90px); }
+      35% { opacity: 0.85; }
+      100% { opacity: 0; transform: rotate(-16deg) translate(-45%, 90px); }
     }
 
     @keyframes stageImpactShake {
-      0%, 100% { transform: translate3d(0, 0, 0); }
-      25% { transform: translate3d(-4px, 3px, 0); }
-      50% { transform: translate3d(4px, -2px, 0); }
-      75% { transform: translate3d(-2px, -2px, 0); }
+      0%, 100% { transform: translate(0, 0); }
+      25% { transform: translate(-4px, 3px); }
+      50% { transform: translate(4px, -2px); }
+      75% { transform: translate(-2px, -2px); }
+    }
+
+    @keyframes auraGlow {
+      0% { opacity: 0; transform: scale(0.75); }
+      45% { opacity: 1; transform: scale(1.05); }
+      100% { opacity: 0.75; transform: scale(1); }
+    }
+
+    @keyframes shockwaveExpand {
+      0% { opacity: 0.9; transform: scale(0.5); }
+      100% { opacity: 0; transform: scale(4.2); }
+    }
+
+    @keyframes emblemDrop {
+      0% { opacity: 0; transform: translateY(-28px) scale(0.8); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes brandSlam {
+      0% { opacity: 0; transform: scale(1.24); letter-spacing: 0.34em; }
+      100% { opacity: 1; transform: scale(1); letter-spacing: 0.22em; }
     }
 
     @keyframes boldLineWipe {
-      0% { clip-path: inset(0 100% 0 0); transform: translateX(-14px); }
+      0% { clip-path: inset(0 100% 0 0); transform: translateX(-16px); }
       100% { clip-path: inset(0 0% 0 0); transform: translateX(0); }
     }
 
     @keyframes sheenSweep {
       0% { left: -40%; }
-      100% { left: 130%; }
+      100% { left: 135%; }
     }
 
     @keyframes subFadeUp {
@@ -561,15 +638,14 @@
       100% { opacity: 1; transform: translateY(0); }
     }
 
-    @keyframes auraGlow {
-      0% { opacity: 0; transform: scale(0.75); }
-      50% { opacity: 1; transform: scale(1.05); }
-      100% { opacity: 0.85; transform: scale(1); }
+    @keyframes eqPulse {
+      0% { height: 4px; }
+      100% { height: 14px; }
     }
 
-    @keyframes eqPulse {
-      0% { height: 4px; opacity: 0.45; }
-      100% { height: 14px; opacity: 1; }
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
     }
 
     /* =========================================================
@@ -578,10 +654,10 @@
     header {
       position: sticky;
       top: 0;
-      z-index: 30;
-      background: #0b1020de;
-      backdrop-filter: blur(18px);
-      border-bottom: 1px solid #ffffff12;
+      z-index: 40;
+      background: rgba(11, 16, 32, 0.8);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(40, 54, 83, 0.65);
     }
 
     .nav {
@@ -597,57 +673,34 @@
       align-items: center;
       gap: 10px;
       font-weight: 800;
-      letter-spacing: -0.04em;
-      font-size: 1.18rem;
+      font-size: 1.08rem;
+      letter-spacing: -0.02em;
     }
 
     .brand-name span {
-      color: var(--accent);
-    }
-
-    .live-light,
-    .name-light {
-      display: inline-block;
-      border-radius: 50%;
-      background: var(--mint);
-      vertical-align: middle;
+      color: var(--mint);
     }
 
     .live-light {
       width: 9px;
       height: 9px;
-      box-shadow: 0 0 10px var(--mint), 0 0 22px rgba(116, 224, 193, 0.75);
-      animation: pulseLight 2.8s ease-in-out infinite;
-    }
-
-    .name-light {
-      width: 14px;
-      height: 14px;
-      margin-left: 14px;
-      box-shadow: 0 0 16px var(--mint), 0 0 36px rgba(116, 224, 193, 0.8), 0 0 56px rgba(157, 140, 255, 0.45);
-      animation: pulseLight 2.8s ease-in-out infinite;
-    }
-
-    @keyframes pulseLight {
-      0%, 100% {
-        opacity: 0.9;
-        transform: scale(1);
-      }
-      50% {
-        opacity: 1;
-        transform: scale(1.16);
-      }
+      border-radius: 50%;
+      background: var(--mint);
+      box-shadow: 0 0 12px var(--mint);
+      animation: pulseDot 2s infinite;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 30px;
+      gap: 28px;
+      font-size: 0.94rem;
+      font-weight: 500;
       color: var(--muted);
-      font-size: 0.92rem;
     }
 
     .nav-links a {
+      padding: 6px 2px;
       transition: color 0.2s ease;
     }
 
@@ -656,187 +709,170 @@
     }
 
     .nav-actions {
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
 
     .quick-jump-btn {
       display: inline-flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       padding: 9px 14px;
       border-radius: 12px;
-      background: #121b33cc;
+      background: rgba(17, 26, 48, 0.9);
       border: 1px solid var(--line);
       color: var(--muted);
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       font-weight: 600;
-      transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+      transition: border-color 0.2s ease, color 0.2s ease;
     }
 
     .quick-jump-btn:hover {
       border-color: var(--mint);
       color: var(--text);
-      transform: translateY(-1px);
     }
 
     .quick-jump-btn kbd {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       font-family: 'DM Mono', monospace;
       font-size: 0.72rem;
       color: var(--mint);
-      background: #0b1020;
-      border: 1px solid #2d3e60;
-      padding: 3px 7px;
-      border-radius: 7px;
-    }
-
-    .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      padding: 12px 20px;
-      border-radius: 12px;
-      background: var(--accent);
-      color: #111329;
-      font-weight: 800;
-      font-size: 0.92rem;
-      border: 1px solid transparent;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .button:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 28px #9d8cff38;
     }
 
     .menu-btn {
       display: none;
-      background: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--panel);
       border: 1px solid var(--line);
       color: var(--text);
-      border-radius: 12px;
-      padding: 8px 12px;
+      font-size: 1.15rem;
+      align-items: center;
+      justify-content: center;
     }
 
     /* =========================================================
-       5. Hero Section & Profile Visual
+       5. Hero Section
        ========================================================= */
     .hero-wrap {
-      padding: 0;
+      padding-block: clamp(56px, 8vw, 108px);
     }
 
     .hero {
-      min-height: calc(100vh - 76px);
-      max-height: 780px;
       display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
+      grid-template-columns: 1.2fr 0.85fr;
       align-items: center;
-      gap: 56px;
-      padding: 56px 0 68px;
+      gap: clamp(36px, 6vw, 80px);
     }
 
     .eyebrow {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 22px;
+      margin-bottom: 16px;
     }
 
-    h1 {
-      font-size: clamp(2.7rem, 4.9vw, 4.4rem);
-      line-height: 1.12;
-      letter-spacing: -0.05em;
-      margin: 0 0 24px;
-      max-width: 760px;
+    .hero-copy h1 {
+      margin: 0 0 20px;
+      font-size: clamp(2.35rem, 4.9vw, 4.15rem);
+      font-weight: 800;
+      line-height: 1.09;
+      letter-spacing: -0.035em;
     }
 
     .gradient {
-      background: linear-gradient(110deg, #b6aaff 5%, #75e5cb 85%);
+      background: linear-gradient(105deg, var(--accent), var(--mint));
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
     }
 
-    .hero p {
+    .name-light {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      margin-left: 8px;
+      border-radius: 50%;
+      background: var(--mint);
+      box-shadow: 0 0 18px var(--mint);
+      vertical-align: middle;
+    }
+
+    .hero-copy p {
+      margin: 0 0 24px;
+      max-width: 60ch;
       font-size: 1.06rem;
-      line-height: 1.72;
       color: var(--muted);
-      max-width: 630px;
-      margin: 0 0 26px;
     }
 
     .micro-note {
-      font-size: 0.85rem;
-      color: #9aa7c4;
+      display: inline-flex;
+      align-items: center;
+      padding: 9px 15px;
+      border-radius: 999px;
+      background: rgba(17, 26, 48, 0.85);
+      border: 1px solid var(--line);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.76rem;
+      color: var(--yellow);
     }
 
+    /* Hero Profile Card & Orbit */
     .visual {
       position: relative;
       display: grid;
       place-items: center;
-      min-height: 400px;
-      padding: 20px;
+      padding: 24px;
     }
 
     .orbit {
       position: absolute;
-      width: min(100%, 380px);
-      aspect-ratio: 1;
-      border: 1px solid #9d8cff45;
+      width: min(370px, 86vw);
+      height: min(370px, 86vw);
       border-radius: 50%;
-      box-shadow: 0 0 80px #9d8cff14, inset 0 0 70px #74e0c10e;
-    }
-
-    .orbit::before,
-    .orbit::after {
-      content: "";
-      position: absolute;
-      border: 1px solid #74e0c133;
-      border-radius: 50%;
-      inset: 12%;
-    }
-
-    .orbit::after {
-      inset: 25%;
-      border-color: #f4d58b35;
+      border: 1px dashed rgba(116, 224, 193, 0.25);
+      pointer-events: none;
     }
 
     .profile-card {
-      position: relative;
-      z-index: 1;
-      width: min(84%, 300px);
-      padding: 22px;
-      border: 1px solid #ffffff22;
-      border-radius: 28px;
-      background: linear-gradient(145deg, #1d2a48f5, #111a30fa);
-      box-shadow: 0 28px 70px #00000088;
-      transform: rotate(2deg);
+      width: 100%;
+      max-width: 340px;
+      padding: 26px 24px;
+      border-radius: var(--radius);
+      background: linear-gradient(155deg, rgba(21, 31, 57, 0.94), rgba(17, 26, 48, 0.92));
+      border: 1px solid var(--line);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      text-align: center;
     }
 
     .avatar {
-      height: 188px;
+      width: 170px;
+      height: 136px;
+      margin: 0 auto 14px;
       border-radius: 18px;
-      background: linear-gradient(135deg, #28234e, #173c48);
+      background: rgba(11, 16, 32, 0.65);
+      border: 1px solid rgba(157, 140, 255, 0.22);
       display: grid;
       place-items: center;
       overflow: hidden;
     }
 
     .avatar svg {
-      width: 85%;
-      height: 85%;
+      width: 100%;
+      height: 100%;
     }
 
     .profile-card h3 {
-      margin: 16px 0 2px;
-      font-size: 1.2rem;
+      margin: 0 0 4px;
+      font-size: 1.24rem;
+      font-weight: 700;
     }
 
     .profile-card p {
-      font-size: 0.85rem;
-      margin: 0;
+      margin: 0 0 16px;
+      font-size: 0.9rem;
       color: var(--muted);
     }
 
@@ -844,157 +880,143 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.76rem;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(116, 224, 193, 0.1);
+      border: 1px solid rgba(116, 224, 193, 0.28);
+      font-size: 0.8rem;
+      font-weight: 600;
       color: var(--mint);
-      margin-top: 14px;
     }
 
     .status i {
-      width: 7px;
-      height: 7px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       background: var(--mint);
-      box-shadow: 0 0 12px var(--mint);
-      flex-shrink: 0;
+      box-shadow: 0 0 10px var(--mint);
     }
 
     .float-tag {
       position: absolute;
-      z-index: 2;
       padding: 9px 14px;
-      border: 1px solid #ffffff24;
-      border-radius: 14px;
-      background: #141e36f2;
-      backdrop-filter: blur(8px);
+      border-radius: 13px;
+      background: rgba(17, 26, 48, 0.95);
+      border: 1px solid var(--line);
+      font-size: 0.82rem;
+      font-weight: 600;
       color: var(--text);
-      font-size: 0.78rem;
-      font-weight: 500;
-      box-shadow: 0 12px 28px #00000066;
-      white-space: nowrap;
-      transition: transform 0.22s ease-out, border-color 0.2s ease;
-      will-change: transform;
-    }
-
-    .float-tag:hover {
-      border-color: var(--mint);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      transition: transform 0.25s ease;
     }
 
     .tag-one {
-      top: 7%;
-      right: 2%;
-      animation: driftOne 5.5s ease-in-out infinite;
+      top: 12px;
+      left: 6px;
     }
 
     .tag-two {
-      bottom: 4%;
-      left: 2%;
-      animation: driftTwo 6s ease-in-out infinite;
-    }
-
-    @keyframes driftOne {
-      0%, 100% { translate: 0 0; }
-      50% { translate: -10px -8px; }
-    }
-
-    @keyframes driftTwo {
-      0%, 100% { translate: 0 0; }
-      50% { translate: 10px 8px; }
+      bottom: 12px;
+      right: 6px;
     }
 
     /* =========================================================
-       6. Content Sections (About, Skills, Projects, Journey, Contact)
+       6. Section Layout & Scroll Reveal
        ========================================================= */
     section {
-      padding: 78px 0;
+      padding-block: clamp(54px, 7vw, 88px);
     }
 
     .section-head {
       display: flex;
-      align-items: flex-end;
       justify-content: space-between;
-      gap: 20px;
-      margin-bottom: 30px;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: 34px;
     }
 
     .section-head h2 {
-      font-size: clamp(1.9rem, 3.6vw, 2.8rem);
-      letter-spacing: -0.05em;
-      line-height: 1.1;
-      margin: 8px 0 0;
+      margin: 6px 0 0;
+      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
     }
 
     .section-head p {
-      max-width: 460px;
       margin: 0;
+      max-width: 44ch;
+      font-size: 0.96rem;
       color: var(--muted);
-      font-size: 0.94rem;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================================================
+       7. About Grid
+       ========================================================= */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 24px;
     }
 
     .about-quote,
-    .about-copy,
-    .skill-card,
-    .project-card,
-    .zigzag-card,
-    .contact-panel {
-      background: linear-gradient(145deg, #151f39f2, #10182c);
-      border: 1px solid var(--line);
+    .about-copy {
+      padding: 30px;
       border-radius: var(--radius);
-    }
-
-    /* About */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 0.85fr 1.15fr;
-      gap: 22px;
+      background: var(--panel);
+      border: 1px solid var(--line);
     }
 
     .about-quote {
-      padding: 30px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 240px;
+      background: linear-gradient(155deg, rgba(39, 32, 77, 0.55), var(--panel));
     }
 
     .quote-mark {
       font-size: 3rem;
-      color: var(--accent);
       line-height: 1;
+      font-weight: 800;
+      color: var(--mint);
     }
 
     .about-quote blockquote {
-      font-size: 1.35rem;
+      margin: 12px 0 18px;
+      font-size: 1.38rem;
       font-weight: 700;
-      line-height: 1.4;
-      margin: 14px 0;
+      line-height: 1.35;
+      letter-spacing: -0.02em;
     }
 
     .about-quote small {
       color: var(--muted);
-    }
-
-    .about-copy {
-      padding: 28px 32px;
-      display: flex;
-      align-items: center;
+      font-size: 0.85rem;
     }
 
     .about-list {
       list-style: none;
       margin: 0;
       padding: 0;
-      width: 100%;
       display: grid;
-      gap: 14px;
+      gap: 18px;
     }
 
     .about-list li {
       display: grid;
-      grid-template-columns: 155px 1fr;
-      gap: 14px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid #ffffff10;
-      font-size: 0.94rem;
+      gap: 4px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(40, 54, 83, 0.7);
     }
 
     .about-list li:last-child {
@@ -1004,195 +1026,189 @@
 
     .about-label {
       font-family: 'DM Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--mint);
+      font-size: 0.73rem;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.08em;
+      color: var(--mint);
     }
 
     .about-val {
-      color: var(--text);
+      font-size: 0.98rem;
       font-weight: 500;
+      color: var(--text);
     }
 
-    /* Skills */
+    /* =========================================================
+       8. Skills Grid
+       ========================================================= */
     .skills-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
     }
 
     .skill-card {
-      padding: 26px;
-      transition: transform 0.25s ease, border-color 0.25s ease;
+      padding: 28px;
+      border-radius: var(--radius);
+      background: var(--panel);
+      border: 1px solid var(--line);
+      transition: transform 0.24s ease, border-color 0.24s ease;
     }
 
     .skill-card:hover {
       transform: translateY(-4px);
-      border-color: #8272d8;
+      border-color: rgba(116, 224, 193, 0.45);
     }
 
     .skill-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 13px;
-      background: #9d8cff20;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(157, 140, 255, 0.14);
+      border: 1px solid rgba(157, 140, 255, 0.32);
       color: var(--accent);
       display: grid;
       place-items: center;
-      font-size: 1.2rem;
-      margin-bottom: 16px;
+      font-size: 1.15rem;
+      margin-bottom: 18px;
     }
 
     .skill-card h3 {
-      margin: 0 0 8px;
-      font-size: 1.08rem;
+      margin: 0 0 10px;
+      font-size: 1.2rem;
     }
 
     .skill-card p {
-      margin: 0;
+      margin: 0 0 18px;
+      font-size: 0.94rem;
       color: var(--muted);
-      font-size: 0.9rem;
     }
 
     .chips {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 18px;
     }
 
     .chip {
-      font-size: 0.76rem;
-      color: #dde3f4;
-      background: #ffffff0d;
-      border: 1px solid #ffffff18;
-      padding: 6px 11px;
-      border-radius: 10px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--line);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text);
     }
 
-    /* Projects — 3-Card Layout */
+    /* =========================================================
+       9. Projects Grid
+       ========================================================= */
     .projects-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
     }
 
     .project-card {
-      padding: 28px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+      padding: 28px;
+      border-radius: var(--radius);
+      background: var(--panel);
+      border: 1px solid var(--line);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .project-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--mint);
-      box-shadow: 0 18px 42px #00000066;
+      transform: translateY(-5px);
+      border-color: rgba(116, 224, 193, 0.55);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.38);
     }
 
     .project-top {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      margin-bottom: 14px;
+      align-items: center;
+      margin-bottom: 16px;
     }
 
     .project-cat {
       font-family: 'DM Mono', monospace;
-      font-size: 0.76rem;
+      font-size: 0.73rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       color: var(--mint);
-      letter-spacing: 0.04em;
     }
 
     .project-arrow {
-      font-size: 1rem;
-      color: var(--muted);
-      transition: transform 0.2s ease, color 0.2s ease;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      font-size: 0.95rem;
+      color: var(--text);
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
     .project-card:hover .project-arrow {
-      color: var(--mint);
-      transform: translate(3px, -3px);
+      background: var(--mint);
+      color: #0b1020;
     }
 
     .project-card h3 {
       margin: 0 0 10px;
-      font-size: 1.25rem;
+      font-size: 1.24rem;
       letter-spacing: -0.02em;
     }
 
     .project-card p {
-      margin: 0 0 22px;
+      margin: 0 0 20px;
+      font-size: 0.93rem;
       color: var(--muted);
-      font-size: 0.92rem;
-      line-height: 1.6;
     }
 
     .project-tags {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: auto;
     }
 
     .project-tags span {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.74rem;
-      color: #cdd5e8;
-      background: #0b102099;
-      border: 1px solid var(--line);
       padding: 5px 10px;
       border-radius: 8px;
+      background: rgba(11, 16, 32, 0.72);
+      border: 1px solid rgba(40, 54, 83, 0.9);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
     }
 
-    /* Zig-Zag Education & Journey Timeline */
+    /* =========================================================
+       10. Education & Journey Zigzag Timeline
+       ========================================================= */
     .zigzag-timeline {
       display: grid;
-      grid-template-columns: 1fr 220px 1fr;
-      align-items: stretch;
-      gap: 0;
+      grid-template-columns: 1fr 160px 1fr;
+      align-items: center;
+      gap: 16px;
     }
 
     .zigzag-card {
-      padding: 26px 28px;
-      transition: transform 0.25s ease, border-color 0.25s ease;
-    }
-
-    .zigzag-card:hover {
-      transform: translateY(-3px);
-      border-color: #8272d8;
-    }
-
-    .zigzag-left {
-      align-self: start;
-    }
-
-    .zigzag-right {
-      align-self: end;
-      margin-top: 56px;
-    }
-
-    .zigzag-connector {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px 0;
-    }
-
-    .zigzag-connector svg {
-      width: 100%;
-      height: 110px;
-      overflow: visible;
-      filter: drop-shadow(0 0 10px rgba(116, 224, 193, 0.35));
+      padding: 28px;
+      border-radius: var(--radius);
+      background: var(--panel);
+      border: 1px solid var(--line);
     }
 
     .zigzag-meta {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 10px;
-      margin-bottom: 8px;
+      margin-bottom: 12px;
     }
 
     .zigzag-dot {
@@ -1201,7 +1217,6 @@
       border-radius: 50%;
       background: var(--mint);
       box-shadow: 0 0 12px var(--mint);
-      flex-shrink: 0;
     }
 
     .zigzag-dot.alt {
@@ -1209,52 +1224,81 @@
       box-shadow: 0 0 12px var(--accent);
     }
 
-    .zigzag-card .sub {
-      color: var(--accent);
-      font-size: 0.82rem;
-      font-weight: 700;
+    .zigzag-meta .sub {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--yellow);
     }
 
     .zigzag-card h3 {
       margin: 0 0 6px;
-      font-size: 1.08rem;
+      font-size: 1.2rem;
     }
 
     .zigzag-place {
-      margin: 0 0 10px;
-      color: var(--mint);
-      font-size: 0.84rem;
+      margin: 0 0 12px;
+      font-size: 0.9rem;
       font-weight: 600;
+      color: var(--mint);
     }
 
     .zigzag-card p:last-child {
       margin: 0;
+      font-size: 0.94rem;
       color: var(--muted);
-      font-size: 0.9rem;
     }
 
-    /* Contact */
+    .zigzag-connector svg {
+      width: 100%;
+      height: 96px;
+      display: block;
+    }
+
+    /* =========================================================
+       11. Contact Panel & Footer
+       ========================================================= */
     .contact-panel {
-      padding: clamp(28px, 4vw, 48px);
       display: grid;
       grid-template-columns: 1.05fr 0.95fr;
       gap: 32px;
-      align-items: center;
-      background: radial-gradient(ellipse at 100% 0%, #594b9b44, transparent 45%),
-                  linear-gradient(145deg, #182541, #10182c);
+      padding: clamp(28px, 5vw, 48px);
+      border-radius: calc(var(--radius) + 4px);
+      background: linear-gradient(145deg, rgba(21, 31, 57, 0.96), rgba(17, 26, 48, 0.95));
+      border: 1px solid var(--line);
     }
 
     .contact-panel h2 {
-      font-size: clamp(2rem, 3.6vw, 3rem);
-      letter-spacing: -0.05em;
-      line-height: 1.1;
-      margin: 10px 0 14px;
+      margin: 8px 0 14px;
+      font-size: clamp(1.9rem, 3.6vw, 2.8rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
     }
 
     .contact-panel p {
+      margin: 0 0 24px;
+      max-width: 48ch;
       color: var(--muted);
-      max-width: 520px;
-      margin: 0 0 22px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 22px;
+      border-radius: 13px;
+      background: linear-gradient(110deg, var(--mint), #9d8cff);
+      color: #0b1020;
+      font-weight: 800;
+      font-size: 0.92rem;
+      border: 0;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(116, 224, 193, 0.28);
     }
 
     .contact-details {
@@ -1263,58 +1307,65 @@
     }
 
     .contact-link {
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 14px 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      color: var(--muted);
-      font-size: 0.9rem;
-      transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+      gap: 14px;
+      padding: 16px 20px;
+      border-radius: 15px;
+      background: rgba(11, 16, 32, 0.65);
+      border: 1px solid var(--line);
+      transition: border-color 0.2s ease, transform 0.2s ease;
     }
 
-    .contact-link b {
-      color: var(--text);
-      font-weight: 600;
-    }
-
-    .contact-link:hover {
+    a.contact-link:hover {
       border-color: var(--mint);
-      color: var(--text);
       transform: translateX(3px);
     }
 
-    /* Footer */
+    .contact-link span {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .contact-link b {
+      font-size: 0.94rem;
+      color: var(--text);
+      word-break: break-all;
+    }
+
     footer {
-      padding: 24px 0 34px;
-      color: #8b98b5;
-      font-size: 0.84rem;
+      border-top: 1px solid rgba(40, 54, 83, 0.65);
+      padding-block: 28px;
+      color: var(--muted);
+      font-size: 0.88rem;
     }
 
     .footer-inner {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 15px;
-      border-top: 1px solid #ffffff15;
-      padding-top: 22px;
+      flex-wrap: wrap;
+      gap: 14px;
     }
 
-    .footer-inner a:hover {
-      color: var(--text);
+    .footer-inner a {
+      color: var(--mint);
+      font-weight: 600;
     }
 
     /* =========================================================
-       7. Project Details & Quick Jump Modals
+       12. Project Details Modal & Quick Jump Palette
        ========================================================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      z-index: 60;
-      background: rgba(6, 9, 18, 0.78);
-      backdrop-filter: blur(10px);
+      z-index: 90;
+      background: rgba(4, 7, 15, 0.78);
+      backdrop-filter: blur(8px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -1326,42 +1377,38 @@
     }
 
     .modal-box {
-      width: 100%;
-      max-width: 640px;
-      background: #121722;
-      border: 1px solid #2b3854;
-      border-radius: 20px;
+      width: min(640px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
       padding: 30px;
-      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.85);
-      animation: modalIn 0.2s ease-out;
-    }
-
-    @keyframes modalIn {
-      from { opacity: 0; transform: translateY(10px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+      border-radius: var(--radius);
+      background: var(--panel2);
+      border: 1px solid var(--line);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.7);
     }
 
     .modal-header {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      margin-bottom: 10px;
+      align-items: center;
+      margin-bottom: 12px;
     }
 
     .modal-cat {
       font-family: 'DM Mono', monospace;
-      font-size: 0.8rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       color: var(--mint);
     }
 
     .modal-close-icon {
-      background: #182030;
+      padding: 6px 11px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
       border: 1px solid var(--line);
       color: var(--muted);
-      border-radius: 10px;
-      padding: 6px 11px;
       font-size: 0.85rem;
-      transition: border-color 0.2s ease, color 0.2s ease;
     }
 
     .modal-close-icon:hover {
@@ -1370,50 +1417,49 @@
     }
 
     .modal-box h3 {
-      margin: 0 0 14px;
+      margin: 0 0 10px;
       font-size: 1.55rem;
-      letter-spacing: -0.03em;
+      letter-spacing: -0.02em;
     }
 
     .modal-desc {
-      margin: 0 0 22px;
-      color: #c5cfe3;
+      margin: 0 0 20px;
+      color: var(--muted);
       font-size: 0.96rem;
-      line-height: 1.65;
     }
 
     .modal-section-label {
       font-family: 'DM Mono', monospace;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       letter-spacing: 0.08em;
-      color: #8f9bb5;
+      color: var(--yellow);
       margin-bottom: 10px;
     }
 
     .modal-highlights {
       margin: 0 0 22px;
-      padding-left: 18px;
-      color: #d6dff0;
-      font-size: 0.92rem;
+      padding-left: 20px;
       display: grid;
       gap: 8px;
+      color: var(--text);
+      font-size: 0.93rem;
     }
 
     .modal-stack {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 26px;
+      margin-bottom: 24px;
     }
 
     .modal-stack span {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.78rem;
-      color: #dbe3f5;
-      background: #182030;
-      border: 1px solid var(--line);
       padding: 6px 12px;
-      border-radius: 9px;
+      border-radius: 999px;
+      background: rgba(11, 16, 32, 0.75);
+      border: 1px solid var(--line);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--mint);
     }
 
     .modal-actions {
@@ -1423,65 +1469,51 @@
       gap: 12px;
     }
 
-    .modal-live-note {
-      margin: 12px 0 0;
-      font-family: 'DM Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--yellow);
-    }
-
     .modal-primary-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px 20px;
+      padding: 11px 18px;
       border-radius: 12px;
-      background: #f5f7ff;
+      background: linear-gradient(110deg, var(--mint), #9d8cff);
       color: #0b1020;
-      font-weight: 700;
-      font-size: 0.92rem;
-      transition: transform 0.2s ease, background 0.2s ease;
-    }
-
-    .modal-primary-btn:hover {
-      background: #ffffff;
-      transform: translateY(-1px);
+      font-weight: 800;
+      font-size: 0.9rem;
     }
 
     .modal-secondary-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px 18px;
+      padding: 11px 18px;
       border-radius: 12px;
-      background: #161e2e;
+      background: rgba(255, 255, 255, 0.05);
       border: 1px solid var(--line);
       color: var(--text);
       font-weight: 600;
-      font-size: 0.92rem;
-      transition: border-color 0.2s ease, transform 0.2s ease;
+      font-size: 0.9rem;
     }
 
     .modal-secondary-btn:hover {
       border-color: var(--mint);
-      transform: translateY(-1px);
     }
 
     .modal-text-btn {
+      margin-left: auto;
       background: none;
       border: 0;
       color: var(--muted);
-      font-size: 0.92rem;
-      padding: 10px 14px;
+      font-weight: 600;
+      padding: 8px 12px;
     }
 
     .modal-text-btn:hover {
       color: var(--text);
     }
 
+    .modal-live-note {
+      margin: 14px 0 0;
+      font-size: 0.84rem;
+      color: var(--yellow);
+    }
+
+    /* Quick Jump Command Palette */
     .jump-box {
-      max-width: 540px;
-      padding: 18px;
+      padding: 20px;
     }
 
     .jump-search-wrap {
@@ -1490,172 +1522,153 @@
       gap: 12px;
       padding-bottom: 14px;
       border-bottom: 1px solid var(--line);
+      margin-bottom: 14px;
     }
 
     .jump-search-wrap input {
       flex: 1;
-      background: transparent;
+      background: none;
       border: 0;
       color: var(--text);
-      font: inherit;
-      font-size: 0.95rem;
+      font-size: 0.98rem;
       outline: none;
     }
 
     .jump-list {
       list-style: none;
-      margin: 12px 0 0;
+      margin: 0;
       padding: 0;
       display: grid;
       gap: 6px;
-      max-height: 320px;
-      overflow-y: auto;
     }
 
     .jump-list button {
       width: 100%;
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
+      gap: 12px;
       padding: 11px 14px;
-      border-radius: 11px;
-      background: transparent;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
       border: 1px solid transparent;
       color: var(--text);
-      font-size: 0.9rem;
       text-align: left;
+      font-size: 0.92rem;
     }
 
     .jump-list button:hover {
-      background: #182238;
-      border-color: var(--line);
+      background: rgba(116, 224, 193, 0.1);
+      border-color: rgba(116, 224, 193, 0.35);
     }
 
     .jump-list kbd {
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(11, 16, 32, 0.8);
+      border: 1px solid var(--line);
       font-family: 'DM Mono', monospace;
       font-size: 0.72rem;
-      color: var(--mint);
-      background: #0b1020;
-      padding: 3px 8px;
-      border-radius: 6px;
-      border: 1px solid #263552;
-    }
-
-    /* Scroll Reveal Animation */
-    .reveal {
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.65s ease, transform 0.65s ease;
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: none;
+      color: var(--muted);
     }
 
     /* =========================================================
-       8. Responsive Breakpoints
+       13. Responsive Breakpoints
        ========================================================= */
     @media (max-width: 960px) {
-      .hero {
-        min-height: 0;
-        max-height: none;
-        grid-template-columns: 1fr;
-        gap: 32px;
-        padding: 52px 0 64px;
-      }
+      .hero,
       .about-grid,
       .contact-panel {
         grid-template-columns: 1fr;
       }
+
       .skills-grid,
       .projects-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
+
       .zigzag-timeline {
         grid-template-columns: 1fr;
-        gap: 18px;
       }
-      .zigzag-right {
-        margin-top: 0;
-      }
+
       .zigzag-connector {
         display: none;
       }
+
       .section-head {
-        align-items: flex-start;
         flex-direction: column;
+        align-items: flex-start;
       }
     }
 
-    @media (max-width: 680px) {
-      .wrap {
-        padding-inline: 22px;
-      }
-      .nav {
-        height: 66px;
-      }
+    @media (max-width: 720px) {
       .menu-btn {
-        display: block;
+        display: inline-flex;
       }
+
       .nav-links {
-        display: none;
         position: absolute;
-        top: 66px;
+        top: 76px;
         left: 0;
         right: 0;
-        padding: 18px 22px 22px;
-        background: #0b1020fa;
-        border-bottom: 1px solid var(--line);
         flex-direction: column;
-        align-items: stretch;
-        gap: 15px;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 20px 28px;
+        background: rgba(11, 16, 32, 0.97);
+        border-bottom: 1px solid var(--line);
+        display: none;
       }
+
       .nav-links.open {
         display: flex;
       }
-      .quick-jump-btn kbd {
-        display: none;
-      }
-      .about-list li {
-        grid-template-columns: 1fr;
-        gap: 4px;
-      }
+
       .skills-grid,
       .projects-grid {
         grid-template-columns: 1fr;
       }
-      .footer-inner {
-        flex-direction: column;
-        align-items: flex-start;
+
+      .tag-one,
+      .tag-two {
+        position: static;
+        margin-top: 10px;
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .boot-splash {
-        display: none !important;
-      }
       *,
       *::before,
       *::after {
-        scroll-behavior: auto !important;
-        transition: none !important;
-        animation: none !important;
-      }
-      .reveal {
-        opacity: 1;
-        transform: none;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
       }
     }
   </style>
 </head>
 <body>
   <!-- EA Sports-Style Cinematic Startup Boot Screen -->
-  <div class="boot-splash" id="bootSplash" aria-label="Portfolio startup intro">
+  <div class="boot-splash is-gated" id="bootSplash" aria-label="Portfolio startup intro">
     <div class="splash-curtain splash-curtain-top" aria-hidden="true"></div>
     <div class="splash-curtain splash-curtain-bottom" aria-hidden="true"></div>
 
-    <!-- Voice Toggle / Audio Unlock Button -->
+    <!-- Pre-Boot Sound / Volume Permission Prompt -->
+    <div class="splash-gate glow-box" id="splashGate" role="dialog" aria-modal="true" aria-labelledby="splashGateTitle">
+      <div class="splash-gate-badge">🔊 Audio Permission · saksham.ops</div>
+      <h2 id="splashGateTitle">Enable Sound for Full Intro?</h2>
+      <p>Allow volume &amp; voiceover before starting so the boot audio and intro animation play together in sync.</p>
+      <div class="splash-gate-actions">
+        <button class="splash-gate-primary glow-btn" id="enableAudioBtn" type="button">
+          <span>🔊 Allow Sound &amp; Enter</span>
+        </button>
+        <button class="splash-gate-secondary" id="muteAudioBtn" type="button">
+          <span>🔇 Enter Without Sound</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Voice Toggle Button (shown during playback) -->
     <button class="splash-voice-btn glow-btn" id="splashVoiceBtn" type="button" aria-pressed="true">
       <span id="splashVoiceIcon">🔊</span>
       <span id="splashVoiceLabel">Voice: ON</span>
@@ -1709,11 +1722,6 @@
         <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         <span>BUILDING · BREAKING · SECURING</span>
         <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-      </div>
-
-      <!-- Prompt shown only if the browser blocks initial autoplay -->
-      <div class="splash-tap-hint" id="splashTapHint">
-        🔊 Tap anywhere or click Voice to hear intro
       </div>
     </div>
 
@@ -2097,181 +2105,152 @@
        1. EA Sports-Style Cinematic Startup Boot Screen & Audio
        ========================================================= */
     const bootSplash = document.getElementById('bootSplash');
+    const splashGate = document.getElementById('splashGate');
+    const enableAudioBtn = document.getElementById('enableAudioBtn');
+    const muteAudioBtn = document.getElementById('muteAudioBtn');
     const splashFill = document.getElementById('splashFill');
     const splashPercent = document.getElementById('splashPercent');
     const splashStatus = document.getElementById('splashStatus');
     const splashVoiceBtn = document.getElementById('splashVoiceBtn');
     const splashVoiceIcon = document.getElementById('splashVoiceIcon');
     const splashVoiceLabel = document.getElementById('splashVoiceLabel');
-    const splashTapHint = document.getElementById('splashTapHint');
     const splashSkipBtn = document.getElementById('splashSkipBtn');
 
     let splashExitTimer = null;
     let splashHideTimer = null;
     let splashProgressTimer = null;
     let splashVoiceTimer = null;
-    let autoplayCheckTimer = null;
     let voiceEnabled = true;
     let voiceActuallySpoken = false;
     let voiceAttemptInFlight = false;
     let speechSessionLocked = false;
-    let autoSpeechAttempted = false;
     let soundActuallyPlayed = false;
-    let unlockGestureHandler = null;
     let cachedDeepVoice = null;
     let sharedAudioCtx = null;
 
-    function updateVoiceButtonUI(needsClick = false) {
+    function updateVoiceButtonUI() {
       if (!splashVoiceBtn || !splashVoiceIcon || !splashVoiceLabel) return;
       splashVoiceBtn.setAttribute('aria-pressed', String(voiceEnabled));
-
-      if (!voiceEnabled) {
-        splashVoiceIcon.textContent = '🔇';
-        splashVoiceLabel.textContent = 'Voice: OFF';
-        splashVoiceBtn.classList.remove('needs-click');
-        if (splashTapHint) splashTapHint.classList.remove('is-visible');
-        return;
-      }
-
-      if (needsClick && !voiceActuallySpoken) {
-        splashVoiceIcon.textContent = '🔊';
-        splashVoiceLabel.textContent = 'Voice: Tap to Speak';
-        splashVoiceBtn.classList.add('needs-click');
-        if (splashTapHint) splashTapHint.classList.add('is-visible');
-      } else {
-        splashVoiceIcon.textContent = '🔊';
-        splashVoiceLabel.textContent = 'Voice: ON';
-        splashVoiceBtn.classList.remove('needs-click');
-        if (splashTapHint) splashTapHint.classList.remove('is-visible');
-      }
+      splashVoiceIcon.textContent = voiceEnabled ? '🔊' : '🔇';
+      splashVoiceLabel.textContent = voiceEnabled ? 'Voice: ON' : 'Voice: OFF';
     }
 
     function getSharedAudioContext() {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx) return null;
-      if (!sharedAudioCtx || sharedAudioCtx.state === 'closed') {
-        sharedAudioCtx = new AudioCtx();
+      if (!sharedAudioCtx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) {
+          sharedAudioCtx = new AudioCtx();
+        }
       }
       return sharedAudioCtx;
     }
 
-    /* FC Mobile-inspired stadium transient snap, sub-bass punch, and synth swell */
-    function playDarkSubBassAudio(forcePlay = false) {
-      if (!voiceEnabled || (soundActuallyPlayed && !forcePlay)) return;
+    function playDarkSubBassAudio(fromUserGesture = false) {
+      if (!voiceEnabled || soundActuallyPlayed) return false;
       try {
         const ctx = getSharedAudioContext();
-        if (!ctx) return;
+        if (!ctx) return false;
 
         if (ctx.state === 'suspended') {
           ctx.resume().catch(() => {});
         }
-        if (ctx.state !== 'running' && !forcePlay) {
-          return;
+        if (ctx.state !== 'running' && !fromUserGesture) {
+          return false;
         }
 
         soundActuallyPlayed = true;
-        const now = ctx.currentTime + 0.02;
+        const now = ctx.currentTime;
 
-        // 1. Crisp opening stadium transient snap (noise burst through bandpass)
-        const bufferSize = Math.floor(ctx.sampleRate * 0.14);
+        // 1. FC Mobile-style crisp stadium transient snap + punchy sub-bass hit at 0.0s
+        const bufferSize = Math.floor(ctx.sampleRate * 0.22);
         const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
         const data = noiseBuffer.getChannelData(0);
         for (let i = 0; i < bufferSize; i++) {
-          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.024));
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.032));
         }
-        const noise = ctx.createBufferSource();
-        noise.buffer = noiseBuffer;
-
+        const snapSource = ctx.createBufferSource();
+        snapSource.buffer = noiseBuffer;
         const snapFilter = ctx.createBiquadFilter();
         snapFilter.type = 'bandpass';
-        snapFilter.frequency.setValueAtTime(1950, now);
-        snapFilter.Q.setValueAtTime(1.4, now);
-
+        snapFilter.frequency.setValueAtTime(1650, now);
+        snapFilter.Q.setValueAtTime(1.1, now);
         const snapGain = ctx.createGain();
-        snapGain.gain.setValueAtTime(0.65, now);
-        snapGain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+        snapGain.gain.setValueAtTime(0.45, now);
+        snapGain.gain.exponentialRampToValueAtTime(0.001, now + 0.21);
+        snapSource.connect(snapFilter).connect(snapGain).connect(ctx.destination);
+        snapSource.start(now);
 
-        noise.connect(snapFilter);
-        snapFilter.connect(snapGain);
-        snapGain.connect(ctx.destination);
-        noise.start(now);
-
-        // 2. Heavy sub-bass kick drop on boot impact
+        // Deep sub-bass thump dropping from 140Hz -> 36Hz
         const subOsc = ctx.createOscillator();
         const subGain = ctx.createGain();
         subOsc.type = 'sine';
-        subOsc.frequency.setValueAtTime(145, now);
-        subOsc.frequency.exponentialRampToValueAtTime(34, now + 0.55);
-
-        subGain.gain.setValueAtTime(0.001, now);
-        subGain.gain.linearRampToValueAtTime(0.55, now + 0.015);
-        subGain.gain.exponentialRampToValueAtTime(0.001, now + 0.9);
-
-        subOsc.connect(subGain);
-        subGain.connect(ctx.destination);
+        subOsc.frequency.setValueAtTime(140, now);
+        subOsc.frequency.exponentialRampToValueAtTime(36, now + 0.42);
+        subGain.gain.setValueAtTime(0.55, now);
+        subGain.gain.exponentialRampToValueAtTime(0.001, now + 0.48);
+        subOsc.connect(subGain).connect(ctx.destination);
         subOsc.start(now);
-        subOsc.stop(now + 0.92);
+        subOsc.stop(now + 0.5);
 
-        // 3. Rising stadium synth power-chord swell
-        const chordFreqs = [110, 164.81, 220, 329.63];
-        const swellFilter = ctx.createBiquadFilter();
-        swellFilter.type = 'lowpass';
-        swellFilter.frequency.setValueAtTime(240, now + 0.08);
-        swellFilter.frequency.exponentialRampToValueAtTime(2600, now + 0.85);
-
-        const swellGain = ctx.createGain();
-        swellGain.gain.setValueAtTime(0.001, now + 0.08);
-        swellGain.gain.linearRampToValueAtTime(0.16, now + 0.52);
-        swellGain.gain.exponentialRampToValueAtTime(0.001, now + 1.45);
-
-        swellFilter.connect(swellGain);
-        swellGain.connect(ctx.destination);
-
-        chordFreqs.forEach((freq, idx) => {
+        // 2. Rising FC Mobile-style futuristic synth chord swell (0.12s -> 1.15s)
+        [110, 164.81, 220].forEach((freq) => {
           const osc = ctx.createOscillator();
-          osc.type = idx % 2 === 0 ? 'sawtooth' : 'triangle';
-          osc.frequency.setValueAtTime(freq, now + 0.08);
-          osc.connect(swellFilter);
-          osc.start(now + 0.08);
-          osc.stop(now + 1.48);
+          const filter = ctx.createBiquadFilter();
+          const gain = ctx.createGain();
+
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(freq, now + 0.12);
+          osc.frequency.exponentialRampToValueAtTime(freq * 1.03, now + 1.15);
+
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(240, now + 0.12);
+          filter.frequency.exponentialRampToValueAtTime(1850, now + 0.95);
+
+          gain.gain.setValueAtTime(0.001, now + 0.12);
+          gain.gain.linearRampToValueAtTime(0.065, now + 0.58);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 1.25);
+
+          osc.connect(filter).connect(gain).connect(ctx.destination);
+          osc.start(now + 0.12);
+          osc.stop(now + 1.28);
         });
 
-        // 4. Secondary punch at 0.52s matching brand slam
-        const hit2Osc = ctx.createOscillator();
-        const hit2Gain = ctx.createGain();
-        hit2Osc.type = 'triangle';
-        hit2Osc.frequency.setValueAtTime(115, now + 0.52);
-        hit2Osc.frequency.exponentialRampToValueAtTime(38, now + 1.15);
+        // 3. Secondary impact pulse on "IT'S IN THE CODE." wipe at 0.92s
+        const pulseOsc = ctx.createOscillator();
+        const pulseGain = ctx.createGain();
+        pulseOsc.type = 'triangle';
+        pulseOsc.frequency.setValueAtTime(92, now + 0.92);
+        pulseOsc.frequency.exponentialRampToValueAtTime(42, now + 1.35);
+        pulseGain.gain.setValueAtTime(0.28, now + 0.92);
+        pulseGain.gain.exponentialRampToValueAtTime(0.001, now + 1.38);
+        pulseOsc.connect(pulseGain).connect(ctx.destination);
+        pulseOsc.start(now + 0.92);
+        pulseOsc.stop(now + 1.4);
 
-        hit2Gain.gain.setValueAtTime(0.001, now + 0.52);
-        hit2Gain.gain.linearRampToValueAtTime(0.42, now + 0.54);
-        hit2Gain.gain.exponentialRampToValueAtTime(0.001, now + 1.2);
-
-        hit2Osc.connect(hit2Gain);
-        hit2Gain.connect(ctx.destination);
-        hit2Osc.start(now + 0.52);
-        hit2Osc.stop(now + 1.22);
+        return true;
       } catch (err) {
-        // Ignore Web Audio restriction errors silently
+        return false;
       }
     }
 
     function pickDeepAnnouncerVoice() {
       if (cachedDeepVoice) return cachedDeepVoice;
       if (!('speechSynthesis' in window)) return null;
-      const voices = window.speechSynthesis.getVoices();
-      if (!voices || !voices.length) return null;
 
-      const preferred = [
-        'Microsoft Guy Online (Natural)',
-        'Microsoft Christopher Online (Natural)',
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices.length) return null;
+
+      const preferredNames = [
+        'Microsoft Christopher',
+        'Microsoft Guy',
+        'Microsoft Ryan',
         'Google UK English Male',
         'Daniel',
         'Alex',
-        'Microsoft David'
+        'Fred'
       ];
 
-      for (const name of preferred) {
+      for (const name of preferredNames) {
         const match = voices.find((v) => v.name.includes(name));
         if (match) {
           cachedDeepVoice = match;
@@ -2279,8 +2258,7 @@
         }
       }
 
-      const englishMale = voices.find((v) => /en/i.test(v.lang) && /male|david|mark|george|daniel|guy/i.test(v.name));
-      cachedDeepVoice = englishMale || voices.find((v) => /en/i.test(v.lang)) || voices[0];
+      cachedDeepVoice = voices.find((v) => v.lang && v.lang.startsWith('en')) || voices[0];
       return cachedDeepVoice;
     }
 
@@ -2291,20 +2269,18 @@
       };
     }
 
-    function speakIntimidatingLine(onFinish, isAutoAttempt = false) {
+    function speakIntimidatingLine(onFinish) {
       if (!voiceEnabled || voiceActuallySpoken || voiceAttemptInFlight) {
         return false;
       }
 
       if (!('speechSynthesis' in window)) {
-        if (!isAutoAttempt && onFinish) onFinish();
+        if (onFinish) onFinish();
         return false;
       }
 
       try {
-        if (isAutoAttempt && (window.speechSynthesis.speaking || window.speechSynthesis.pending)) {
-          return false;
-        }
+        window.speechSynthesis.cancel();
         if (window.speechSynthesis.paused) {
           window.speechSynthesis.resume();
         }
@@ -2321,9 +2297,6 @@
         // Retain reference so Chromium does not garbage-collect the utterance mid-speech
         window.__bootUtterance = utterance;
         voiceAttemptInFlight = true;
-        if (isAutoAttempt) {
-          autoSpeechAttempted = true;
-        }
 
         let finished = false;
         const completeOnce = () => {
@@ -2337,8 +2310,7 @@
           voiceActuallySpoken = true;
           voiceAttemptInFlight = false;
           speechSessionLocked = true;
-          cleanupBootGestureListeners();
-          updateVoiceButtonUI(false);
+          updateVoiceButtonUI();
           if (splashStatus) {
             splashStatus.textContent = "ACCESS GRANTED · IT'S IN THE CODE.";
           }
@@ -2348,15 +2320,10 @@
           setTimeout(completeOnce, 420);
         };
 
-        utterance.onerror = (ev) => {
+        utterance.onerror = () => {
           voiceAttemptInFlight = false;
-          if (ev && (ev.error === 'not-allowed' || ev.error === 'interrupted')) {
-            speechSessionLocked = false;
-            return;
-          }
-          if (!isAutoAttempt) {
-            completeOnce();
-          }
+          speechSessionLocked = false;
+          completeOnce();
         };
 
         window.speechSynthesis.speak(utterance);
@@ -2364,53 +2331,8 @@
       } catch (err) {
         voiceAttemptInFlight = false;
         speechSessionLocked = false;
-        if (!isAutoAttempt && onFinish) onFinish();
+        if (onFinish) onFinish();
         return false;
-      }
-    }
-
-    function triggerIntimidatingBootMedia() {
-      if (!bootSplash || bootSplash.classList.contains('is-exiting') || bootSplash.classList.contains('is-hidden')) {
-        return;
-      }
-
-      voiceEnabled = true;
-      updateVoiceButtonUI(false);
-
-      if (!soundActuallyPlayed) {
-        playDarkSubBassAudio(true);
-      }
-
-      if (!speechSessionLocked && !voiceActuallySpoken && !voiceAttemptInFlight) {
-        speechSessionLocked = true;
-        cleanupBootGestureListeners();
-        clearTimeout(splashExitTimer);
-        clearTimeout(autoplayCheckTimer);
-        clearTimeout(splashVoiceTimer);
-
-        splashExitTimer = setTimeout(dismissBootSplash, 5200);
-
-        const startSpeech = () => {
-          speakIntimidatingLine(() => {
-            dismissBootSplash();
-          }, false);
-        };
-
-        // Flush any blocked/pending autoplay utterance so Chromium cannot play both back-to-back
-        if (autoSpeechAttempted && 'speechSynthesis' in window) {
-          window.speechSynthesis.cancel();
-          setTimeout(startSpeech, 30);
-        } else {
-          startSpeech();
-        }
-      }
-    }
-
-    function cleanupBootGestureListeners() {
-      if (unlockGestureHandler) {
-        window.removeEventListener('pointerdown', unlockGestureHandler);
-        window.removeEventListener('keydown', unlockGestureHandler);
-        unlockGestureHandler = null;
       }
     }
 
@@ -2421,8 +2343,6 @@
       clearTimeout(splashExitTimer);
       clearTimeout(splashProgressTimer);
       clearTimeout(splashVoiceTimer);
-      clearTimeout(autoplayCheckTimer);
-      cleanupBootGestureListeners();
 
       if (splashFill) splashFill.style.width = '100%';
       if (splashPercent) splashPercent.textContent = '100%';
@@ -2433,6 +2353,59 @@
       splashHideTimer = setTimeout(() => {
         bootSplash.classList.add('is-hidden');
       }, 650);
+    }
+
+    function startBootSequence(allowSound) {
+      if (!bootSplash) return;
+
+      voiceEnabled = allowSound;
+      voiceActuallySpoken = false;
+      voiceAttemptInFlight = false;
+      speechSessionLocked = false;
+      soundActuallyPlayed = false;
+      updateVoiceButtonUI();
+
+      if (splashGate) {
+        splashGate.classList.add('is-hidden');
+      }
+      bootSplash.classList.remove('is-gated', 'is-playing', 'is-exiting', 'is-hidden');
+
+      requestAnimationFrame(() => {
+        bootSplash.classList.add('is-playing');
+      });
+
+      if (voiceEnabled) {
+        // User just clicked "Allow Sound & Enter", so Web Audio and Speech play cleanly in sync
+        playDarkSubBassAudio(true);
+
+        splashVoiceTimer = setTimeout(() => {
+          if (voiceEnabled && !speechSessionLocked && !voiceActuallySpoken && !voiceAttemptInFlight) {
+            speechSessionLocked = true;
+            speakIntimidatingLine(() => {
+              dismissBootSplash();
+            });
+          }
+        }, 460);
+      }
+
+      let pct = 0;
+      splashProgressTimer = setInterval(() => {
+        pct = Math.min(100, pct + 3);
+        if (splashFill) splashFill.style.width = `${pct}%`;
+        if (splashPercent) splashPercent.textContent = `${pct}%`;
+
+        if (splashStatus && !voiceActuallySpoken) {
+          if (pct < 38) splashStatus.textContent = 'BOOTING SECURITY KERNEL';
+          else if (pct < 76) splashStatus.textContent = 'LOADING DEFENSIVE MODULES';
+          else splashStatus.textContent = 'INITIALIZING SAKSHAM.OPS';
+        }
+
+        if (pct >= 100) {
+          clearInterval(splashProgressTimer);
+        }
+      }, 72);
+
+      splashExitTimer = setTimeout(dismissBootSplash, voiceEnabled ? 4200 : 3100);
     }
 
     function runBootSplash() {
@@ -2448,100 +2421,49 @@
       clearTimeout(splashHideTimer);
       clearTimeout(splashProgressTimer);
       clearTimeout(splashVoiceTimer);
-      clearTimeout(autoplayCheckTimer);
-      voiceActuallySpoken = false;
-      voiceAttemptInFlight = false;
-      speechSessionLocked = false;
-      autoSpeechAttempted = false;
-      soundActuallyPlayed = false;
-      updateVoiceButtonUI(false);
 
-      bootSplash.classList.remove('is-playing', 'is-exiting', 'is-hidden');
+      // Hold the intro behind the Volume Permission Gate until the visitor chooses sound or mute
       document.body.classList.add('splash-lock');
-
-      requestAnimationFrame(() => {
-        bootSplash.classList.add('is-playing');
-      });
-
-      // Attempt automatic audio + speech on startup
-      playDarkSubBassAudio(false);
-
-      splashVoiceTimer = setTimeout(() => {
-        if (!speechSessionLocked && !voiceActuallySpoken && !voiceAttemptInFlight) {
-          speakIntimidatingLine(() => {
-            dismissBootSplash();
-          }, true);
-        }
-      }, 420);
-
-      // If browser blocks initial autoplay, highlight the Voice button & keep splash ready for tap
-      autoplayCheckTimer = setTimeout(() => {
-        if (voiceEnabled && !voiceActuallySpoken) {
-          updateVoiceButtonUI(true);
-          if (splashStatus) {
-            splashStatus.textContent = 'TAP SCREEN OR CLICK VOICE TO ACTIVATE';
-          }
-          clearTimeout(splashExitTimer);
-          splashExitTimer = setTimeout(dismissBootSplash, 9000);
-        }
-      }, 1350);
-
-      let pct = 0;
-      splashProgressTimer = setInterval(() => {
-        pct = Math.min(100, pct + 3);
-        if (splashFill) splashFill.style.width = `${pct}%`;
-        if (splashPercent) splashPercent.textContent = `${pct}%`;
-
-        if (splashStatus && !voiceActuallySpoken && !splashTapHint.classList.contains('is-visible')) {
-          if (pct < 38) splashStatus.textContent = 'BOOTING SECURITY KERNEL';
-          else if (pct < 76) splashStatus.textContent = 'LOADING DEFENSIVE MODULES';
-          else splashStatus.textContent = 'INITIALIZING SAKSHAM.OPS';
-        }
-
-        if (pct >= 100) {
-          clearInterval(splashProgressTimer);
-        }
-      }, 72);
-
-      splashExitTimer = setTimeout(dismissBootSplash, 3400);
+      bootSplash.classList.add('is-gated');
+      bootSplash.classList.remove('is-playing', 'is-exiting', 'is-hidden');
+      if (splashGate) {
+        splashGate.classList.remove('is-hidden');
+      }
     }
 
     if (bootSplash) {
       runBootSplash();
 
-      unlockGestureHandler = (e) => {
-        if (e.target && e.target.closest('#splashVoiceBtn, #splashSkipBtn')) {
-          return;
-        }
-        if (voiceEnabled && !speechSessionLocked && !voiceActuallySpoken && !voiceAttemptInFlight) {
-          triggerIntimidatingBootMedia();
-        } else if (!soundActuallyPlayed) {
-          playDarkSubBassAudio(true);
-        }
-        cleanupBootGestureListeners();
-      };
-      window.addEventListener('pointerdown', unlockGestureHandler);
-      window.addEventListener('keydown', unlockGestureHandler);
+      if (enableAudioBtn) {
+        enableAudioBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          startBootSequence(true);
+        });
+      }
+
+      if (muteAudioBtn) {
+        muteAudioBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          startBootSequence(false);
+        });
+      }
 
       if (splashVoiceBtn) {
         splashVoiceBtn.addEventListener('click', (e) => {
           e.stopPropagation();
-          if (!speechSessionLocked && !voiceActuallySpoken && !voiceAttemptInFlight) {
-            triggerIntimidatingBootMedia();
-            return;
-          }
-
           voiceEnabled = !voiceEnabled;
+          updateVoiceButtonUI();
+
           if (!voiceEnabled) {
             if ('speechSynthesis' in window) window.speechSynthesis.cancel();
             voiceAttemptInFlight = false;
             speechSessionLocked = false;
-            updateVoiceButtonUI(false);
-          } else {
-            voiceActuallySpoken = false;
-            speechSessionLocked = false;
-            soundActuallyPlayed = false;
-            triggerIntimidatingBootMedia();
+          } else if (!speechSessionLocked && !voiceActuallySpoken && !voiceAttemptInFlight) {
+            speechSessionLocked = true;
+            if (!soundActuallyPlayed) playDarkSubBassAudio(true);
+            speakIntimidatingLine(() => {
+              dismissBootSplash();
+            });
           }
         });
       }
