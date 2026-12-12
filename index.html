@@ -1146,22 +1146,61 @@
       position: relative;
       display: grid;
       place-items: center;
-      padding: 24px;
+      min-height: 470px;
+      padding: 48px 24px;
       transition: transform 0.2s ease-out;
     }
 
     .orbit {
       position: absolute;
-      width: min(370px, 85vw);
-      height: min(370px, 85vw);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
       border-radius: 50%;
-      border: 1px dashed rgba(116, 224, 193, 0.26);
       pointer-events: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .orbit-1 {
+      width: min(416px, 84vw);
+      height: min(416px, 84vw);
+      transform: translate(-50%, -50%) rotateZ(-26deg) rotateX(54deg);
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .orbit-2 {
+      width: min(456px, 90vw);
+      height: min(456px, 90vw);
+      transform: translate(-50%, -50%) rotateZ(26deg) rotateX(52deg);
+      border: 1.5px dashed rgba(255, 255, 255, 0.36);
+    }
+
+    .orbit-3 {
+      width: min(492px, 94vw);
+      height: min(492px, 94vw);
+      transform: translate(-50%, -50%) rotateZ(-6deg) rotateX(62deg);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 0 36px rgba(255, 255, 255, 0.06);
+    }
+
+    .visual.is-orbit-active .orbit-1 {
+      border-color: rgba(255, 255, 255, 0.38);
+    }
+
+    .visual.is-orbit-active .orbit-2 {
+      border-color: rgba(255, 255, 255, 0.52);
+    }
+
+    .visual.is-orbit-active .orbit-3 {
+      border-color: rgba(255, 255, 255, 0.32);
+      box-shadow: 0 0 44px rgba(255, 255, 255, 0.1);
     }
 
     .profile-card {
-      width: min(340px, 100%);
-      padding: 26px 24px;
+      position: relative;
+      z-index: 2;
+      width: min(308px, 80vw);
+      padding: 24px 22px;
       border-radius: var(--radius);
       background: linear-gradient(155deg, rgba(21, 31, 57, 0.94), rgba(13, 19, 37, 0.98));
       border: 1px solid var(--line);
@@ -1170,7 +1209,7 @@
     }
 
     .avatar {
-      width: 180px;
+      width: 164px;
       margin: 0 auto 14px;
       border-radius: 18px;
       background: rgba(11, 16, 32, 0.72);
@@ -1218,28 +1257,29 @@
 
     .float-tag {
       position: absolute;
-      padding: 8px 14px;
+      top: 50%;
+      left: 50%;
+      z-index: 4;
+      padding: 7px 14px;
       border-radius: 999px;
-      background: rgba(17, 26, 48, 0.92);
-      border: 1px solid var(--line);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
-      font-size: 0.8rem;
+      background: rgba(13, 20, 39, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 16px rgba(255, 255, 255, 0.08);
+      font-size: 0.78rem;
       font-weight: 600;
+      white-space: nowrap;
       color: var(--text);
-      animation: floatSlow 4.5s ease-in-out infinite;
+      transform: translate3d(calc(-50% + var(--ox, 0px)), calc(-50% + var(--oy, 0px)), 0) scale(var(--oscale, 1));
+      opacity: var(--oop, 1);
+      will-change: transform, opacity;
     }
 
     .tag-one {
-      top: 12px;
-      left: 6px;
       color: var(--mint);
     }
 
     .tag-two {
-      bottom: 14px;
-      right: 6px;
       color: var(--accent);
-      animation-delay: 1.4s;
     }
 
     /* =========================================================
@@ -1300,23 +1340,58 @@
     .about-quote {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      justify-content: center;
+      gap: 22px;
+      padding: 32px 30px;
       background: linear-gradient(155deg, rgba(28, 36, 72, 0.9), rgba(15, 22, 42, 0.96));
     }
 
+    .quote-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
     .quote-mark {
-      font-size: 3.4rem;
-      line-height: 1;
+      font-size: 3rem;
+      line-height: 0.8;
       color: var(--mint);
       font-weight: 800;
     }
 
+    .quote-rule {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(116, 224, 193, 0.45), transparent);
+    }
+
     .about-quote blockquote {
-      margin: 12px 0 18px;
-      font-size: 1.32rem;
-      font-weight: 700;
-      line-height: 1.4;
+      margin: 0;
+      display: grid;
+      gap: 6px;
+      font-size: clamp(1.26rem, 2vw, 1.48rem);
+      font-weight: 800;
+      line-height: 1.32;
+      letter-spacing: -0.02em;
       color: var(--text);
+    }
+
+    .about-quote blockquote span {
+      display: block;
+    }
+
+    .about-quote blockquote .quote-highlight {
+      background: linear-gradient(105deg, var(--mint) 10%, #b5a7ff 85%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .quote-footer {
+      padding-top: 14px;
+      border-top: 1px solid rgba(40, 54, 83, 0.75);
+      display: flex;
+      align-items: center;
     }
 
     .about-quote small {
@@ -1324,7 +1399,7 @@
       font-family: 'DM Mono', monospace;
       font-size: 0.76rem;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
     }
 
     .about-list {
@@ -1332,14 +1407,14 @@
       margin: 0;
       padding: 0;
       display: grid;
-      gap: 16px;
+      gap: 18px;
     }
 
     .about-list li {
       display: grid;
-      grid-template-columns: 160px 1fr;
-      gap: 12px;
-      padding-bottom: 14px;
+      grid-template-columns: 155px 1fr;
+      gap: 14px;
+      padding-bottom: 16px;
       border-bottom: 1px solid rgba(40, 54, 83, 0.65);
     }
 
@@ -1351,8 +1426,9 @@
     .about-label {
       font-family: 'DM Mono', monospace;
       font-size: 0.76rem;
-      color: var(--mint);
       text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--mint);
     }
 
     .about-val {
@@ -1383,25 +1459,25 @@
     .skill-icon {
       width: 42px;
       height: 42px;
-      border-radius: 12px;
       display: grid;
       place-items: center;
-      margin-bottom: 16px;
+      border-radius: 12px;
       background: rgba(116, 224, 193, 0.12);
-      border: 1px solid rgba(116, 224, 193, 0.3);
+      border: 1px solid rgba(116, 224, 193, 0.28);
       color: var(--mint);
       font-size: 1.15rem;
+      margin-bottom: 16px;
     }
 
     .skill-card h3 {
       margin: 0 0 8px;
-      font-size: 1.15rem;
+      font-size: 1.16rem;
     }
 
     .skill-card p {
       margin: 0 0 18px;
-      color: var(--muted);
       font-size: 0.92rem;
+      color: var(--muted);
     }
 
     .chips {
@@ -1415,7 +1491,8 @@
       border-radius: 999px;
       background: rgba(11, 16, 32, 0.75);
       border: 1px solid var(--line);
-      font-size: 0.78rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.74rem;
       color: var(--text);
     }
 
@@ -1439,7 +1516,7 @@
     .project-card:hover {
       transform: translateY(-5px);
       border-color: var(--mint);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 20px 46px rgba(0, 0, 0, 0.42);
     }
 
     .project-top {
@@ -1451,27 +1528,20 @@
 
     .project-cat {
       font-family: 'DM Mono', monospace;
-      font-size: 0.74rem;
-      color: var(--yellow);
+      font-size: 0.73rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
+      color: var(--yellow);
     }
 
     .project-arrow {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--line);
+      font-size: 1.1rem;
       color: var(--mint);
-      transition: transform 0.2s ease, background 0.2s ease;
+      transition: transform 0.2s ease;
     }
 
     .project-card:hover .project-arrow {
-      transform: translate(2px, -2px);
-      background: rgba(116, 224, 193, 0.16);
+      transform: translate(3px, -3px);
     }
 
     .project-card h3 {
@@ -1481,8 +1551,8 @@
 
     .project-card p {
       margin: 0 0 20px;
-      color: var(--muted);
       font-size: 0.92rem;
+      color: var(--muted);
       flex: 1;
     }
 
@@ -1495,11 +1565,11 @@
     .project-tags span {
       padding: 4px 10px;
       border-radius: 8px;
-      background: rgba(11, 16, 32, 0.82);
-      border: 1px solid rgba(40, 54, 83, 0.9);
+      background: rgba(11, 16, 32, 0.75);
+      border: 1px solid rgba(40, 54, 83, 0.85);
       font-family: 'DM Mono', monospace;
       font-size: 0.72rem;
-      color: var(--mint);
+      color: var(--muted);
     }
 
     /* Journey Zigzag Timeline */
@@ -1525,41 +1595,40 @@
     }
 
     .zigzag-dot {
-      width: 10px;
-      height: 10px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
       background: var(--mint);
-      box-shadow: 0 0 12px var(--mint);
+      box-shadow: 0 0 10px var(--mint);
     }
 
     .zigzag-dot.alt {
       background: var(--accent);
-      box-shadow: 0 0 12px var(--accent);
+      box-shadow: 0 0 10px var(--accent);
     }
 
     .zigzag-meta .sub {
       font-family: 'DM Mono', monospace;
-      font-size: 0.74rem;
-      color: var(--yellow);
-      text-transform: uppercase;
+      font-size: 0.75rem;
+      color: var(--mint);
     }
 
     .zigzag-card h3 {
       margin: 0 0 6px;
-      font-size: 1.12rem;
+      font-size: 1.14rem;
     }
 
     .zigzag-place {
       margin: 0 0 10px;
-      color: var(--mint);
       font-size: 0.88rem;
       font-weight: 600;
+      color: var(--yellow);
     }
 
     .zigzag-card p:last-child {
       margin: 0;
-      color: var(--muted);
       font-size: 0.92rem;
+      color: var(--muted);
     }
 
     .zigzag-connector svg {
@@ -1568,27 +1637,27 @@
       display: block;
     }
 
-    /* Contact Panel */
+    /* Contact */
     .contact-panel {
       display: grid;
       grid-template-columns: 1.1fr 1fr;
       gap: 32px;
-      padding: clamp(26px, 4vw, 42px);
+      padding: clamp(28px, 4vw, 44px);
       border-radius: var(--radius);
-      background: linear-gradient(145deg, rgba(21, 31, 57, 0.94), rgba(12, 18, 35, 0.98));
+      background: linear-gradient(145deg, rgba(21, 31, 57, 0.92), rgba(13, 19, 37, 0.98));
       border: 1px solid var(--line);
     }
 
     .contact-panel h2 {
       margin: 8px 0 14px;
-      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
-      line-height: 1.15;
+      font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+      line-height: 1.12;
     }
 
     .contact-panel p {
       margin: 0 0 22px;
       color: var(--muted);
-      max-width: 48ch;
+      max-width: 46ch;
     }
 
     .button {
@@ -1596,8 +1665,8 @@
       align-items: center;
       justify-content: center;
       padding: 12px 22px;
-      border-radius: 13px;
-      border: 1px solid rgba(116, 224, 193, 0.6);
+      border-radius: 12px;
+      border: 1px solid rgba(116, 224, 193, 0.5);
       background: linear-gradient(115deg, var(--mint), #9d8cff);
       color: #070b15;
       font-weight: 800;
@@ -1607,7 +1676,7 @@
 
     .button:hover {
       transform: translateY(-2px);
-      box-shadow: 0 14px 30px rgba(116, 224, 193, 0.3);
+      box-shadow: 0 12px 28px rgba(116, 224, 193, 0.3);
     }
 
     .contact-details {
@@ -1621,54 +1690,51 @@
       align-items: center;
       gap: 12px;
       padding: 15px 18px;
-      border-radius: 16px;
+      border-radius: 14px;
       background: rgba(11, 16, 32, 0.72);
       border: 1px solid var(--line);
       transition: border-color 0.2s ease, transform 0.2s ease;
     }
 
-    a.contact-link:hover {
+    .contact-link:hover {
       border-color: var(--mint);
       transform: translateX(3px);
     }
 
     .contact-link span {
       font-family: 'DM Mono', monospace;
-      font-size: 0.75rem;
-      color: var(--muted);
+      font-size: 0.74rem;
       text-transform: uppercase;
+      color: var(--muted);
     }
 
     .contact-link b {
       font-size: 0.92rem;
       color: var(--text);
-      text-align: right;
-      word-break: break-word;
     }
 
     /* Footer */
     footer {
-      padding-block: 28px 38px;
-      border-top: 1px solid rgba(40, 54, 83, 0.75);
+      border-top: 1px solid rgba(40, 54, 83, 0.7);
+      padding-block: 26px;
       color: var(--muted);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
     }
 
     .footer-inner {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
       flex-wrap: wrap;
+      gap: 14px;
     }
 
-    .footer-inner a {
+    .footer-inner a:hover {
       color: var(--mint);
-      font-weight: 600;
     }
 
     /* =========================================================
-       8. Modals (Project Inspection & Quick Jump Palette)
+       8. Modals (Project Inspection & Ctrl+K Quick Jump)
        ========================================================= */
     .modal-backdrop {
       position: fixed;
@@ -1677,7 +1743,7 @@
       display: none;
       place-items: center;
       padding: 20px;
-      background: rgba(5, 8, 18, 0.78);
+      background: rgba(4, 6, 12, 0.78);
       backdrop-filter: blur(10px);
     }
 
@@ -1686,14 +1752,12 @@
     }
 
     .modal-box {
-      width: min(620px, 100%);
-      max-height: 90vh;
-      overflow-y: auto;
+      width: min(580px, 100%);
       padding: 28px;
-      border-radius: 24px;
-      background: linear-gradient(155deg, rgba(21, 31, 57, 0.98), rgba(11, 16, 32, 0.99));
+      border-radius: 22px;
+      background: linear-gradient(160deg, #16213e, #0d1326);
       border: 1px solid rgba(116, 224, 193, 0.35);
-      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.78);
     }
 
     .modal-header {
@@ -1705,10 +1769,9 @@
 
     .modal-cat {
       font-family: 'DM Mono', monospace;
-      font-size: 0.76rem;
-      color: var(--yellow);
+      font-size: 0.75rem;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      color: var(--yellow);
     }
 
     .modal-close-icon {
@@ -2161,7 +2224,9 @@
         </div>
 
         <div aria-label="Profile overview" class="visual" id="heroVisual">
-          <div class="orbit"></div>
+          <div class="orbit orbit-1" id="orbitRingAxisA" aria-hidden="true"></div>
+          <div class="orbit orbit-2" id="orbitRingAxisB" aria-hidden="true"></div>
+          <div class="orbit orbit-3" aria-hidden="true"></div>
           <div class="profile-card glow-box">
             <div class="avatar">
               <svg aria-label="Abstract profile illustration" role="img" viewBox="0 0 240 190">
@@ -2183,8 +2248,8 @@
             <div class="status"><i></i> Open to learning &amp; opportunities</div>
           </div>
 
-          <div class="float-tag tag-one glow-btn" data-float-speed="1">✦ Curious by nature</div>
-          <div class="float-tag tag-two glow-btn" data-float-speed="-1">⌘ Learning by building</div>
+          <div class="float-tag tag-one glow-btn" id="planetOne">✦ Curious by nature</div>
+          <div class="float-tag tag-two glow-btn" id="planetTwo">⌘ Learning by building</div>
         </div>
       </div>
     </section>
@@ -2202,9 +2267,18 @@
 
         <div class="about-grid reveal">
           <div class="about-quote glow-box">
-            <div class="quote-mark">“</div>
-            <blockquote>Stay curious. Keep building. Get a little better every day.</blockquote>
-            <small>My approach to learning</small>
+            <div class="quote-header">
+              <span class="quote-mark" aria-hidden="true">“</span>
+              <span class="quote-rule" aria-hidden="true"></span>
+            </div>
+            <blockquote>
+              <span>Stay curious.</span>
+              <span>Keep building.</span>
+              <span class="quote-highlight">Get a little better every day.</span>
+            </blockquote>
+            <div class="quote-footer">
+              <small>My approach to learning</small>
+            </div>
           </div>
 
           <div class="about-copy glow-box">
@@ -2481,429 +2555,7 @@
 
   <script>
     /* =========================================================
-       1. EA Sports-Style Cinematic Startup Boot Screen & Audio
-       ========================================================= */
-    const bootSplash = document.getElementById('bootSplash');
-    const splashGateWrap = document.getElementById('splashGateWrap');
-    const splashGate = document.getElementById('splashGate');
-    const gateChannelTag = document.getElementById('gateChannelTag');
-    const gateStatusFoot = document.getElementById('gateStatusFoot');
-    const enableAudioBtn = document.getElementById('enableAudioBtn');
-    const muteAudioBtn = document.getElementById('muteAudioBtn');
-    const enterWorldBtn = document.getElementById('enterWorldBtn');
-    const splashFill = document.getElementById('splashFill');
-    const splashStatus = document.getElementById('splashStatus');
-    const splashPercent = document.getElementById('splashPercent');
-    const splashSkipBtn = document.getElementById('splashSkipBtn');
-
-    let selectedAudioMode = true;
-    let gateResolved = false;
-    let splashDismissed = false;
-    let speechSessionLocked = false;
-    let bootTimerId = null;
-    let sharedAudioCtx = null;
-
-    /**
-     * Returns a resumed shared Web Audio API context unlocked inside a user gesture.
-     */
-    function getSharedAudioContext() {
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return null;
-        if (!sharedAudioCtx || sharedAudioCtx.state === 'closed') {
-          sharedAudioCtx = new AudioCtx();
-        }
-        if (sharedAudioCtx.state === 'suspended') {
-          sharedAudioCtx.resume();
-        }
-        return sharedAudioCtx;
-      } catch (err) {
-        return null;
-      }
-    }
-
-    /**
-     * Synthesizes an FC Mobile / EA Sports-inspired stadium sub-bass hit & rising synth chord.
-     */
-    function playDarkSubBassAudio() {
-      try {
-        const ctx = getSharedAudioContext();
-        if (!ctx) return;
-
-        const now = ctx.currentTime;
-
-        // 1. Sub-bass impact drop (115Hz -> 34Hz)
-        const bassOsc = ctx.createOscillator();
-        const bassGain = ctx.createGain();
-        bassOsc.type = 'sine';
-        bassOsc.frequency.setValueAtTime(115, now);
-        bassOsc.frequency.exponentialRampToValueAtTime(34, now + 0.58);
-
-        bassGain.gain.setValueAtTime(0.001, now);
-        bassGain.gain.linearRampToValueAtTime(0.45, now + 0.03);
-        bassGain.gain.exponentialRampToValueAtTime(0.001, now + 1.25);
-
-        bassOsc.connect(bassGain);
-        bassGain.connect(ctx.destination);
-        bassOsc.start(now);
-        bassOsc.stop(now + 1.3);
-
-        // 2. Crisp cyber-whoosh sweep
-        const bufferSize = Math.floor(ctx.sampleRate * 0.65);
-        const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-        const data = noiseBuffer.getChannelData(0);
-        for (let i = 0; i < bufferSize; i++) {
-          data[i] = Math.random() * 2 - 1;
-        }
-
-        const noise = ctx.createBufferSource();
-        noise.buffer = noiseBuffer;
-
-        const filter = ctx.createBiquadFilter();
-        filter.type = 'bandpass';
-        filter.Q.setValueAtTime(2.6, now);
-        filter.frequency.setValueAtTime(260, now);
-        filter.frequency.exponentialRampToValueAtTime(2600, now + 0.45);
-
-        const noiseGain = ctx.createGain();
-        noiseGain.gain.setValueAtTime(0.001, now);
-        noiseGain.gain.linearRampToValueAtTime(0.16, now + 0.14);
-        noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.65);
-
-        noise.connect(filter);
-        filter.connect(noiseGain);
-        noiseGain.connect(ctx.destination);
-        noise.start(now);
-        noise.stop(now + 0.65);
-
-        // 3. Signature harmonic power chord (A2 - E3 - A3 - C#4)
-        const chordNotes = [110, 164.81, 220, 277.18];
-        chordNotes.forEach((freq, idx) => {
-          const osc = ctx.createOscillator();
-          const oscGain = ctx.createGain();
-          osc.type = idx % 2 === 0 ? 'triangle' : 'sine';
-          osc.frequency.setValueAtTime(freq, now + 0.42);
-
-          oscGain.gain.setValueAtTime(0.001, now + 0.42);
-          oscGain.gain.linearRampToValueAtTime(0.085, now + 0.56);
-          oscGain.gain.exponentialRampToValueAtTime(0.001, now + 2.35);
-
-          osc.connect(oscGain);
-          oscGain.connect(ctx.destination);
-          osc.start(now + 0.42);
-          osc.stop(now + 2.4);
-        });
-      } catch (err) {
-        // Ignore if audio context is blocked
-      }
-    }
-
-    /**
-     * Selects the highest-fidelity deep English announcer voice available.
-     */
-    function pickDeepAnnouncerVoice() {
-      if (!('speechSynthesis' in window)) return null;
-      const voices = window.speechSynthesis.getVoices();
-      if (!voices || !voices.length) return null;
-
-      // Prioritize natural/neural male broadcast voices first, then standard male voices
-      const preferred = [
-        'Microsoft Andrew Online',
-        'Microsoft Brian Online',
-        'Microsoft Christopher Online',
-        'Microsoft Steffan Online',
-        'Microsoft Ryan Online',
-        'Google UK English Male',
-        'Daniel',
-        'Oliver',
-        'Arthur',
-        'Microsoft George',
-        'Microsoft Mark',
-        'Microsoft David',
-        'Guy',
-        'Christopher',
-        'Eric',
-        'Alex'
-      ];
-
-      for (const name of preferred) {
-        const match = voices.find((v) => v.name.includes(name));
-        if (match) return match;
-      }
-
-      const enVoices = voices.filter((v) => v.lang && v.lang.toLowerCase().startsWith('en'));
-      const naturalMale = enVoices.find(
-        (v) => /natural|neural|online/i.test(v.name) && /male|guy|andrew|brian|ryan|daniel|george/i.test(v.name)
-      );
-      if (naturalMale) return naturalMale;
-
-      const maleEnVoice = enVoices.find((v) => v.name.toLowerCase().includes('male'));
-      return maleEnVoice || enVoices[0] || voices[0];
-    }
-
-    /**
-     * Adds a warm sub-harmonic PA chest-resonance bed underneath the voiceover.
-     */
-    function playVoiceSubBed() {
-      try {
-        const ctx = getSharedAudioContext();
-        if (!ctx) return;
-
-        const now = ctx.currentTime;
-        const subOsc = ctx.createOscillator();
-        const warmOsc = ctx.createOscillator();
-        const filter = ctx.createBiquadFilter();
-        const gain = ctx.createGain();
-
-        subOsc.type = 'sine';
-        subOsc.frequency.setValueAtTime(55, now);
-
-        warmOsc.type = 'triangle';
-        warmOsc.frequency.setValueAtTime(110, now);
-
-        filter.type = 'lowpass';
-        filter.frequency.setValueAtTime(180, now);
-
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.linearRampToValueAtTime(0.22, now + 0.14);
-        gain.gain.setValueAtTime(0.2, now + 1.15);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 1.85);
-
-        subOsc.connect(filter);
-        warmOsc.connect(filter);
-        filter.connect(gain);
-        gain.connect(ctx.destination);
-
-        subOsc.start(now);
-        warmOsc.start(now);
-        subOsc.stop(now + 1.9);
-        warmOsc.stop(now + 1.9);
-      } catch (err) {
-        // Ignore if audio context unavailable
-      }
-    }
-
-    /**
-     * Speaks the signature line once per session with studio announcer cadence.
-     */
-    function speakIntroLine() {
-      if (speechSessionLocked || !('speechSynthesis' in window)) return;
-      speechSessionLocked = true;
-
-      try {
-        if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
-          window.speechSynthesis.cancel();
-        }
-
-        const utterance = new SpeechSynthesisUtterance("It's... in the code.");
-        const chosenVoice = pickDeepAnnouncerVoice();
-        if (chosenVoice) {
-          utterance.voice = chosenVoice;
-          utterance.lang = chosenVoice.lang || 'en-GB';
-        } else {
-          utterance.lang = 'en-GB';
-        }
-
-        utterance.rate = 0.84;
-        utterance.pitch = 0.62;
-        utterance.volume = 1.0;
-
-        utterance.onstart = () => {
-          playVoiceSubBed();
-        };
-
-        utterance.onend = () => {
-          window.__bootUtterance = null;
-        };
-
-        utterance.onerror = () => {
-          window.__bootUtterance = null;
-        };
-
-        window.__bootUtterance = utterance;
-        window.speechSynthesis.speak(utterance);
-      } catch (err) {
-        // Ignore speech synthesis failures gracefully
-      }
-    }
-
-    /**
-     * Opens the split blast-door curtains and reveals the portfolio.
-     */
-    function dismissSplash() {
-      if (splashDismissed || !bootSplash) return;
-      splashDismissed = true;
-
-      if (bootTimerId) {
-        clearInterval(bootTimerId);
-        bootTimerId = null;
-      }
-
-      if ('speechSynthesis' in window && (window.speechSynthesis.speaking || window.speechSynthesis.pending)) {
-        window.speechSynthesis.cancel();
-      }
-
-      bootSplash.classList.add('is-exiting');
-      document.body.classList.remove('splash-lock');
-
-      setTimeout(() => {
-        bootSplash.classList.add('is-hidden');
-      }, 640);
-    }
-
-    /**
-     * Updates the selected audio mode (V = Volume, M = Muted) on the entry gate.
-     */
-    function setGateAudioMode(withAudio) {
-      selectedAudioMode = Boolean(withAudio);
-
-      if (enableAudioBtn) {
-        enableAudioBtn.classList.toggle('is-selected', selectedAudioMode);
-        enableAudioBtn.setAttribute('aria-pressed', String(selectedAudioMode));
-      }
-      if (muteAudioBtn) {
-        muteAudioBtn.classList.toggle('is-selected', !selectedAudioMode);
-        muteAudioBtn.setAttribute('aria-pressed', String(!selectedAudioMode));
-      }
-      if (splashGate) {
-        splashGate.setAttribute('data-preview', selectedAudioMode ? 'sound' : 'mute');
-      }
-      if (gateChannelTag) {
-        gateChannelTag.textContent = selectedAudioMode ? 'CHANNEL: FULL ACOUSTICS' : 'CHANNEL: STEALTH SILENT';
-      }
-      if (gateStatusFoot) {
-        gateStatusFoot.textContent = selectedAudioMode
-          ? 'ARMED // STADIUM HIT + VOICEOVER'
-          : 'STEALTH // VISUAL ENTRY ONLY';
-      }
-    }
-
-    /**
-     * Launches the animated boot sequence in either Full Audio (V) or Silent (M) mode.
-     */
-    function startBootSequence(withAudio) {
-      if (gateResolved || !bootSplash) return;
-      gateResolved = true;
-
-      if (withAudio) {
-        playDarkSubBassAudio();
-        setTimeout(() => {
-          speakIntroLine();
-        }, 800);
-      }
-
-      if (splashGate) {
-        splashGate.classList.add('is-launching');
-      }
-
-      setTimeout(() => {
-        if (splashGateWrap) {
-          splashGateWrap.classList.add('is-hidden');
-        }
-        bootSplash.classList.remove('is-gated');
-        bootSplash.classList.add('is-playing');
-
-        const duration = 2900;
-        const startTime = performance.now();
-        const stages = [
-          { at: 0, text: 'BOOTING SECURITY KERNEL' },
-          { at: 32, text: 'VERIFYING CRYPTOGRAPHIC MODULES' },
-          { at: 68, text: 'LOADING SAKSHAM.OPS WORKSPACE' },
-          { at: 92, text: 'ACCESS GRANTED' }
-        ];
-
-        bootTimerId = setInterval(() => {
-          const elapsed = performance.now() - startTime;
-          const pct = Math.min(100, Math.round((elapsed / duration) * 100));
-
-          if (splashFill) splashFill.style.width = `${pct}%`;
-          if (splashPercent) splashPercent.textContent = `${pct}%`;
-
-          for (let i = stages.length - 1; i >= 0; i--) {
-            if (pct >= stages[i].at) {
-              if (splashStatus) splashStatus.textContent = stages[i].text;
-              break;
-            }
-          }
-
-          if (pct >= 100) {
-            clearInterval(bootTimerId);
-            bootTimerId = null;
-            setTimeout(dismissSplash, 260);
-          }
-        }, 30);
-      }, 240);
-    }
-
-    // Preload speech voices early
-    if ('speechSynthesis' in window) {
-      window.speechSynthesis.getVoices();
-      window.speechSynthesis.onvoiceschanged = () => {
-        window.speechSynthesis.getVoices();
-      };
-    }
-
-    // Interactive 3D Pointer Tilt on Entry Console
-    if (splashGateWrap && splashGate) {
-      splashGateWrap.addEventListener('pointermove', (e) => {
-        const rect = splashGate.getBoundingClientRect();
-        const nx = (e.clientX - rect.left) / rect.width - 0.5;
-        const ny = (e.clientY - rect.top) / rect.height - 0.5;
-        splashGate.style.setProperty('--rx', `${(-ny * 8).toFixed(2)}deg`);
-        splashGate.style.setProperty('--ry', `${(nx * 10).toFixed(2)}deg`);
-      });
-
-      splashGateWrap.addEventListener('pointerleave', () => {
-        splashGate.style.setProperty('--rx', '0deg');
-        splashGate.style.setProperty('--ry', '0deg');
-      });
-    }
-
-    if (enableAudioBtn) {
-      enableAudioBtn.addEventListener('click', () => {
-        setGateAudioMode(true);
-        getSharedAudioContext();
-        if ('speechSynthesis' in window) window.speechSynthesis.getVoices();
-      });
-    }
-
-    if (muteAudioBtn) {
-      muteAudioBtn.addEventListener('click', () => {
-        setGateAudioMode(false);
-      });
-    }
-
-    if (enterWorldBtn) {
-      enterWorldBtn.addEventListener('click', () => {
-        startBootSequence(selectedAudioMode);
-      });
-    }
-
-    if (splashSkipBtn) {
-      splashSkipBtn.addEventListener('click', dismissSplash);
-    }
-
-    // Keyboard shortcuts for V (Volume), M (Muted), Enter (Enter the World), and Esc (Skip)
-    document.addEventListener('keydown', (e) => {
-      if (!gateResolved && bootSplash && !bootSplash.classList.contains('is-hidden')) {
-        const key = e.key.toLowerCase();
-        if (key === 'v') {
-          e.preventDefault();
-          setGateAudioMode(true);
-        } else if (key === 'm') {
-          e.preventDefault();
-          setGateAudioMode(false);
-        } else if (e.key === 'Enter' && document.activeElement !== enableAudioBtn && document.activeElement !== muteAudioBtn) {
-          e.preventDefault();
-          startBootSequence(selectedAudioMode);
-        }
-      } else if (gateResolved && !splashDismissed && e.key === 'Escape') {
-        dismissSplash();
-      }
-    });
-
-    /* =========================================================
-       2. Dynamic Year & Mobile Navigation Toggle
+       1. Footer Year & Mobile Navigation Toggle
        ========================================================= */
     const yearEl = document.getElementById('year');
     if (yearEl) {
@@ -2912,7 +2564,6 @@
 
     const menuBtn = document.getElementById('menuBtn');
     const navLinks = document.getElementById('navLinks');
-
     if (menuBtn && navLinks) {
       menuBtn.addEventListener('click', () => {
         const isOpen = navLinks.classList.toggle('is-open');
@@ -2928,7 +2579,340 @@
     }
 
     /* =========================================================
-       3. Cursor-Tracking Spotlight Glow & Hero Visual Parallax
+       2. Startup Boot Screen, Stadium Audio & Baritone Voiceover
+       ========================================================= */
+    const bootSplash = document.getElementById('bootSplash');
+    const splashGateWrap = document.getElementById('splashGateWrap');
+    const splashGate = document.getElementById('splashGate');
+    const enableAudioBtn = document.getElementById('enableAudioBtn');
+    const muteAudioBtn = document.getElementById('muteAudioBtn');
+    const enterWorldBtn = document.getElementById('enterWorldBtn');
+    const gateChannelTag = document.getElementById('gateChannelTag');
+    const gateStatusFoot = document.getElementById('gateStatusFoot');
+    const splashFill = document.getElementById('splashFill');
+    const splashStatus = document.getElementById('splashStatus');
+    const splashPercent = document.getElementById('splashPercent');
+    const splashSkipBtn = document.getElementById('splashSkipBtn');
+
+    let selectedAudioMode = true;
+    let bootSequenceStarted = false;
+    let bootTimerId = null;
+    let speechSessionLocked = false;
+    let sharedAudioCtx = null;
+
+    function getSharedAudioContext() {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return null;
+      if (!sharedAudioCtx) {
+        sharedAudioCtx = new AudioCtx();
+      }
+      if (sharedAudioCtx.state === 'suspended') {
+        sharedAudioCtx.resume().catch(() => {});
+      }
+      return sharedAudioCtx;
+    }
+
+    function playDarkSubBassAudio() {
+      const ctx = getSharedAudioContext();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+
+      // 1. Stadium Sub-Bass Drop (130Hz -> 36Hz)
+      const subOsc = ctx.createOscillator();
+      const subGain = ctx.createGain();
+      subOsc.type = 'sine';
+      subOsc.frequency.setValueAtTime(132, now);
+      subOsc.frequency.exponentialRampToValueAtTime(36, now + 0.55);
+
+      subGain.gain.setValueAtTime(0.001, now);
+      subGain.gain.linearRampToValueAtTime(0.42, now + 0.03);
+      subGain.gain.exponentialRampToValueAtTime(0.001, now + 1.15);
+
+      subOsc.connect(subGain);
+      subGain.connect(ctx.destination);
+      subOsc.start(now);
+      subOsc.stop(now + 1.2);
+
+      // 2. Crisp Cyber-Ops Transient Sweep
+      const sweepOsc = ctx.createOscillator();
+      const sweepGain = ctx.createGain();
+      sweepOsc.type = 'triangle';
+      sweepOsc.frequency.setValueAtTime(220, now + 0.04);
+      sweepOsc.frequency.exponentialRampToValueAtTime(880, now + 0.42);
+
+      sweepGain.gain.setValueAtTime(0.001, now + 0.04);
+      sweepGain.gain.linearRampToValueAtTime(0.14, now + 0.14);
+      sweepGain.gain.exponentialRampToValueAtTime(0.001, now + 0.65);
+
+      sweepOsc.connect(sweepGain);
+      sweepGain.connect(ctx.destination);
+      sweepOsc.start(now + 0.04);
+      sweepOsc.stop(now + 0.68);
+
+      // 3. Warm Harmonic Anthem Chord (D2 + A2 + F#3)
+      [73.42, 110.0, 185.0].forEach((freq, idx) => {
+        const chordOsc = ctx.createOscillator();
+        const chordGain = ctx.createGain();
+        chordOsc.type = idx === 0 ? 'sawtooth' : 'sine';
+        chordOsc.frequency.setValueAtTime(freq, now + 0.25);
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(420, now + 0.25);
+
+        chordGain.gain.setValueAtTime(0.001, now + 0.25);
+        chordGain.gain.linearRampToValueAtTime(0.085, now + 0.48);
+        chordGain.gain.exponentialRampToValueAtTime(0.001, now + 2.35);
+
+        chordOsc.connect(filter);
+        filter.connect(chordGain);
+        chordGain.connect(ctx.destination);
+        chordOsc.start(now + 0.25);
+        chordOsc.stop(now + 2.4);
+      });
+    }
+
+    function playSubHarmonicVoiceBed() {
+      const ctx = getSharedAudioContext();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+
+      [55, 110].forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(idx === 0 ? 0.14 : 0.06, now + 0.12);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 1.55);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 1.6);
+      });
+    }
+
+    function pickDeepAnnouncerVoice() {
+      if (!('speechSynthesis' in window)) return null;
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices.length) return null;
+
+      const preferredNames = [
+        'google uk english male',
+        'microsoft ryan online',
+        'microsoft guy online',
+        'microsoft christopher online',
+        'daniel',
+        'alex',
+        'david',
+        'james',
+        'arthur'
+      ];
+
+      for (const name of preferredNames) {
+        const match = voices.find(
+          (v) => v.lang && v.lang.toLowerCase().startsWith('en') && v.name.toLowerCase().includes(name)
+        );
+        if (match) return match;
+      }
+
+      return voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('en')) || voices[0];
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.getVoices();
+      window.speechSynthesis.onvoiceschanged = () => {
+        window.speechSynthesis.getVoices();
+      };
+    }
+
+    function speakSignatureLine() {
+      if (speechSessionLocked || !('speechSynthesis' in window)) return;
+      speechSessionLocked = true;
+
+      try {
+        if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+          window.speechSynthesis.cancel();
+        }
+
+        const utterance = new SpeechSynthesisUtterance("It's... in the code.");
+        const voice = pickDeepAnnouncerVoice();
+        if (voice) utterance.voice = voice;
+
+        utterance.rate = 0.84;
+        utterance.pitch = 0.62;
+        utterance.volume = 1.0;
+
+        window.__bootUtterance = utterance;
+        playSubHarmonicVoiceBed();
+        window.speechSynthesis.speak(utterance);
+      } catch (err) {
+        // Ignore if speech synthesis is unavailable
+      }
+    }
+
+    function selectAudioMode(withSound) {
+      selectedAudioMode = Boolean(withSound);
+
+      if (enableAudioBtn) {
+        enableAudioBtn.classList.toggle('is-selected', selectedAudioMode);
+        enableAudioBtn.setAttribute('aria-pressed', String(selectedAudioMode));
+      }
+
+      if (muteAudioBtn) {
+        muteAudioBtn.classList.toggle('is-selected', !selectedAudioMode);
+        muteAudioBtn.setAttribute('aria-pressed', String(!selectedAudioMode));
+      }
+
+      if (splashGate) {
+        splashGate.setAttribute('data-preview', selectedAudioMode ? 'sound' : 'mute');
+      }
+
+      if (gateChannelTag) {
+        gateChannelTag.textContent = selectedAudioMode
+          ? 'CHANNEL: FULL ACOUSTICS'
+          : 'CHANNEL: SILENT STEALTH';
+      }
+
+      if (gateStatusFoot) {
+        gateStatusFoot.textContent = selectedAudioMode
+          ? 'ARMED // STADIUM HIT + VOICEOVER'
+          : 'STEALTH // VISUAL BOOT ONLY';
+      }
+    }
+
+    function dismissSplash() {
+      if (!bootSplash) return;
+      if (bootTimerId) {
+        clearInterval(bootTimerId);
+        bootTimerId = null;
+      }
+      bootSplash.classList.add('is-exiting');
+      document.body.classList.remove('splash-lock');
+
+      setTimeout(() => {
+        bootSplash.classList.add('is-hidden');
+      }, 640);
+    }
+
+    function startBootSequence(withAudio) {
+      if (bootSequenceStarted) return;
+      bootSequenceStarted = true;
+
+      if (withAudio) {
+        getSharedAudioContext();
+        playDarkSubBassAudio();
+      }
+
+      if (splashGate) {
+        splashGate.classList.add('is-launching');
+      }
+
+      setTimeout(() => {
+        if (splashGateWrap) splashGateWrap.classList.add('is-hidden');
+        if (bootSplash) {
+          bootSplash.classList.remove('is-gated');
+          bootSplash.classList.add('is-playing');
+        }
+
+        if (withAudio) {
+          setTimeout(() => {
+            speakSignatureLine();
+          }, 760);
+        }
+
+        const stages = [
+          'INITIALIZING SECURITY KERNEL',
+          'LOADING NETWORK PROTOCOLS',
+          'VERIFYING DEFENSIVE MODULES',
+          'ACCESS GRANTED · WELCOME'
+        ];
+
+        const duration = 2950;
+        const startTime = performance.now();
+
+        bootTimerId = setInterval(() => {
+          const elapsed = performance.now() - startTime;
+          const pct = Math.min(100, Math.round((elapsed / duration) * 100));
+
+          if (splashFill) splashFill.style.width = `${pct}%`;
+          if (splashPercent) splashPercent.textContent = `${pct}%`;
+
+          if (splashStatus) {
+            const stageIndex = Math.min(
+              stages.length - 1,
+              Math.floor((pct / 100) * stages.length)
+            );
+            splashStatus.textContent = stages[stageIndex];
+          }
+
+          if (pct >= 100) {
+            clearInterval(bootTimerId);
+            bootTimerId = null;
+            setTimeout(dismissSplash, 260);
+          }
+        }, 30);
+      }, 240);
+    }
+
+    // 3D Tilt on Permission Console
+    if (splashGate) {
+      splashGate.addEventListener('pointermove', (e) => {
+        const rect = splashGate.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;
+        const ny = (e.clientY - rect.top) / rect.height - 0.5;
+        splashGate.style.setProperty('--ry', `${(nx * 9).toFixed(2)}deg`);
+        splashGate.style.setProperty('--rx', `${(-ny * 9).toFixed(2)}deg`);
+      });
+
+      splashGate.addEventListener('pointerleave', () => {
+        splashGate.style.setProperty('--rx', '0deg');
+        splashGate.style.setProperty('--ry', '0deg');
+      });
+    }
+
+    if (enableAudioBtn) {
+      enableAudioBtn.addEventListener('click', () => selectAudioMode(true));
+    }
+
+    if (muteAudioBtn) {
+      muteAudioBtn.addEventListener('click', () => selectAudioMode(false));
+    }
+
+    if (enterWorldBtn) {
+      enterWorldBtn.addEventListener('click', () => {
+        startBootSequence(selectedAudioMode);
+      });
+    }
+
+    if (splashSkipBtn) {
+      splashSkipBtn.addEventListener('click', dismissSplash);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (!bootSplash || bootSplash.classList.contains('is-hidden')) return;
+      if (bootSplash.classList.contains('is-gated')) {
+        const key = e.key.toLowerCase();
+        if (key === 'v') {
+          e.preventDefault();
+          selectAudioMode(true);
+        } else if (key === 'm') {
+          e.preventDefault();
+          selectAudioMode(false);
+        } else if (e.key === 'Enter') {
+          e.preventDefault();
+          startBootSequence(selectedAudioMode);
+        }
+      } else if (e.key === 'Escape') {
+        dismissSplash();
+      }
+    });
+
+    /* =========================================================
+       3. Cursor-Tracking Spotlight Glow & Orbital Planet Physics
        ========================================================= */
     document.querySelectorAll('.glow-box, .glow-btn').forEach((el) => {
       el.addEventListener('pointermove', (e) => {
@@ -2939,17 +2923,142 @@
     });
 
     const heroVisual = document.getElementById('heroVisual');
-    if (heroVisual) {
-      heroVisual.addEventListener('pointermove', (e) => {
-        const rect = heroVisual.getBoundingClientRect();
-        const x = (e.clientX - rect.left) / rect.width - 0.5;
-        const y = (e.clientY - rect.top) / rect.height - 0.5;
-        heroVisual.style.transform = `perspective(900px) rotateY(${(x * 8).toFixed(2)}deg) rotateX(${(-y * 8).toFixed(2)}deg)`;
+    const orbitRingAxisA = document.getElementById('orbitRingAxisA');
+    const orbitRingAxisB = document.getElementById('orbitRingAxisB');
+    const planetOne = document.getElementById('planetOne');
+    const planetTwo = document.getElementById('planetTwo');
+
+    if (heroVisual && planetOne && planetTwo) {
+      let angleOne = -2.35;
+      let angleTwo = 0.78;
+      const baseOmega = 0.45;
+      let currentOmega = baseOmega;
+      let targetOmega = baseOmega;
+      let lastPointerX = null;
+      let lastPointerY = null;
+      let lastFrameTime = performance.now();
+      let isPlanetHovered = false;
+
+      // Exact 2-axis 3D projection (rotateZ + rotateX) matching the CSS orbital rings
+      function projectTiltedOrbit(angleRad, radius, tiltXDeg, tiltZDeg) {
+        const tiltX = (tiltXDeg * Math.PI) / 180;
+        const tiltZ = (tiltZDeg * Math.PI) / 180;
+
+        const x0 = Math.cos(angleRad) * radius;
+        const y0 = Math.sin(angleRad) * radius;
+
+        const y1 = y0 * Math.cos(tiltX);
+        const z1 = y0 * Math.sin(tiltX);
+
+        const x2 = x0 * Math.cos(tiltZ) - y1 * Math.sin(tiltZ);
+        const y2 = x0 * Math.sin(tiltZ) + y1 * Math.cos(tiltZ);
+        const zNorm = radius > 0 ? z1 / radius : 0;
+
+        return { x: x2, y: y2, zNorm };
+      }
+
+      [planetOne, planetTwo].forEach((planet) => {
+        planet.addEventListener('pointerenter', () => {
+          isPlanetHovered = true;
+        });
+        planet.addEventListener('pointerleave', () => {
+          isPlanetHovered = false;
+        });
       });
 
-      heroVisual.addEventListener('pointerleave', () => {
-        heroVisual.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg)';
+      window.addEventListener('pointermove', (e) => {
+        const rect = heroVisual.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const dx = e.clientX - cx;
+        const dy = e.clientY - cy;
+        const dist = Math.hypot(dx, dy);
+        const influenceRadius = 460;
+
+        if (dist < influenceRadius) {
+          heroVisual.classList.add('is-orbit-active');
+
+          // Subtle 3D tilt when pointer is inside the visual bounds
+          if (
+            e.clientX >= rect.left &&
+            e.clientX <= rect.right &&
+            e.clientY >= rect.top &&
+            e.clientY <= rect.bottom
+          ) {
+            const nxTilt = dx / rect.width;
+            const nyTilt = dy / rect.height;
+            heroVisual.style.transform = `perspective(900px) rotateY(${(nxTilt * 7).toFixed(2)}deg) rotateX(${(-nyTilt * 7).toFixed(2)}deg)`;
+          } else {
+            heroVisual.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg)';
+          }
+
+          // Proximity boosts speed; horizontal side & circular cursor swirl control direction
+          const proximity = 1 - dist / influenceRadius;
+          const sideNorm = Math.max(-1, Math.min(1, dx / 220));
+          let swirlImpulse = 0;
+
+          if (lastPointerX !== null && lastPointerY !== null) {
+            const vx = e.clientX - lastPointerX;
+            const vy = e.clientY - lastPointerY;
+            const cross = dx * vy - dy * vx;
+            swirlImpulse = Math.max(-2.6, Math.min(2.6, (cross / Math.max(dist * dist, 3200)) * 24));
+          }
+
+          const dirSign = Math.abs(swirlImpulse) > 0.25
+            ? Math.sign(swirlImpulse)
+            : (sideNorm < -0.14 ? -1 : 1);
+
+          const speedMagnitude = baseOmega + proximity * 1.95 + Math.abs(swirlImpulse) * 0.75;
+          targetOmega = dirSign * speedMagnitude;
+
+          lastPointerX = e.clientX;
+          lastPointerY = e.clientY;
+        } else {
+          heroVisual.classList.remove('is-orbit-active');
+          heroVisual.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg)';
+          targetOmega = baseOmega;
+          lastPointerX = null;
+          lastPointerY = null;
+        }
       });
+
+      document.addEventListener('pointerleave', () => {
+        heroVisual.classList.remove('is-orbit-active');
+        heroVisual.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg)';
+        targetOmega = baseOmega;
+        lastPointerX = null;
+        lastPointerY = null;
+      });
+
+      function animateOrbits(now) {
+        const dt = Math.min(0.05, (now - lastFrameTime) / 1000);
+        lastFrameTime = now;
+
+        const desiredOmega = isPlanetHovered ? targetOmega * 0.25 : targetOmega;
+        currentOmega += (desiredOmega - currentOmega) * 0.08;
+
+        angleOne += currentOmega * dt;
+        angleTwo -= currentOmega * 0.85 * dt;
+
+        const rAxisB = orbitRingAxisB ? orbitRingAxisB.offsetWidth / 2 : 228;
+        const rAxisA = orbitRingAxisA ? orbitRingAxisA.offsetWidth / 2 : 208;
+
+        const posOne = projectTiltedOrbit(angleOne, rAxisB, 52, 26);
+        planetOne.style.setProperty('--ox', `${posOne.x.toFixed(2)}px`);
+        planetOne.style.setProperty('--oy', `${posOne.y.toFixed(2)}px`);
+        planetOne.style.setProperty('--oscale', (1 + posOne.zNorm * 0.08).toFixed(3));
+        planetOne.style.setProperty('--oop', (0.9 + posOne.zNorm * 0.1).toFixed(3));
+
+        const posTwo = projectTiltedOrbit(angleTwo, rAxisA, 54, -26);
+        planetTwo.style.setProperty('--ox', `${posTwo.x.toFixed(2)}px`);
+        planetTwo.style.setProperty('--oy', `${posTwo.y.toFixed(2)}px`);
+        planetTwo.style.setProperty('--oscale', (1 + posTwo.zNorm * 0.08).toFixed(3));
+        planetTwo.style.setProperty('--oop', (0.9 + posTwo.zNorm * 0.1).toFixed(3));
+
+        requestAnimationFrame(animateOrbits);
+      }
+
+      requestAnimationFrame(animateOrbits);
     }
 
     /* =========================================================
