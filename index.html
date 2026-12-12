@@ -2,7 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="theme-color" content="#0b1020" />
   <meta name="description" content="saksham.ops — Portfolio of Saksham Jha, B.Tech CSE (Cyber Security) student at K.R. Mangalam University." />
   <title>saksham.ops | Saksham Jha · Security &amp; Code</title>
@@ -37,10 +40,13 @@
       scroll-behavior: smooth;
       scroll-padding-top: 84px;
       cursor: default;
+      -webkit-text-size-adjust: 100%;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
       margin: 0;
+      min-height: 100dvh;
       background: radial-gradient(ellipse at 82% 0%, #27204d 0, transparent 36%),
                   radial-gradient(ellipse at 0% 36%, #112e3a 0, transparent 32%),
                   var(--bg);
@@ -89,7 +95,7 @@
     .wrap {
       width: 100%;
       max-width: 1480px;
-      padding-inline: clamp(28px, 6vw, 96px);
+      padding-inline: clamp(18px, 5vw, 96px);
       margin: 0 auto;
     }
 
@@ -145,12 +151,15 @@
     .boot-splash {
       position: fixed;
       inset: 0;
+      width: 100%;
+      height: 100dvh;
+      min-height: 100svh;
       z-index: 120;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 24px;
+      padding: max(20px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
       overflow: hidden;
     }
 
@@ -493,10 +502,14 @@
     .splash-gate-wrap {
       position: fixed;
       inset: 0;
+      width: 100%;
+      height: 100dvh;
       z-index: 20;
       display: grid;
       place-items: center;
-      padding: 24px;
+      padding: max(18px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(18px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       perspective: 1100px;
     }
 
@@ -1742,7 +1755,7 @@
       z-index: 90;
       display: none;
       place-items: center;
-      padding: 20px;
+      padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
       background: rgba(4, 6, 12, 0.78);
       backdrop-filter: blur(10px);
     }
@@ -1753,6 +1766,9 @@
 
     .modal-box {
       width: min(580px, 100%);
+      max-height: 88dvh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       padding: 28px;
       border-radius: 22px;
       background: linear-gradient(160deg, #16213e, #0d1326);
@@ -1945,13 +1961,17 @@
     }
 
     /* =========================================================
-       9. Responsive Breakpoints
+       9. Responsive & Automatic Phone Optimization Breakpoints
        ========================================================= */
     @media (max-width: 960px) {
       .hero,
       .about-grid,
       .contact-panel {
         grid-template-columns: 1fr;
+      }
+
+      .hero {
+        gap: 28px;
       }
 
       .skills-grid,
@@ -1961,10 +1981,20 @@
 
       .zigzag-timeline {
         grid-template-columns: 1fr;
+        gap: 0;
       }
 
       .zigzag-connector {
-        display: none;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 44px;
+      }
+
+      .zigzag-connector svg {
+        width: 44px;
+        height: 44px;
+        transform: rotate(90deg);
       }
 
       .section-head {
@@ -1974,51 +2004,258 @@
     }
 
     @media (max-width: 720px) {
+      html {
+        scroll-padding-top: 74px;
+      }
+
+      .nav {
+        min-height: 66px;
+        gap: 10px;
+      }
+
+      .brand {
+        margin-right: auto;
+      }
+
+      .nav-actions {
+        order: 2;
+      }
+
       .menu-btn {
+        order: 3;
         display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 42px;
+        min-height: 42px;
+        padding: 8px 12px;
       }
 
       .nav-links {
         display: none;
         position: absolute;
-        top: 74px;
+        top: 66px;
         left: 0;
         right: 0;
         flex-direction: column;
-        align-items: flex-start;
-        padding: 18px 28px;
-        background: rgba(11, 16, 32, 0.97);
+        align-items: stretch;
+        gap: 4px;
+        padding: 14px 18px 18px;
+        background: rgba(11, 16, 32, 0.98);
+        backdrop-filter: blur(18px);
         border-bottom: 1px solid var(--line);
+        box-shadow: 0 22px 48px rgba(0, 0, 0, 0.65);
       }
 
       .nav-links.is-open {
         display: flex;
       }
 
-      .skills-grid,
-      .projects-grid {
-        grid-template-columns: 1fr;
+      .nav-links a {
+        padding: 12px 14px;
+        border-radius: 12px;
+        font-size: 1rem;
+        background: rgba(17, 26, 48, 0.55);
+        border: 1px solid rgba(40, 54, 83, 0.55);
       }
 
-      .about-list li {
-        grid-template-columns: 1fr;
-        gap: 4px;
+      .nav-links a::after {
+        display: none;
+      }
+
+      .quick-jump-btn {
+        min-height: 42px;
+        padding: 8px 14px;
+        font-size: 0.82rem;
       }
 
       .quick-jump-btn kbd {
         display: none;
       }
+
+      .hero-wrap {
+        padding-block: 34px 42px;
+      }
+
+      .hero h1 {
+        font-size: clamp(1.95rem, 7.6vw, 2.65rem);
+        line-height: 1.14;
+      }
+
+      .hero-copy p {
+        font-size: 0.97rem;
+      }
+
+      .micro-note {
+        font-size: 0.72rem;
+        line-height: 1.45;
+        border-radius: 14px;
+        padding: 9px 14px;
+      }
+
+      /* Mobile-Calibrated 2-Axis Orbital Arena */
+      .visual {
+        min-height: 380px;
+        padding: 28px 8px;
+        touch-action: pan-y;
+      }
+
+      .orbit-1 {
+        width: min(326px, 84vw);
+        height: min(326px, 84vw);
+      }
+
+      .orbit-2 {
+        width: min(358px, 90vw);
+        height: min(358px, 90vw);
+      }
+
+      .orbit-3 {
+        width: min(388px, 95vw);
+        height: min(388px, 95vw);
+      }
+
+      .profile-card {
+        width: min(266px, 76vw);
+        padding: 20px 16px;
+      }
+
+      .avatar {
+        width: 132px;
+        margin-bottom: 12px;
+      }
+
+      .profile-card h3 {
+        font-size: 1.12rem;
+      }
+
+      .profile-card p {
+        font-size: 0.84rem;
+        margin-bottom: 12px;
+      }
+
+      .status {
+        font-size: 0.73rem;
+        padding: 5px 11px;
+      }
+
+      .float-tag {
+        padding: 6px 11px;
+        font-size: 0.72rem;
+      }
+
+      section {
+        padding-block: 38px;
+      }
+
+      .section-head {
+        margin-bottom: 22px;
+        gap: 10px;
+      }
+
+      .skills-grid,
+      .projects-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .about-quote,
+      .about-copy,
+      .skill-card,
+      .project-card,
+      .zigzag-card {
+        padding: 22px 20px;
+      }
+
+      .about-list li {
+        grid-template-columns: 1fr;
+        gap: 4px;
+        padding-bottom: 14px;
+      }
+
+      .contact-panel {
+        padding: 24px 20px;
+        gap: 24px;
+      }
+
+      .contact-panel .button {
+        width: 100%;
+        min-height: 46px;
+      }
+
+      .modal-box {
+        padding: 22px 18px;
+      }
     }
 
     @media (max-width: 480px) {
       .splash-gate {
-        padding: 24px 18px 22px;
+        padding: 24px 16px 20px;
+        border-radius: 20px;
       }
 
       .gate-hud-top {
         flex-direction: column;
         align-items: center;
         gap: 6px;
+        margin-bottom: 14px;
+      }
+
+      .gate-visualizer {
+        height: 54px;
+        margin-bottom: 14px;
+      }
+
+      .splash-gate h2 {
+        font-size: 1.32rem;
+      }
+
+      .splash-gate p {
+        font-size: 0.85rem;
+        margin-bottom: 16px;
+      }
+
+      .gate-symbol-btn {
+        width: 54px;
+        height: 36px;
+      }
+
+      .gate-enter-btn {
+        width: 100%;
+        min-width: 0;
+        min-height: 46px;
+      }
+
+      .splash-bold-line {
+        font-size: clamp(1.75rem, 8.2vw, 2.5rem);
+      }
+
+      .splash-sub {
+        gap: 8px;
+        letter-spacing: 0.12em;
+        font-size: 0.68rem;
+      }
+
+      .splash-footer {
+        bottom: max(18px, env(safe-area-inset-bottom));
+        width: calc(100vw - 32px);
+      }
+
+      .splash-skip-btn {
+        padding: 7px 14px;
+        font-size: 0.72rem;
+      }
+
+      .contact-link {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        padding: 14px 16px;
+      }
+
+      .contact-link b {
+        font-size: 0.88rem;
+        word-break: break-word;
       }
 
       .modal-actions {
@@ -2026,9 +2263,29 @@
         align-items: stretch;
       }
 
+      .modal-primary-btn,
+      .modal-secondary-btn,
+      .modal-text-btn {
+        text-align: center;
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
       .modal-text-btn {
         margin-left: 0;
-        text-align: center;
+      }
+
+      .jump-list button {
+        padding: 12px;
+        font-size: 0.88rem;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
       }
     }
   </style>
@@ -2555,6 +2812,20 @@
 
   <script>
     /* =========================================================
+       0. Automatic Phone / Mobile Viewport Detection
+       ========================================================= */
+    function syncResponsiveMode() {
+      const isPhoneViewport = window.matchMedia('(max-width: 768px)').matches;
+      const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+      document.documentElement.classList.toggle('is-mobile-view', isPhoneViewport);
+      document.documentElement.classList.toggle('is-touch-device', isTouchDevice);
+    }
+
+    syncResponsiveMode();
+    window.addEventListener('resize', syncResponsiveMode, { passive: true });
+    window.addEventListener('orientationchange', syncResponsiveMode, { passive: true });
+
+    /* =========================================================
        1. Footer Year & Mobile Navigation Toggle
        ========================================================= */
     const yearEl = document.getElementById('year');
@@ -2565,7 +2836,8 @@
     const menuBtn = document.getElementById('menuBtn');
     const navLinks = document.getElementById('navLinks');
     if (menuBtn && navLinks) {
-      menuBtn.addEventListener('click', () => {
+      menuBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
         const isOpen = navLinks.classList.toggle('is-open');
         menuBtn.setAttribute('aria-expanded', String(isOpen));
       });
@@ -2575,6 +2847,17 @@
           navLinks.classList.remove('is-open');
           menuBtn.setAttribute('aria-expanded', 'false');
         });
+      });
+
+      document.addEventListener('click', (e) => {
+        if (
+          navLinks.classList.contains('is-open') &&
+          !navLinks.contains(e.target) &&
+          !menuBtn.contains(e.target)
+        ) {
+          navLinks.classList.remove('is-open');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
       });
     }
 
@@ -2936,25 +3219,22 @@
       let targetOmega = baseOmega;
       let lastPointerX = null;
       let lastPointerY = null;
-      let lastFrameTime = performance.now();
       let isPlanetHovered = false;
+      let lastFrameTime = performance.now();
 
-      // Exact 2-axis 3D projection (rotateZ + rotateX) matching the CSS orbital rings
-      function projectTiltedOrbit(angleRad, radius, tiltXDeg, tiltZDeg) {
+      function projectTiltedOrbit(theta, radius, tiltXDeg, tiltZDeg) {
         const tiltX = (tiltXDeg * Math.PI) / 180;
         const tiltZ = (tiltZDeg * Math.PI) / 180;
 
-        const x0 = Math.cos(angleRad) * radius;
-        const y0 = Math.sin(angleRad) * radius;
+        const x1 = radius * Math.cos(theta);
+        const y1 = radius * Math.sin(theta) * Math.cos(tiltX);
+        const zNorm = Math.sin(theta) * Math.sin(tiltX);
 
-        const y1 = y0 * Math.cos(tiltX);
-        const z1 = y0 * Math.sin(tiltX);
-
-        const x2 = x0 * Math.cos(tiltZ) - y1 * Math.sin(tiltZ);
-        const y2 = x0 * Math.sin(tiltZ) + y1 * Math.cos(tiltZ);
-        const zNorm = radius > 0 ? z1 / radius : 0;
-
-        return { x: x2, y: y2, zNorm };
+        return {
+          x: x1 * Math.cos(tiltZ) - y1 * Math.sin(tiltZ),
+          y: x1 * Math.sin(tiltZ) + y1 * Math.cos(tiltZ),
+          zNorm
+        };
       }
 
       [planetOne, planetTwo].forEach((planet) => {
@@ -2966,24 +3246,24 @@
         });
       });
 
-      window.addEventListener('pointermove', (e) => {
+      function updateOrbitInteraction(clientX, clientY, allowTilt) {
         const rect = heroVisual.getBoundingClientRect();
         const cx = rect.left + rect.width / 2;
         const cy = rect.top + rect.height / 2;
-        const dx = e.clientX - cx;
-        const dy = e.clientY - cy;
+        const dx = clientX - cx;
+        const dy = clientY - cy;
         const dist = Math.hypot(dx, dy);
-        const influenceRadius = 460;
+        const influenceRadius = Math.max(280, Math.min(460, rect.width * 1.15));
 
         if (dist < influenceRadius) {
           heroVisual.classList.add('is-orbit-active');
 
-          // Subtle 3D tilt when pointer is inside the visual bounds
           if (
-            e.clientX >= rect.left &&
-            e.clientX <= rect.right &&
-            e.clientY >= rect.top &&
-            e.clientY <= rect.bottom
+            allowTilt &&
+            clientX >= rect.left &&
+            clientX <= rect.right &&
+            clientY >= rect.top &&
+            clientY <= rect.bottom
           ) {
             const nxTilt = dx / rect.width;
             const nyTilt = dy / rect.height;
@@ -2992,27 +3272,26 @@
             heroVisual.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg)';
           }
 
-          // Proximity boosts speed; horizontal side & circular cursor swirl control direction
           const proximity = 1 - dist / influenceRadius;
-          const sideNorm = Math.max(-1, Math.min(1, dx / 220));
+          const sideNorm = Math.max(-1, Math.min(1, dx / 180));
           let swirlImpulse = 0;
 
           if (lastPointerX !== null && lastPointerY !== null) {
-            const vx = e.clientX - lastPointerX;
-            const vy = e.clientY - lastPointerY;
+            const vx = clientX - lastPointerX;
+            const vy = clientY - lastPointerY;
             const cross = dx * vy - dy * vx;
-            swirlImpulse = Math.max(-2.6, Math.min(2.6, (cross / Math.max(dist * dist, 3200)) * 24));
+            swirlImpulse = Math.max(-2.6, Math.min(2.6, (cross / Math.max(dist * dist, 2800)) * 24));
           }
 
-          const dirSign = Math.abs(swirlImpulse) > 0.25
+          const dirSign = Math.abs(swirlImpulse) > 0.22
             ? Math.sign(swirlImpulse)
             : (sideNorm < -0.14 ? -1 : 1);
 
           const speedMagnitude = baseOmega + proximity * 1.95 + Math.abs(swirlImpulse) * 0.75;
           targetOmega = dirSign * speedMagnitude;
 
-          lastPointerX = e.clientX;
-          lastPointerY = e.clientY;
+          lastPointerX = clientX;
+          lastPointerY = clientY;
         } else {
           heroVisual.classList.remove('is-orbit-active');
           heroVisual.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg)';
@@ -3020,7 +3299,34 @@
           lastPointerX = null;
           lastPointerY = null;
         }
+      }
+
+      window.addEventListener('pointermove', (e) => {
+        if (e.pointerType === 'touch') return;
+        updateOrbitInteraction(e.clientX, e.clientY, true);
       });
+
+      // Touch swipe & circular drag support on phones
+      heroVisual.addEventListener('touchstart', (e) => {
+        if (!e.touches.length) return;
+        const t = e.touches[0];
+        lastPointerX = t.clientX;
+        lastPointerY = t.clientY;
+        updateOrbitInteraction(t.clientX, t.clientY, false);
+      }, { passive: true });
+
+      heroVisual.addEventListener('touchmove', (e) => {
+        if (!e.touches.length) return;
+        const t = e.touches[0];
+        updateOrbitInteraction(t.clientX, t.clientY, false);
+      }, { passive: true });
+
+      heroVisual.addEventListener('touchend', () => {
+        heroVisual.classList.remove('is-orbit-active');
+        targetOmega = baseOmega;
+        lastPointerX = null;
+        lastPointerY = null;
+      }, { passive: true });
 
       document.addEventListener('pointerleave', () => {
         heroVisual.classList.remove('is-orbit-active');
@@ -3042,15 +3348,20 @@
 
         const rAxisB = orbitRingAxisB ? orbitRingAxisB.offsetWidth / 2 : 228;
         const rAxisA = orbitRingAxisA ? orbitRingAxisA.offsetWidth / 2 : 208;
+        const arenaHalfW = (heroVisual.clientWidth || window.innerWidth) / 2;
 
         const posOne = projectTiltedOrbit(angleOne, rAxisB, 52, 26);
-        planetOne.style.setProperty('--ox', `${posOne.x.toFixed(2)}px`);
+        const maxXOne = Math.max(60, arenaHalfW - (planetOne.offsetWidth / 2) - 4);
+        const clampedXOne = Math.max(-maxXOne, Math.min(maxXOne, posOne.x));
+        planetOne.style.setProperty('--ox', `${clampedXOne.toFixed(2)}px`);
         planetOne.style.setProperty('--oy', `${posOne.y.toFixed(2)}px`);
         planetOne.style.setProperty('--oscale', (1 + posOne.zNorm * 0.08).toFixed(3));
         planetOne.style.setProperty('--oop', (0.9 + posOne.zNorm * 0.1).toFixed(3));
 
         const posTwo = projectTiltedOrbit(angleTwo, rAxisA, 54, -26);
-        planetTwo.style.setProperty('--ox', `${posTwo.x.toFixed(2)}px`);
+        const maxXTwo = Math.max(60, arenaHalfW - (planetTwo.offsetWidth / 2) - 4);
+        const clampedXTwo = Math.max(-maxXTwo, Math.min(maxXTwo, posTwo.x));
+        planetTwo.style.setProperty('--ox', `${clampedXTwo.toFixed(2)}px`);
         planetTwo.style.setProperty('--oy', `${posTwo.y.toFixed(2)}px`);
         planetTwo.style.setProperty('--oscale', (1 + posTwo.zNorm * 0.08).toFixed(3));
         planetTwo.style.setProperty('--oop', (0.9 + posTwo.zNorm * 0.1).toFixed(3));
