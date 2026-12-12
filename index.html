@@ -2862,7 +2862,7 @@
     }
 
     /* =========================================================
-       2. Startup Boot Screen, Stadium Audio & Baritone Voiceover
+       2. Startup Boot Screen, Stadium Audio & Extracted Video Voiceover
        ========================================================= */
     const bootSplash = document.getElementById('bootSplash');
     const splashGateWrap = document.getElementById('splashGateWrap');
@@ -2879,130 +2879,84 @@
 
     let selectedAudioMode = true;
     let bootSequenceStarted = false;
+    let bootDismissed = false;
     let bootTimerId = null;
+    let speechTimerA = null;
+    let speechTimerB = null;
+    let speechFallbackTimer = null;
     let speechSessionLocked = false;
+    let loaderCompleted = false;
+    let voiceCompleted = false;
     let sharedAudioCtx = null;
 
+    // Wait for both the loader bar AND the voiceover to finish before opening the home page
+    function tryCompleteBoot() {
+      if (bootDismissed) return;
+      if (loaderCompleted && voiceCompleted) {
+        setTimeout(dismissSplash, 240);
+      }
+    }
+
+    function markVoiceComplete() {
+      if (voiceCompleted) return;
+      voiceCompleted = true;
+      clearTimeout(speechFallbackTimer);
+      tryCompleteBoot();
+    }
+
     function getSharedAudioContext() {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx) return null;
-      if (!sharedAudioCtx) {
-        sharedAudioCtx = new AudioCtx();
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return null;
+        if (!sharedAudioCtx) {
+          sharedAudioCtx = new AudioContextClass();
+        }
+        if (sharedAudioCtx.state === 'suspended') {
+          sharedAudioCtx.resume();
+        }
+        return sharedAudioCtx;
+      } catch (err) {
+        return null;
       }
-      if (sharedAudioCtx.state === 'suspended') {
-        sharedAudioCtx.resume().catch(() => {});
-      }
-      return sharedAudioCtx;
     }
 
-    function playDarkSubBassAudio() {
-      const ctx = getSharedAudioContext();
-      if (!ctx) return;
-
-      const now = ctx.currentTime;
-
-      // 1. Stadium Sub-Bass Drop (130Hz -> 36Hz)
-      const subOsc = ctx.createOscillator();
-      const subGain = ctx.createGain();
-      subOsc.type = 'sine';
-      subOsc.frequency.setValueAtTime(132, now);
-      subOsc.frequency.exponentialRampToValueAtTime(36, now + 0.55);
-
-      subGain.gain.setValueAtTime(0.001, now);
-      subGain.gain.linearRampToValueAtTime(0.42, now + 0.03);
-      subGain.gain.exponentialRampToValueAtTime(0.001, now + 1.15);
-
-      subOsc.connect(subGain);
-      subGain.connect(ctx.destination);
-      subOsc.start(now);
-      subOsc.stop(now + 1.2);
-
-      // 2. Crisp Cyber-Ops Transient Sweep
-      const sweepOsc = ctx.createOscillator();
-      const sweepGain = ctx.createGain();
-      sweepOsc.type = 'triangle';
-      sweepOsc.frequency.setValueAtTime(220, now + 0.04);
-      sweepOsc.frequency.exponentialRampToValueAtTime(880, now + 0.42);
-
-      sweepGain.gain.setValueAtTime(0.001, now + 0.04);
-      sweepGain.gain.linearRampToValueAtTime(0.14, now + 0.14);
-      sweepGain.gain.exponentialRampToValueAtTime(0.001, now + 0.65);
-
-      sweepOsc.connect(sweepGain);
-      sweepGain.connect(ctx.destination);
-      sweepOsc.start(now + 0.04);
-      sweepOsc.stop(now + 0.68);
-
-      // 3. Warm Harmonic Anthem Chord (D2 + A2 + F#3)
-      [73.42, 110.0, 185.0].forEach((freq, idx) => {
-        const chordOsc = ctx.createOscillator();
-        const chordGain = ctx.createGain();
-        chordOsc.type = idx === 0 ? 'sawtooth' : 'sine';
-        chordOsc.frequency.setValueAtTime(freq, now + 0.25);
-
-        const filter = ctx.createBiquadFilter();
-        filter.type = 'lowpass';
-        filter.frequency.setValueAtTime(420, now + 0.25);
-
-        chordGain.gain.setValueAtTime(0.001, now + 0.25);
-        chordGain.gain.linearRampToValueAtTime(0.085, now + 0.48);
-        chordGain.gain.exponentialRampToValueAtTime(0.001, now + 2.35);
-
-        chordOsc.connect(filter);
-        filter.connect(chordGain);
-        chordGain.connect(ctx.destination);
-        chordOsc.start(now + 0.25);
-        chordOsc.stop(now + 2.4);
-      });
-    }
-
-    function playSubHarmonicVoiceBed() {
-      const ctx = getSharedAudioContext();
-      if (!ctx) return;
-      const now = ctx.currentTime;
-
-      [55, 110].forEach((freq, idx) => {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq, now);
-
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.linearRampToValueAtTime(idx === 0 ? 0.14 : 0.06, now + 0.12);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 1.55);
-
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + 1.6);
-      });
-    }
-
-    function pickDeepAnnouncerVoice() {
+    // Deep Broadcast Voice Selection
+    function pickBroadcastVoice() {
       if (!('speechSynthesis' in window)) return null;
-      const voices = window.speechSynthesis.getVoices();
+      const voices = window.speechSynthesis.getVoices() || [];
       if (!voices.length) return null;
 
       const preferredNames = [
         'google uk english male',
-        'microsoft ryan online',
-        'microsoft guy online',
-        'microsoft christopher online',
         'daniel',
-        'alex',
-        'david',
-        'james',
-        'arthur'
+        'ryan',
+        'george',
+        'arthur',
+        'oliver',
+        'microsoft george',
+        'microsoft ryan',
+        'microsoft david',
+        'alex'
       ];
 
-      for (const name of preferredNames) {
-        const match = voices.find(
-          (v) => v.lang && v.lang.toLowerCase().startsWith('en') && v.name.toLowerCase().includes(name)
-        );
+      for (const target of preferredNames) {
+        const match = voices.find((v) => v.name.toLowerCase().includes(target));
         if (match) return match;
       }
 
-      return voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('en')) || voices[0];
+      const ukMale = voices.find(
+        (v) =>
+          v.lang.toLowerCase().startsWith('en-gb') &&
+          !/female|kate|serena|martha|stephanie|libby|maisie/i.test(v.name)
+      );
+      if (ukMale) return ukMale;
+
+      const enVoice = voices.find(
+        (v) =>
+          v.lang.toLowerCase().startsWith('en') &&
+          !/female|zira|hazel|susan|aria|jenny|samantha|victoria/i.test(v.name)
+      );
+      return enVoice || voices.find((v) => v.lang.toLowerCase().startsWith('en')) || voices[0];
     }
 
     if ('speechSynthesis' in window) {
@@ -3012,28 +2966,154 @@
       };
     }
 
-    function speakSignatureLine() {
-      if (speechSessionLocked || !('speechSynthesis' in window)) return;
+    // Stadium Power-Up & Sub-Bass Impact Synthesis (Web Audio API)
+    function playStadiumIntroAudio() {
+      const ctx = getSharedAudioContext();
+      if (!ctx) return;
+
+      try {
+        const now = ctx.currentTime;
+
+        // 1. Harmonic Stadium Chord Sweep (110Hz -> 220Hz)
+        const chordFreqs = [110, 164.81, 220];
+        chordFreqs.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const filter = ctx.createBiquadFilter();
+          const gain = ctx.createGain();
+
+          osc.type = idx === 0 ? 'sawtooth' : 'triangle';
+          osc.frequency.setValueAtTime(freq * 0.96, now + 0.04);
+          osc.frequency.exponentialRampToValueAtTime(freq, now + 0.55);
+
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(240, now + 0.04);
+          filter.frequency.exponentialRampToValueAtTime(1450, now + 0.65);
+          filter.frequency.exponentialRampToValueAtTime(380, now + 1.55);
+
+          gain.gain.setValueAtTime(0.0001, now + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.055, now + 0.48);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.65);
+
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(ctx.destination);
+
+          osc.start(now + 0.04);
+          osc.stop(now + 1.7);
+        });
+
+        // 2. Deep Sub-Bass Impact Slam (116Hz -> 38Hz) synced with Brand Slam
+        const subOsc = ctx.createOscillator();
+        const subGain = ctx.createGain();
+        subOsc.type = 'sine';
+        subOsc.frequency.setValueAtTime(116, now + 0.46);
+        subOsc.frequency.exponentialRampToValueAtTime(38, now + 1.05);
+
+        subGain.gain.setValueAtTime(0.0001, now + 0.46);
+        subGain.gain.exponentialRampToValueAtTime(0.24, now + 0.5);
+        subGain.gain.exponentialRampToValueAtTime(0.0001, now + 1.25);
+
+        subOsc.connect(subGain);
+        subGain.connect(ctx.destination);
+        subOsc.start(now + 0.46);
+        subOsc.stop(now + 1.3);
+      } catch (err) {
+        // Gracefully ignore audio errors
+      }
+    }
+
+    // Warm Sub-Harmonic Bed Underneath the Broadcast Voiceover
+    function playSubHarmonicVoiceBed() {
+      const ctx = getSharedAudioContext();
+      if (!ctx) return;
+
+      try {
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const filter = ctx.createBiquadFilter();
+        const gain = ctx.createGain();
+
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(65.41, now);
+        osc.frequency.exponentialRampToValueAtTime(55.0, now + 1.65);
+
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(210, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.08, now + 0.14);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.75);
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start(now);
+        osc.stop(now + 1.8);
+      } catch (err) {
+        // Gracefully ignore audio errors
+      }
+    }
+
+    // Extracted Two-Beat Broadcast Voiceover ("It's" -> 230ms pause -> "in the code.")
+    function speakVideoSignatureLine() {
+      if (speechSessionLocked || bootDismissed || !('speechSynthesis' in window)) {
+        markVoiceComplete();
+        return;
+      }
       speechSessionLocked = true;
 
       try {
-        if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
-          window.speechSynthesis.cancel();
-        }
+        window.speechSynthesis.cancel();
+        const selectedVoice = pickBroadcastVoice();
+        let partTwoSpoken = false;
 
-        const utterance = new SpeechSynthesisUtterance("It's... in the code.");
-        const voice = pickDeepAnnouncerVoice();
-        if (voice) utterance.voice = voice;
+        const partOne = new SpeechSynthesisUtterance("It's");
+        partOne.lang = (selectedVoice && selectedVoice.lang) || 'en-GB';
+        if (selectedVoice) partOne.voice = selectedVoice;
+        partOne.pitch = 0.72;
+        partOne.rate = 0.86;
+        partOne.volume = 1.0;
 
-        utterance.rate = 0.84;
-        utterance.pitch = 0.62;
-        utterance.volume = 1.0;
+        const partTwo = new SpeechSynthesisUtterance('in the code.');
+        partTwo.lang = (selectedVoice && selectedVoice.lang) || 'en-GB';
+        if (selectedVoice) partTwo.voice = selectedVoice;
+        partTwo.pitch = 0.68;
+        partTwo.rate = 0.78;
+        partTwo.volume = 1.0;
 
-        window.__bootUtterance = utterance;
+        partTwo.onend = () => markVoiceComplete();
+        partTwo.onerror = () => markVoiceComplete();
+
+        // Retain references on window to prevent Chromium garbage-collection cutoff
+        window.__bootUtteranceA = partOne;
+        window.__bootUtteranceB = partTwo;
+
+        const triggerPartTwo = () => {
+          if (bootDismissed || partTwoSpoken) return;
+          partTwoSpoken = true;
+          clearTimeout(speechTimerB);
+          speechTimerB = setTimeout(() => {
+            if (!bootDismissed) {
+              window.speechSynthesis.speak(partTwo);
+              // Safety fallback in case a browser fails to fire partTwo.onend
+              clearTimeout(speechFallbackTimer);
+              speechFallbackTimer = setTimeout(markVoiceComplete, 2600);
+            }
+          }, 230);
+        };
+
+        partOne.onend = triggerPartTwo;
+        partOne.onerror = triggerPartTwo;
+
         playSubHarmonicVoiceBed();
-        window.speechSynthesis.speak(utterance);
+        window.speechSynthesis.speak(partOne);
+
+        // Safety fallback if a browser fails to fire onend
+        speechTimerB = setTimeout(triggerPartTwo, 920);
       } catch (err) {
-        // Ignore if speech synthesis is unavailable
+        // Gracefully ignore if speech synthesis is unavailable
+        markVoiceComplete();
       }
     }
 
@@ -3044,35 +3124,45 @@
         enableAudioBtn.classList.toggle('is-selected', selectedAudioMode);
         enableAudioBtn.setAttribute('aria-pressed', String(selectedAudioMode));
       }
-
       if (muteAudioBtn) {
         muteAudioBtn.classList.toggle('is-selected', !selectedAudioMode);
         muteAudioBtn.setAttribute('aria-pressed', String(!selectedAudioMode));
       }
-
       if (splashGate) {
         splashGate.setAttribute('data-preview', selectedAudioMode ? 'sound' : 'mute');
       }
-
       if (gateChannelTag) {
         gateChannelTag.textContent = selectedAudioMode
           ? 'CHANNEL: FULL ACOUSTICS'
           : 'CHANNEL: SILENT STEALTH';
       }
-
       if (gateStatusFoot) {
         gateStatusFoot.textContent = selectedAudioMode
           ? 'ARMED // STADIUM HIT + VOICEOVER'
-          : 'STEALTH // VISUAL BOOT ONLY';
+          : 'ARMED // ZERO AUDIO OUTPUT';
       }
     }
 
     function dismissSplash() {
-      if (!bootSplash) return;
+      if (!bootSplash || bootDismissed) return;
+      bootDismissed = true;
+
       if (bootTimerId) {
         clearInterval(bootTimerId);
         bootTimerId = null;
       }
+      clearTimeout(speechTimerA);
+      clearTimeout(speechTimerB);
+      clearTimeout(speechFallbackTimer);
+
+      if ('speechSynthesis' in window) {
+        try {
+          window.speechSynthesis.cancel();
+        } catch (err) {
+          // Ignore
+        }
+      }
+
       bootSplash.classList.add('is-exiting');
       document.body.classList.remove('splash-lock');
 
@@ -3084,10 +3174,14 @@
     function startBootSequence(withAudio) {
       if (bootSequenceStarted) return;
       bootSequenceStarted = true;
+      loaderCompleted = false;
+      voiceCompleted = !withAudio;
 
       if (withAudio) {
         getSharedAudioContext();
-        playDarkSubBassAudio();
+        playStadiumIntroAudio();
+        // Overall safety ceiling so boot never stalls if browser TTS hangs
+        speechFallbackTimer = setTimeout(markVoiceComplete, 6000);
       }
 
       if (splashGate) {
@@ -3102,9 +3196,10 @@
         }
 
         if (withAudio) {
-          setTimeout(() => {
-            speakSignatureLine();
-          }, 760);
+          // Trigger voiceover at ~1140ms (920ms after stage reveal) synced with "IT'S IN THE CODE." wipe
+          speechTimerA = setTimeout(() => {
+            speakVideoSignatureLine();
+          }, 920);
         }
 
         const stages = [
@@ -3114,7 +3209,7 @@
           'ACCESS GRANTED · WELCOME'
         ];
 
-        const duration = 2950;
+        const duration = 3100;
         const startTime = performance.now();
 
         bootTimerId = setInterval(() => {
@@ -3125,17 +3220,22 @@
           if (splashPercent) splashPercent.textContent = `${pct}%`;
 
           if (splashStatus) {
-            const stageIndex = Math.min(
-              stages.length - 1,
-              Math.floor((pct / 100) * stages.length)
-            );
-            splashStatus.textContent = stages[stageIndex];
+            if (pct >= 100 && !voiceCompleted) {
+              splashStatus.textContent = 'VOICE SIGNATURE · STAND BY';
+            } else {
+              const stageIndex = Math.min(
+                stages.length - 1,
+                Math.floor((pct / 100) * stages.length)
+              );
+              splashStatus.textContent = stages[stageIndex];
+            }
           }
 
           if (pct >= 100) {
             clearInterval(bootTimerId);
             bootTimerId = null;
-            setTimeout(dismissSplash, 260);
+            loaderCompleted = true;
+            tryCompleteBoot();
           }
         }, 30);
       }, 240);
@@ -3143,15 +3243,15 @@
 
     // 3D Tilt on Permission Console
     if (splashGate) {
-      splashGate.addEventListener('pointermove', (e) => {
+      splashGate.addEventListener('mousemove', (e) => {
         const rect = splashGate.getBoundingClientRect();
         const nx = (e.clientX - rect.left) / rect.width - 0.5;
         const ny = (e.clientY - rect.top) / rect.height - 0.5;
-        splashGate.style.setProperty('--ry', `${(nx * 9).toFixed(2)}deg`);
-        splashGate.style.setProperty('--rx', `${(-ny * 9).toFixed(2)}deg`);
+        splashGate.style.setProperty('--rx', `${(-ny * 8).toFixed(2)}deg`);
+        splashGate.style.setProperty('--ry', `${(nx * 10).toFixed(2)}deg`);
       });
 
-      splashGate.addEventListener('pointerleave', () => {
+      splashGate.addEventListener('mouseleave', () => {
         splashGate.style.setProperty('--rx', '0deg');
         splashGate.style.setProperty('--ry', '0deg');
       });
@@ -3175,15 +3275,13 @@
       splashSkipBtn.addEventListener('click', dismissSplash);
     }
 
+    // Keyboard shortcuts while on the entry gate (V = Volume, M = Mute, Enter = Launch)
     document.addEventListener('keydown', (e) => {
-      if (!bootSplash || bootSplash.classList.contains('is-hidden')) return;
-      if (bootSplash.classList.contains('is-gated')) {
-        const key = e.key.toLowerCase();
-        if (key === 'v') {
-          e.preventDefault();
+      if (bootDismissed) return;
+      if (!bootSequenceStarted) {
+        if (e.key === 'v' || e.key === 'V') {
           selectAudioMode(true);
-        } else if (key === 'm') {
-          e.preventDefault();
+        } else if (e.key === 'm' || e.key === 'M') {
           selectAudioMode(false);
         } else if (e.key === 'Enter') {
           e.preventDefault();
@@ -3195,176 +3293,78 @@
     });
 
     /* =========================================================
-       3. Cursor-Tracking Spotlight Glow & Orbital Planet Physics
+       3. Cursor-Tracking Spotlight Glow on Boxes & Buttons
        ========================================================= */
     document.querySelectorAll('.glow-box, .glow-btn').forEach((el) => {
       el.addEventListener('pointermove', (e) => {
         const rect = el.getBoundingClientRect();
         el.style.setProperty('--mx', `${e.clientX - rect.left}px`);
         el.style.setProperty('--my', `${e.clientY - rect.top}px`);
-      });
+      }, { passive: true });
     });
 
+    /* =========================================================
+       4. Hero 2-Axis 3D Orbital Floating Tags
+       ========================================================= */
     const heroVisual = document.getElementById('heroVisual');
-    const orbitRingAxisA = document.getElementById('orbitRingAxisA');
-    const orbitRingAxisB = document.getElementById('orbitRingAxisB');
     const planetOne = document.getElementById('planetOne');
     const planetTwo = document.getElementById('planetTwo');
 
     if (heroVisual && planetOne && planetTwo) {
-      let angleOne = -2.35;
-      let angleTwo = 0.78;
-      const baseOmega = 0.45;
-      let currentOmega = baseOmega;
-      let targetOmega = baseOmega;
-      let lastPointerX = null;
-      let lastPointerY = null;
-      let isPlanetHovered = false;
-      let lastFrameTime = performance.now();
+      let angleA = 0.4;
+      let angleB = 3.55;
+      let orbitBoost = 1;
+      let lastFrame = performance.now();
 
-      function projectTiltedOrbit(theta, radius, tiltXDeg, tiltZDeg) {
-        const tiltX = (tiltXDeg * Math.PI) / 180;
-        const tiltZ = (tiltZDeg * Math.PI) / 180;
-
-        const x1 = radius * Math.cos(theta);
-        const y1 = radius * Math.sin(theta) * Math.cos(tiltX);
-        const zNorm = Math.sin(theta) * Math.sin(tiltX);
-
-        return {
-          x: x1 * Math.cos(tiltZ) - y1 * Math.sin(tiltZ),
-          y: x1 * Math.sin(tiltZ) + y1 * Math.cos(tiltZ),
-          zNorm
-        };
-      }
-
-      [planetOne, planetTwo].forEach((planet) => {
-        planet.addEventListener('pointerenter', () => {
-          isPlanetHovered = true;
-        });
-        planet.addEventListener('pointerleave', () => {
-          isPlanetHovered = false;
-        });
+      heroVisual.addEventListener('pointerenter', () => {
+        orbitBoost = 1.65;
+        heroVisual.classList.add('is-orbit-active');
       });
 
-      function updateOrbitInteraction(clientX, clientY, allowTilt) {
-        const rect = heroVisual.getBoundingClientRect();
-        const cx = rect.left + rect.width / 2;
-        const cy = rect.top + rect.height / 2;
-        const dx = clientX - cx;
-        const dy = clientY - cy;
-        const dist = Math.hypot(dx, dy);
-        const influenceRadius = Math.max(280, Math.min(460, rect.width * 1.15));
-
-        if (dist < influenceRadius) {
-          heroVisual.classList.add('is-orbit-active');
-
-          if (
-            allowTilt &&
-            clientX >= rect.left &&
-            clientX <= rect.right &&
-            clientY >= rect.top &&
-            clientY <= rect.bottom
-          ) {
-            const nxTilt = dx / rect.width;
-            const nyTilt = dy / rect.height;
-            heroVisual.style.transform = `perspective(900px) rotateY(${(nxTilt * 7).toFixed(2)}deg) rotateX(${(-nyTilt * 7).toFixed(2)}deg)`;
-          } else {
-            heroVisual.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg)';
-          }
-
-          const proximity = 1 - dist / influenceRadius;
-          const sideNorm = Math.max(-1, Math.min(1, dx / 180));
-          let swirlImpulse = 0;
-
-          if (lastPointerX !== null && lastPointerY !== null) {
-            const vx = clientX - lastPointerX;
-            const vy = clientY - lastPointerY;
-            const cross = dx * vy - dy * vx;
-            swirlImpulse = Math.max(-2.6, Math.min(2.6, (cross / Math.max(dist * dist, 2800)) * 24));
-          }
-
-          const dirSign = Math.abs(swirlImpulse) > 0.22
-            ? Math.sign(swirlImpulse)
-            : (sideNorm < -0.14 ? -1 : 1);
-
-          const speedMagnitude = baseOmega + proximity * 1.95 + Math.abs(swirlImpulse) * 0.75;
-          targetOmega = dirSign * speedMagnitude;
-
-          lastPointerX = clientX;
-          lastPointerY = clientY;
-        } else {
-          heroVisual.classList.remove('is-orbit-active');
-          heroVisual.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg)';
-          targetOmega = baseOmega;
-          lastPointerX = null;
-          lastPointerY = null;
-        }
-      }
-
-      window.addEventListener('pointermove', (e) => {
-        if (e.pointerType === 'touch') return;
-        updateOrbitInteraction(e.clientX, e.clientY, true);
-      });
-
-      // Touch swipe & circular drag support on phones
-      heroVisual.addEventListener('touchstart', (e) => {
-        if (!e.touches.length) return;
-        const t = e.touches[0];
-        lastPointerX = t.clientX;
-        lastPointerY = t.clientY;
-        updateOrbitInteraction(t.clientX, t.clientY, false);
-      }, { passive: true });
-
-      heroVisual.addEventListener('touchmove', (e) => {
-        if (!e.touches.length) return;
-        const t = e.touches[0];
-        updateOrbitInteraction(t.clientX, t.clientY, false);
-      }, { passive: true });
-
-      heroVisual.addEventListener('touchend', () => {
+      heroVisual.addEventListener('pointerleave', () => {
+        orbitBoost = 1;
         heroVisual.classList.remove('is-orbit-active');
-        targetOmega = baseOmega;
-        lastPointerX = null;
-        lastPointerY = null;
-      }, { passive: true });
-
-      document.addEventListener('pointerleave', () => {
-        heroVisual.classList.remove('is-orbit-active');
-        heroVisual.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg)';
-        targetOmega = baseOmega;
-        lastPointerX = null;
-        lastPointerY = null;
       });
 
       function animateOrbits(now) {
-        const dt = Math.min(0.05, (now - lastFrameTime) / 1000);
-        lastFrameTime = now;
+        const dt = Math.min(0.05, (now - lastFrame) / 1000);
+        lastFrame = now;
 
-        const desiredOmega = isPlanetHovered ? targetOmega * 0.25 : targetOmega;
-        currentOmega += (desiredOmega - currentOmega) * 0.08;
+        angleA += dt * 0.68 * orbitBoost;
+        angleB -= dt * 0.56 * orbitBoost;
 
-        angleOne += currentOmega * dt;
-        angleTwo -= currentOmega * 0.85 * dt;
+        const isMobile = window.innerWidth <= 720;
+        const rxA = isMobile ? 146 : 196;
+        const ryA = isMobile ? 64 : 84;
+        const tiltA = -0.45;
 
-        const rAxisB = orbitRingAxisB ? orbitRingAxisB.offsetWidth / 2 : 228;
-        const rAxisA = orbitRingAxisA ? orbitRingAxisA.offsetWidth / 2 : 208;
-        const arenaHalfW = (heroVisual.clientWidth || window.innerWidth) / 2;
+        const uxA = Math.cos(angleA) * rxA;
+        const uyA = Math.sin(angleA) * ryA;
+        const oxA = uxA * Math.cos(tiltA) - uyA * Math.sin(tiltA);
+        const oyA = uxA * Math.sin(tiltA) + uyA * Math.cos(tiltA);
+        const depthA = Math.sin(angleA);
 
-        const posOne = projectTiltedOrbit(angleOne, rAxisB, 52, 26);
-        const maxXOne = Math.max(60, arenaHalfW - (planetOne.offsetWidth / 2) - 4);
-        const clampedXOne = Math.max(-maxXOne, Math.min(maxXOne, posOne.x));
-        planetOne.style.setProperty('--ox', `${clampedXOne.toFixed(2)}px`);
-        planetOne.style.setProperty('--oy', `${posOne.y.toFixed(2)}px`);
-        planetOne.style.setProperty('--oscale', (1 + posOne.zNorm * 0.08).toFixed(3));
-        planetOne.style.setProperty('--oop', (0.9 + posOne.zNorm * 0.1).toFixed(3));
+        planetOne.style.setProperty('--ox', `${oxA.toFixed(1)}px`);
+        planetOne.style.setProperty('--oy', `${oyA.toFixed(1)}px`);
+        planetOne.style.setProperty('--oscale', `${(0.92 + (depthA + 1) * 0.08).toFixed(3)}`);
+        planetOne.style.setProperty('--oop', `${(0.68 + (depthA + 1) * 0.16).toFixed(2)}`);
+        planetOne.style.zIndex = depthA > 0 ? '5' : '1';
 
-        const posTwo = projectTiltedOrbit(angleTwo, rAxisA, 54, -26);
-        const maxXTwo = Math.max(60, arenaHalfW - (planetTwo.offsetWidth / 2) - 4);
-        const clampedXTwo = Math.max(-maxXTwo, Math.min(maxXTwo, posTwo.x));
-        planetTwo.style.setProperty('--ox', `${clampedXTwo.toFixed(2)}px`);
-        planetTwo.style.setProperty('--oy', `${posTwo.y.toFixed(2)}px`);
-        planetTwo.style.setProperty('--oscale', (1 + posTwo.zNorm * 0.08).toFixed(3));
-        planetTwo.style.setProperty('--oop', (0.9 + posTwo.zNorm * 0.1).toFixed(3));
+        const rxB = isMobile ? 160 : 216;
+        const ryB = isMobile ? 70 : 92;
+        const tiltB = 0.45;
+
+        const uxB = Math.cos(angleB) * rxB;
+        const uyB = Math.sin(angleB) * ryB;
+        const oxB = uxB * Math.cos(tiltB) - uyB * Math.sin(tiltB);
+        const oyB = uxB * Math.sin(tiltB) + uyB * Math.cos(tiltB);
+        const depthB = Math.sin(angleB);
+
+        planetTwo.style.setProperty('--ox', `${oxB.toFixed(1)}px`);
+        planetTwo.style.setProperty('--oy', `${oyB.toFixed(1)}px`);
+        planetTwo.style.setProperty('--oscale', `${(0.92 + (depthB + 1) * 0.08).toFixed(3)}`);
+        planetTwo.style.setProperty('--oop', `${(0.68 + (depthB + 1) * 0.16).toFixed(2)}`);
+        planetTwo.style.zIndex = depthB > 0 ? '5' : '1';
 
         requestAnimationFrame(animateOrbits);
       }
@@ -3373,7 +3373,7 @@
     }
 
     /* =========================================================
-       4. Scroll Reveal Observer
+       5. Scroll Reveal Animations
        ========================================================= */
     const revealEls = document.querySelectorAll('.reveal');
     if ('IntersectionObserver' in window) {
@@ -3394,50 +3394,53 @@
     }
 
     /* =========================================================
-       5. Project Inspection Modal
+       6. Project Inspection Modal
        ========================================================= */
-    const projectsData = {
+    const PROJECTS = {
       levelpage: {
-        category: 'Web & Apps',
+        category: 'Web & Apps · Accessibility AI',
         title: 'LevelPage (AccessAble AI)',
         description:
-          'A multi-sensory web document reader engineered to make complex PDFs and scanned academic notes accessible for neurodiverse and multilingual learners.',
+          'A multi-sensory assistive web document reader designed to transform dense PDFs and scanned classroom notes into accessible, neuro-inclusive reading formats.',
         highlights: [
-          'Extracts text from digital PDFs via PyMuPDF and scanned pages via English & Hindi Tesseract OCR.',
-          'Transforms typography on the fly with OpenDyslexic font toggles, Bionic Reading emphasis, and customizable spacing.',
-          'Includes synchronized Web Speech API Text-to-Speech playback with adjustable rate and pitch controls.'
+          'Extracts text from native PDFs via PyMuPDF and scanned documents via Tesseract OCR (English & Hindi).',
+          'Supports OpenDyslexic typography, Bionic Reading bold fixation, syllable spacing, and high-contrast overlays.',
+          'Integrated Web Speech Text-to-Speech narration with adjustable speed and sentence highlighting.'
         ],
         stack: ['Python', 'Flask', 'PyMuPDF', 'Tesseract OCR', 'JavaScript', 'Web Speech API'],
         liveUrl: 'https://build-just-push-arb.onrender.com/',
-        repoUrl: 'https://github.com/sakshamahj2007-ux'
+        repoUrl: 'https://github.com/sakshamahj2007-ux',
+        liveNote: 'Note: Hosted on Render free tier — cold starts may take ~20 seconds on first visit.'
       },
       fashionista: {
-        category: 'Web & Apps',
+        category: 'Web & Apps · E-Commerce UI',
         title: 'FASHIONISTA — Store UI',
         description:
-          'A clean, responsive fashion e-commerce storefront designed with modern CSS Grid and Flexbox layouts for effortless browsing across mobile and desktop screens.',
+          'A responsive fashion storefront engineered with semantic HTML5 and modern CSS Grid/Flexbox layouts for seamless browsing across desktop and mobile devices.',
         highlights: [
-          'Structured editorial product cards with hover states, pricing badges, and curated seasonal lookbooks.',
-          'Responsive navigation and category filtering engineered without heavy frontend frameworks.',
-          'Includes interactive newsletter subscription validation and accessible keyboard focus states.'
+          'Structured product showcase cards with hover elevation, badges, and pricing hierarchy.',
+          'Responsive category grid and seasonal lookbook sections built without heavy UI frameworks.',
+          'Accessible navigation structure and newsletter subscription workflow.'
         ],
         stack: ['HTML5', 'CSS3', 'Flexbox & Grid', 'Responsive UI'],
         liveUrl: 'https://saksham-e-commerce.vercel.app',
-        repoUrl: 'https://github.com/sakshamahj2007-ux'
+        repoUrl: 'https://github.com/sakshamahj2007-ux',
+        liveNote: ''
       },
       vanisetu: {
-        category: 'Web & Apps',
+        category: 'Web & Apps · Real-Time Multilingual Studio',
         title: 'VaniSetu — Live Translation Studio',
         description:
-          'An all-in-one multilingual communication studio bridging real-time voice conversations, camera/image OCR translation, live calls, and face-to-face split-screen dialogue across 496 languages.',
+          'A real-time multilingual communication studio featuring live speech translation, camera/image OCR capture, bidirectional call mode, and face-to-face split-screen conversation.',
         highlights: [
-          'Real-time speech recognition and instant voice synthesis for natural two-way conversations.',
-          'Camera and uploaded image OCR powered by Tesseract.js to translate signs, menus, and documents on sight.',
-          'Features a draggable Picture-in-Picture live call translator and a 180° flippable face-to-face split-screen mode.'
+          'Supports 496 languages with instant voice recognition and synthesized speech playback.',
+          'Includes 180° flippable face-to-face split-screen mode for across-the-table conversations.',
+          'In-browser optical character recognition using Tesseract.js for translating signs and documents.'
         ],
         stack: ['HTML5', 'Tailwind CSS', 'JavaScript', 'Tesseract.js', 'Web Speech API'],
         liveUrl: 'https://vanisetu-neon.vercel.app/',
-        repoUrl: 'https://github.com/sakshamahj2007-ux'
+        repoUrl: 'https://github.com/sakshamahj2007-ux',
+        liveNote: ''
       }
     };
 
@@ -3449,33 +3452,48 @@
     const modalStack = document.getElementById('modalStack');
     const modalLiveLink = document.getElementById('modalLiveLink');
     const modalRepoLink = document.getElementById('modalRepoLink');
+    const modalLiveNote = document.getElementById('modalLiveNote');
     const modalCloseTop = document.getElementById('modalCloseTop');
     const modalCloseBottom = document.getElementById('modalCloseBottom');
 
-    function openProjectModal(projectKey) {
-      const data = projectsData[projectKey];
+    function openProjectModal(key) {
+      const data = PROJECTS[key];
       if (!data || !projectModal) return;
 
-      modalCat.textContent = data.category;
-      modalTitle.textContent = data.title;
-      modalDesc.textContent = data.description;
+      if (modalCat) modalCat.textContent = data.category;
+      if (modalTitle) modalTitle.textContent = data.title;
+      if (modalDesc) modalDesc.textContent = data.description;
 
-      modalHighlights.innerHTML = '';
-      data.highlights.forEach((item) => {
-        const li = document.createElement('li');
-        li.textContent = item;
-        modalHighlights.appendChild(li);
-      });
+      if (modalHighlights) {
+        modalHighlights.innerHTML = '';
+        data.highlights.forEach((item) => {
+          const li = document.createElement('li');
+          li.textContent = item;
+          modalHighlights.appendChild(li);
+        });
+      }
 
-      modalStack.innerHTML = '';
-      data.stack.forEach((tech) => {
-        const span = document.createElement('span');
-        span.textContent = tech;
-        modalStack.appendChild(span);
-      });
+      if (modalStack) {
+        modalStack.innerHTML = '';
+        data.stack.forEach((tech) => {
+          const span = document.createElement('span');
+          span.textContent = tech;
+          modalStack.appendChild(span);
+        });
+      }
 
-      modalLiveLink.href = data.liveUrl;
-      modalRepoLink.href = data.repoUrl;
+      if (modalLiveLink) modalLiveLink.href = data.liveUrl;
+      if (modalRepoLink) modalRepoLink.href = data.repoUrl;
+
+      if (modalLiveNote) {
+        if (data.liveNote) {
+          modalLiveNote.textContent = data.liveNote;
+          modalLiveNote.hidden = false;
+        } else {
+          modalLiveNote.textContent = '';
+          modalLiveNote.hidden = true;
+        }
+      }
 
       projectModal.classList.add('is-open');
       projectModal.setAttribute('aria-hidden', 'false');
@@ -3487,14 +3505,13 @@
       projectModal.setAttribute('aria-hidden', 'true');
     }
 
-    document.querySelectorAll('[data-project]').forEach((card) => {
-      card.addEventListener('click', () => {
-        openProjectModal(card.getAttribute('data-project'));
-      });
+    document.querySelectorAll('.project-card[data-project]').forEach((card) => {
+      const key = card.getAttribute('data-project');
+      card.addEventListener('click', () => openProjectModal(key));
       card.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          openProjectModal(card.getAttribute('data-project'));
+          openProjectModal(key);
         }
       });
     });
@@ -3508,42 +3525,46 @@
     }
 
     /* =========================================================
-       6. Copy Email Utility (iFrame-Safe Fallback)
+       7. Copy Email Utility (Iframe-Safe ExecCommand + Fallback)
        ========================================================= */
     const copyEmailBtn = document.getElementById('copyEmailBtn');
     const EMAIL_ADDRESS = 'saksham.ahj2007@gmail.com';
 
-    function copyEmailToClipboard() {
-      const tempInput = document.createElement('textarea');
-      tempInput.value = EMAIL_ADDRESS;
-      tempInput.setAttribute('readonly', '');
-      tempInput.style.position = 'fixed';
-      tempInput.style.opacity = '0';
-      document.body.appendChild(tempInput);
-      tempInput.select();
-
+    function copyEmailAddress() {
+      let copied = false;
       try {
-        document.execCommand('copy');
+        const tempInput = document.createElement('textarea');
+        tempInput.value = EMAIL_ADDRESS;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        copied = document.execCommand('copy');
+        document.body.removeChild(tempInput);
       } catch (err) {
-        // Fallback ignored
+        copied = false;
       }
-      document.body.removeChild(tempInput);
+
+      if (!copied && navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(EMAIL_ADDRESS).catch(() => {});
+      }
 
       if (copyEmailBtn) {
-        const originalText = copyEmailBtn.textContent;
-        copyEmailBtn.textContent = 'Copied: saksham.ahj2007@gmail.com ✓';
+        const originalText = 'Copy Email Address';
+        copyEmailBtn.textContent = `Copied: ${EMAIL_ADDRESS} ✓`;
         setTimeout(() => {
           copyEmailBtn.textContent = originalText;
-        }, 2400);
+        }, 2600);
       }
     }
 
     if (copyEmailBtn) {
-      copyEmailBtn.addEventListener('click', copyEmailToClipboard);
+      copyEmailBtn.addEventListener('click', copyEmailAddress);
     }
 
     /* =========================================================
-       7. Quick Jump Command Palette (Ctrl + K / Cmd + K)
+       8. Quick Jump Command Palette (Ctrl+K / Cmd+K)
        ========================================================= */
     const quickJumpBtn = document.getElementById('quickJumpBtn');
     const quickJumpModal = document.getElementById('quickJumpModal');
@@ -3558,7 +3579,7 @@
       if (jumpInput) {
         jumpInput.value = '';
         filterJumpItems('');
-        setTimeout(() => jumpInput.focus(), 20);
+        setTimeout(() => jumpInput.focus(), 40);
       }
     }
 
@@ -3572,13 +3593,18 @@
       if (!jumpList) return;
       const q = query.trim().toLowerCase();
       jumpList.querySelectorAll('li').forEach((li) => {
-        const text = li.textContent.toLowerCase();
-        li.style.display = text.includes(q) ? '' : 'none';
+        const match = li.textContent.toLowerCase().includes(q);
+        li.style.display = match ? '' : 'none';
       });
     }
 
-    if (quickJumpBtn) quickJumpBtn.addEventListener('click', openQuickJump);
-    if (jumpCloseBtn) jumpCloseBtn.addEventListener('click', closeQuickJump);
+    if (quickJumpBtn) {
+      quickJumpBtn.addEventListener('click', openQuickJump);
+    }
+
+    if (jumpCloseBtn) {
+      jumpCloseBtn.addEventListener('click', closeQuickJump);
+    }
 
     if (quickJumpModal) {
       quickJumpModal.addEventListener('click', (e) => {
@@ -3605,7 +3631,9 @@
           } else if (action === 'project' && target) {
             openProjectModal(target);
           } else if (action === 'copy-email') {
-            copyEmailToClipboard();
+            copyEmailAddress();
+            const contactSection = document.getElementById('contact');
+            if (contactSection) contactSection.scrollIntoView({ behavior: 'smooth' });
           }
         });
       });
@@ -3620,11 +3648,11 @@
           openQuickJump();
         }
       } else if (e.key === 'Escape') {
-        if (projectModal && projectModal.classList.contains('is-open')) {
-          closeProjectModal();
-        }
         if (quickJumpModal && quickJumpModal.classList.contains('is-open')) {
           closeQuickJump();
+        }
+        if (projectModal && projectModal.classList.contains('is-open')) {
+          closeProjectModal();
         }
       }
     });
