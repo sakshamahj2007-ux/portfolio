@@ -1512,7 +1512,7 @@
     /* Projects */
     .projects-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 22px;
     }
 
@@ -1751,13 +1751,22 @@
        ========================================================= */
     .modal-backdrop {
       position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
       inset: 0;
-      z-index: 90;
+      width: 100%;
+      height: 100dvh;
+      z-index: 999;
       display: none;
       place-items: center;
+      align-items: center;
+      justify-content: center;
       padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
-      background: rgba(4, 6, 12, 0.78);
-      backdrop-filter: blur(10px);
+      background: rgba(4, 6, 12, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
     }
 
     .modal-backdrop.is-open {
@@ -1765,8 +1774,11 @@
     }
 
     .modal-box {
+      position: relative;
+      z-index: 1000;
       width: min(580px, 100%);
       max-height: 88dvh;
+      overflow-x: hidden;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       padding: 28px;
@@ -1774,118 +1786,164 @@
       background: linear-gradient(160deg, #16213e, #0d1326);
       border: 1px solid rgba(116, 224, 193, 0.35);
       box-shadow: 0 28px 80px rgba(0, 0, 0, 0.78);
+      animation: modalPopIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes modalPopIn {
+      0% {
+        opacity: 0;
+        transform: translateY(14px) scale(0.97);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
     }
 
     .modal-header {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
     }
 
     .modal-cat {
       font-family: 'DM Mono', monospace;
-      font-size: 0.75rem;
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--yellow);
     }
 
     .modal-close-icon {
-      padding: 6px 11px;
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
       border-radius: 10px;
-      background: rgba(11, 16, 32, 0.85);
+      background: rgba(11, 16, 32, 0.72);
       border: 1px solid var(--line);
       color: var(--muted);
-      font-size: 0.84rem;
+      font-size: 0.95rem;
+      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
     }
 
     .modal-close-icon:hover {
       border-color: var(--mint);
       color: var(--text);
+      background: rgba(21, 31, 57, 0.95);
     }
 
     .modal-box h3 {
-      margin: 0 0 10px;
-      font-size: 1.5rem;
+      margin: 0 0 12px;
+      font-size: clamp(1.38rem, 2.5vw, 1.65rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
     }
 
     .modal-desc {
-      margin: 0 0 18px;
+      margin: 0 0 22px;
+      font-size: 0.96rem;
+      line-height: 1.65;
       color: var(--muted);
-      font-size: 0.95rem;
     }
 
     .modal-section-label {
-      margin: 16px 0 10px;
+      margin: 0 0 10px;
       font-family: 'DM Mono', monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.08em;
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
       color: var(--mint);
     }
 
     .modal-highlights {
-      margin: 0 0 16px;
+      margin: 0 0 22px;
       padding-left: 18px;
       display: grid;
-      gap: 8px;
-      color: var(--text);
-      font-size: 0.92rem;
+      gap: 9px;
+      color: #dce5f7;
+      font-size: 0.93rem;
+      line-height: 1.58;
+    }
+
+    .modal-highlights li::marker {
+      color: var(--mint);
     }
 
     .modal-stack {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 22px;
+      gap: 9px;
+      margin-bottom: 26px;
     }
 
     .modal-stack span {
-      padding: 5px 11px;
-      border-radius: 8px;
-      background: rgba(11, 16, 32, 0.85);
+      padding: 6px 13px;
+      border-radius: 10px;
+      background: rgba(11, 16, 32, 0.8);
       border: 1px solid var(--line);
       font-family: 'DM Mono', monospace;
-      font-size: 0.75rem;
-      color: var(--mint);
+      font-size: 0.76rem;
+      color: var(--text);
     }
 
     .modal-actions {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
+      flex-wrap: wrap;
       gap: 12px;
     }
 
     .modal-primary-btn {
-      padding: 11px 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
       border-radius: 12px;
       background: linear-gradient(115deg, var(--mint), #9d8cff);
       color: #070b15;
       font-weight: 800;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .modal-primary-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(116, 224, 193, 0.3);
     }
 
     .modal-secondary-btn {
-      padding: 11px 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
       border-radius: 12px;
-      background: rgba(11, 16, 32, 0.85);
+      background: rgba(11, 16, 32, 0.78);
       border: 1px solid var(--line);
       color: var(--text);
-      font-weight: 600;
-      font-size: 0.88rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: border-color 0.2s ease, transform 0.2s ease;
     }
 
     .modal-secondary-btn:hover {
       border-color: var(--mint);
+      transform: translateY(-2px);
     }
 
     .modal-text-btn {
       margin-left: auto;
+      padding: 10px 14px;
       background: transparent;
       border: none;
       color: var(--muted);
-      font-size: 0.88rem;
-      padding: 8px 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: color 0.2s ease;
     }
 
     .modal-text-btn:hover {
@@ -1893,13 +1951,18 @@
     }
 
     .modal-live-note {
-      margin: 12px 0 0;
-      font-size: 0.82rem;
+      margin: 14px 0 0;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: rgba(244, 213, 139, 0.08);
+      border: 1px solid rgba(244, 213, 139, 0.25);
+      font-size: 0.8rem;
       color: var(--yellow);
     }
 
-    /* Quick Jump Box */
+    /* Quick Jump Command Palette */
     .jump-box {
+      width: min(540px, 100%);
       padding: 20px;
     }
 
@@ -1908,18 +1971,31 @@
       align-items: center;
       gap: 12px;
       padding-bottom: 14px;
-      border-bottom: 1px solid var(--line);
       margin-bottom: 12px;
+      border-bottom: 1px solid var(--line);
     }
 
     .jump-search-wrap input {
       flex: 1;
+      min-width: 0;
       background: transparent;
       border: none;
       color: var(--text);
       font: inherit;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       outline: none;
+    }
+
+    .jump-search-wrap input::placeholder {
+      color: var(--muted);
+    }
+
+    .jump-search-wrap .modal-close-icon {
+      width: auto;
+      height: 30px;
+      padding-inline: 10px;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
     }
 
     .jump-list {
@@ -1928,78 +2004,59 @@
       padding: 0;
       display: grid;
       gap: 6px;
+      max-height: 55dvh;
+      overflow-y: auto;
     }
 
     .jump-list button {
       width: 100%;
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       gap: 12px;
       padding: 11px 14px;
       border-radius: 12px;
-      background: rgba(11, 16, 32, 0.65);
+      background: rgba(11, 16, 32, 0.55);
       border: 1px solid transparent;
       color: var(--text);
+      font-size: 0.9rem;
       text-align: left;
       transition: border-color 0.2s ease, background 0.2s ease;
     }
 
     .jump-list button:hover {
-      border-color: var(--mint);
-      background: rgba(116, 224, 193, 0.1);
+      border-color: rgba(116, 224, 193, 0.45);
+      background: rgba(21, 31, 57, 0.85);
     }
 
     .jump-list kbd {
-      padding: 2px 8px;
+      padding: 3px 8px;
       border-radius: 6px;
-      background: rgba(21, 31, 57, 0.9);
+      background: rgba(11, 16, 32, 0.9);
       border: 1px solid var(--line);
       font-family: 'DM Mono', monospace;
       font-size: 0.7rem;
       color: var(--mint);
     }
 
-    /* =========================================================
-       9. Responsive & Automatic Phone Optimization Breakpoints
-       ========================================================= */
-    @media (max-width: 960px) {
+    @media (max-width: 900px) {
       .hero,
       .about-grid,
       .contact-panel {
         grid-template-columns: 1fr;
       }
 
-      .hero {
-        gap: 28px;
-      }
-
-      .skills-grid,
-      .projects-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+      .section-head {
+        flex-direction: column;
+        align-items: flex-start;
       }
 
       .zigzag-timeline {
         grid-template-columns: 1fr;
-        gap: 0;
       }
 
       .zigzag-connector {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        height: 44px;
-      }
-
-      .zigzag-connector svg {
-        width: 44px;
-        height: 44px;
-        transform: rotate(90deg);
-      }
-
-      .section-head {
-        flex-direction: column;
-        align-items: flex-start;
+        display: none;
       }
     }
 
@@ -2616,19 +2673,19 @@
         <div class="section-head reveal">
           <div>
             <div class="mono">03 / Selected work</div>
-            <h2>Projects &amp; Builds</h2>
+            <h2>Projects &amp; builds</h2>
           </div>
-          <p>Click any project card to inspect highlights, architecture, tech stack, and live links.</p>
+          <p>Click any project card to inspect highlights, tech stack, and live deployments.</p>
         </div>
 
         <div class="projects-grid reveal">
-          <article class="project-card glow-box" data-project="levelpage" role="button" tabindex="0">
+          <article class="project-card glow-box" data-project="levelpage" role="button" tabindex="0" aria-label="Inspect LevelPage (AccessAble AI)">
             <div class="project-top">
-              <span class="project-cat">Web &amp; Apps</span>
-              <span aria-hidden="true" class="project-arrow">↗</span>
+              <span class="project-cat">Web &amp; Apps · Accessibility AI</span>
+              <span class="project-arrow" aria-hidden="true">↗</span>
             </div>
             <h3>LevelPage (AccessAble AI)</h3>
-            <p>Multi-sensory web document reader adapting PDFs and scanned notes with English/Hindi OCR, OpenDyslexic fonts, Bionic Reading, and Text-to-Speech.</p>
+            <p>Multi-sensory assistive web document reader adapting PDFs and scanned classroom notes with English/Hindi OCR, OpenDyslexic fonts, Bionic Reading, and Web Speech TTS.</p>
             <div class="project-tags">
               <span>Python</span>
               <span>Flask</span>
@@ -2638,13 +2695,13 @@
             </div>
           </article>
 
-          <article class="project-card glow-box" data-project="fashionista" role="button" tabindex="0">
+          <article class="project-card glow-box" data-project="fashionista" role="button" tabindex="0" aria-label="Inspect FASHIONISTA — Store UI">
             <div class="project-top">
-              <span class="project-cat">Web &amp; Apps</span>
-              <span aria-hidden="true" class="project-arrow">↗</span>
+              <span class="project-cat">Web &amp; Apps · E-Commerce UI</span>
+              <span class="project-arrow" aria-hidden="true">↗</span>
             </div>
             <h3>FASHIONISTA — Store UI</h3>
-            <p>Responsive fashion storefront featuring product cards, category filters, featured collections, and an interactive newsletter signup.</p>
+            <p>Responsive fashion e-commerce storefront featuring structured product cards, category browsing, featured collections, and newsletter signup.</p>
             <div class="project-tags">
               <span>HTML5</span>
               <span>CSS3</span>
@@ -2653,13 +2710,13 @@
             </div>
           </article>
 
-          <article class="project-card glow-box" data-project="vanisetu" role="button" tabindex="0">
+          <article class="project-card glow-box" data-project="vanisetu" role="button" tabindex="0" aria-label="Inspect VaniSetu — Live Translation Studio">
             <div class="project-top">
-              <span class="project-cat">Web &amp; Apps</span>
-              <span aria-hidden="true" class="project-arrow">↗</span>
+              <span class="project-cat">Web &amp; Apps · Multilingual Studio</span>
+              <span class="project-arrow" aria-hidden="true">↗</span>
             </div>
             <h3>VaniSetu — Live Translation Studio</h3>
-            <p>Real-time speech, camera/image OCR, bidirectional live call, and face-to-face split-screen translation studio supporting 496 languages.</p>
+            <p>Real-time speech, camera/image OCR, bidirectional live call translator, and 180° flippable face-to-face split-screen studio supporting 496 languages.</p>
             <div class="project-tags">
               <span>HTML5</span>
               <span>Tailwind CSS</span>
@@ -2668,54 +2725,70 @@
               <span>Web Speech API</span>
             </div>
           </article>
+
+          <article class="project-card glow-box" data-project="chamcham" role="button" tabindex="0" aria-label="Inspect ChamCham — 19th Birthday Interactive">
+            <div class="project-top">
+              <span class="project-cat">Web &amp; Apps · Interactive Experience</span>
+              <span class="project-arrow" aria-hidden="true">↗</span>
+            </div>
+            <h3>ChamCham — 19th Birthday Interactive</h3>
+            <p>Mobile-first interactive celebration web app featuring a CSS 3D sliceable birthday cake, Canvas fireworks engine, Web Audio chimes, and touch-swipe memory lightbox.</p>
+            <div class="project-tags">
+              <span>HTML5</span>
+              <span>CSS3 3D</span>
+              <span>JavaScript</span>
+              <span>HTML5 Canvas</span>
+              <span>Web Audio API</span>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- 04 / Education & Journey -->
+    <!-- 04 / Journey -->
     <section id="journey">
       <div class="wrap">
         <div class="section-head reveal">
           <div>
-            <div class="mono">04 / My path so far</div>
-            <h2>Education &amp; Journey</h2>
+            <div class="mono">04 / Education &amp; milestones</div>
+            <h2>Journey</h2>
           </div>
-          <p>Academic foundation and current engineering milestones.</p>
+          <p>Academic foundation and current engineering focus.</p>
         </div>
 
         <div class="zigzag-timeline reveal">
-          <article class="zigzag-card zigzag-left glow-box">
+          <article class="zigzag-card glow-box">
             <div class="zigzag-meta">
-              <span class="zigzag-dot"></span>
-              <span class="sub">2026 – 2030 · Currently pursuing</span>
+              <span class="zigzag-dot" aria-hidden="true"></span>
+              <span class="sub">2025 — PRESENT</span>
             </div>
-            <h3>B.Tech — Computer Science &amp; Engineering (Cyber Security)</h3>
-            <p class="zigzag-place">K.R. Mangalam University · Gurgaon, Haryana</p>
-            <p>Building a strong foundation in operating systems, computer networks, programming, and defensive security fundamentals.</p>
+            <h3>B.Tech CSE (Cyber Security)</h3>
+            <p class="zigzag-place">K.R. Mangalam University · Gurgaon</p>
+            <p>Focusing on computer networks, Linux systems, defensive programming, and security fundamentals through coursework and labs.</p>
           </article>
 
-          <div aria-hidden="true" class="zigzag-connector">
-            <svg preserveAspectRatio="none" viewBox="0 0 240 120">
-              <path d="M 10 22 L 125 22 L 105 98 L 230 98" fill="none" stroke="url(#zigGrad)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
-              <circle cx="10" cy="22" fill="#74e0c1" r="5"></circle>
-              <circle cx="230" cy="98" fill="#9d8cff" r="5"></circle>
+          <div class="zigzag-connector" aria-hidden="true">
+            <svg viewBox="0 0 180 110" fill="none">
+              <path d="M6 25 C 70 25, 110 85, 174 85" stroke="url(#journeyGrad)" stroke-width="2" stroke-dasharray="5 5" />
+              <circle cx="6" cy="25" r="4" fill="#74e0c1" />
+              <circle cx="174" cy="85" r="4" fill="#9d8cff" />
               <defs>
-                <linearGradient id="zigGrad" x1="0%" x2="100%" y1="0%" y2="100%">
-                  <stop offset="0%" stop-color="#74e0c1"></stop>
-                  <stop offset="100%" stop-color="#9d8cff"></stop>
+                <linearGradient id="journeyGrad" x1="6" y1="25" x2="174" y2="85" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#74e0c1" />
+                  <stop offset="1" stop-color="#9d8cff" />
                 </linearGradient>
               </defs>
             </svg>
           </div>
 
-          <article class="zigzag-card zigzag-right glow-box">
+          <article class="zigzag-card glow-box">
             <div class="zigzag-meta">
-              <span class="zigzag-dot alt"></span>
-              <span class="sub">Next milestone</span>
+              <span class="zigzag-dot alt" aria-hidden="true"></span>
+              <span class="sub">ACTIVE PRACTICE</span>
             </div>
-            <h3>Practical Experience &amp; Security Labs</h3>
-            <p class="zigzag-place">Hands-on Systems &amp; Development</p>
-            <p>Expanding practical skills through Linux administration labs, network analysis, Python security tools, and collaborative builds.</p>
+            <h3>Full-Stack &amp; Security Builds</h3>
+            <p class="zigzag-place">Independent Projects &amp; Hackathons</p>
+            <p>Shipping accessible web applications, real-time multilingual tools, and interactive frontend experiences while sharpening problem-solving skills.</p>
           </article>
         </div>
       </div>
@@ -2805,6 +2878,7 @@
         <li><button data-action="project" data-target="levelpage" type="button"><span>Inspect: LevelPage (AccessAble AI)</span><kbd>Project</kbd></button></li>
         <li><button data-action="project" data-target="fashionista" type="button"><span>Inspect: FASHIONISTA — Store UI</span><kbd>Project</kbd></button></li>
         <li><button data-action="project" data-target="vanisetu" type="button"><span>Inspect: VaniSetu — Live Translation Studio</span><kbd>Project</kbd></button></li>
+        <li><button data-action="project" data-target="chamcham" type="button"><span>Inspect: ChamCham — 19th Birthday Interactive</span><kbd>Project</kbd></button></li>
         <li><button data-action="copy-email" type="button"><span>Copy Email (saksham.ahj2007@gmail.com)</span><kbd>Action</kbd></button></li>
       </ul>
     </div>
@@ -2880,26 +2954,30 @@
     let selectedAudioMode = true;
     let bootSequenceStarted = false;
     let bootDismissed = false;
-    let bootTimerId = null;
+    let bootRafId = null;
     let speechTimerA = null;
     let speechTimerB = null;
+    let speechMonitorTimer = null;
     let speechFallbackTimer = null;
     let speechSessionLocked = false;
     let loaderCompleted = false;
     let voiceCompleted = false;
+    let voiceFinishedAt = null;
     let sharedAudioCtx = null;
 
     // Wait for both the loader bar AND the voiceover to finish before opening the home page
     function tryCompleteBoot() {
       if (bootDismissed) return;
       if (loaderCompleted && voiceCompleted) {
-        setTimeout(dismissSplash, 240);
+        setTimeout(dismissSplash, 300);
       }
     }
 
     function markVoiceComplete() {
       if (voiceCompleted) return;
       voiceCompleted = true;
+      voiceFinishedAt = performance.now();
+      clearInterval(speechMonitorTimer);
       clearTimeout(speechFallbackTimer);
       tryCompleteBoot();
     }
@@ -3065,22 +3143,39 @@
 
       try {
         window.speechSynthesis.cancel();
-        const selectedVoice = pickBroadcastVoice();
+        const voice = pickBroadcastVoice();
         let partTwoSpoken = false;
 
         const partOne = new SpeechSynthesisUtterance("It's");
-        partOne.lang = (selectedVoice && selectedVoice.lang) || 'en-GB';
-        if (selectedVoice) partOne.voice = selectedVoice;
+        partOne.rate = 0.88;
         partOne.pitch = 0.72;
-        partOne.rate = 0.86;
         partOne.volume = 1.0;
+        if (voice) partOne.voice = voice;
 
         const partTwo = new SpeechSynthesisUtterance('in the code.');
-        partTwo.lang = (selectedVoice && selectedVoice.lang) || 'en-GB';
-        if (selectedVoice) partTwo.voice = selectedVoice;
+        partTwo.rate = 0.92;
         partTwo.pitch = 0.68;
-        partTwo.rate = 0.78;
         partTwo.volume = 1.0;
+        if (voice) partTwo.voice = voice;
+
+        partTwo.onstart = () => {
+          // Monitor speechSynthesis status alongside onend so completion is detected accurately
+          clearInterval(speechMonitorTimer);
+          const partTwoStart = performance.now();
+          speechMonitorTimer = setInterval(() => {
+            if (bootDismissed) {
+              clearInterval(speechMonitorTimer);
+              return;
+            }
+            const elapsedSincePartTwo = performance.now() - partTwoStart;
+            if (elapsedSincePartTwo > 450 && !window.speechSynthesis.speaking && !window.speechSynthesis.pending) {
+              markVoiceComplete();
+            }
+          }, 80);
+
+          clearTimeout(speechFallbackTimer);
+          speechFallbackTimer = setTimeout(markVoiceComplete, 2800);
+        };
 
         partTwo.onend = () => markVoiceComplete();
         partTwo.onerror = () => markVoiceComplete();
@@ -3096,9 +3191,9 @@
           speechTimerB = setTimeout(() => {
             if (!bootDismissed) {
               window.speechSynthesis.speak(partTwo);
-              // Safety fallback in case a browser fails to fire partTwo.onend
+              // Safety fallback in case a browser fails to fire partTwo.onstart/onend
               clearTimeout(speechFallbackTimer);
-              speechFallbackTimer = setTimeout(markVoiceComplete, 2600);
+              speechFallbackTimer = setTimeout(markVoiceComplete, 3000);
             }
           }, 230);
         };
@@ -3147,12 +3242,13 @@
       if (!bootSplash || bootDismissed) return;
       bootDismissed = true;
 
-      if (bootTimerId) {
-        clearInterval(bootTimerId);
-        bootTimerId = null;
+      if (bootRafId) {
+        cancelAnimationFrame(bootRafId);
+        bootRafId = null;
       }
       clearTimeout(speechTimerA);
       clearTimeout(speechTimerB);
+      clearInterval(speechMonitorTimer);
       clearTimeout(speechFallbackTimer);
 
       if ('speechSynthesis' in window) {
@@ -3176,12 +3272,13 @@
       bootSequenceStarted = true;
       loaderCompleted = false;
       voiceCompleted = !withAudio;
+      voiceFinishedAt = withAudio ? null : performance.now();
 
       if (withAudio) {
         getSharedAudioContext();
         playStadiumIntroAudio();
         // Overall safety ceiling so boot never stalls if browser TTS hangs
-        speechFallbackTimer = setTimeout(markVoiceComplete, 6000);
+        speechFallbackTimer = setTimeout(markVoiceComplete, 6500);
       }
 
       if (splashGate) {
@@ -3196,7 +3293,7 @@
         }
 
         if (withAudio) {
-          // Trigger voiceover at ~1140ms (920ms after stage reveal) synced with "IT'S IN THE CODE." wipe
+          // Trigger voiceover at 920ms after stage reveal synced with "IT'S IN THE CODE." wipe
           speechTimerA = setTimeout(() => {
             speakVideoSignatureLine();
           }, 920);
@@ -3209,52 +3306,68 @@
           'ACCESS GRANTED · WELCOME'
         ];
 
-        const duration = 3100;
+        // Deliberate, slower pacing so the bar finishes right as the voiceover ends
         const startTime = performance.now();
+        const silentDuration = 4400;
+        const speechTargetDuration = 4200;
+        const finishGlideDuration = 340;
+        let currentPct = 0;
 
-        bootTimerId = setInterval(() => {
-          const elapsed = performance.now() - startTime;
-          const pct = Math.min(100, Math.round((elapsed / duration) * 100));
+        function animateBootLoader(now) {
+          if (bootDismissed) return;
+          const elapsed = now - startTime;
 
-          if (splashFill) splashFill.style.width = `${pct}%`;
-          if (splashPercent) splashPercent.textContent = `${pct}%`;
+          if (!withAudio) {
+            const t = Math.min(1, elapsed / silentDuration);
+            // Smooth ease-out curve for silent boot
+            const eased = 1 - Math.pow(1 - t, 1.35);
+            currentPct = Math.round(eased * 100);
+          } else if (!voiceCompleted) {
+            // While speaking, progress smoothly up to 94% and creep gently up to 97% until speech ends
+            if (elapsed <= speechTargetDuration) {
+              const t = elapsed / speechTargetDuration;
+              currentPct = Math.min(94, Math.floor(t * 94));
+            } else {
+              const overtime = (elapsed - speechTargetDuration) / 1000;
+              currentPct = Math.min(97, Math.floor(94 + 3 * (1 - Math.exp(-overtime))));
+            }
+          } else {
+            // Voice just finished: glide smoothly from currentPct to 100% in sync with end of speech
+            const sinceVoiceEnd = Math.max(0, now - (voiceFinishedAt || now));
+            const glideT = Math.min(1, sinceVoiceEnd / finishGlideDuration);
+            const startGlidePct = Math.min(97, currentPct);
+            currentPct = Math.round(startGlidePct + (100 - startGlidePct) * glideT);
+          }
+
+          if (splashFill) splashFill.style.width = `${currentPct}%`;
+          if (splashPercent) splashPercent.textContent = `${currentPct}%`;
 
           if (splashStatus) {
-            if (pct >= 100 && !voiceCompleted) {
-              splashStatus.textContent = 'VOICE SIGNATURE · STAND BY';
+            if (currentPct >= 100 && voiceCompleted) {
+              splashStatus.textContent = stages[3];
+            } else if (withAudio && !voiceCompleted && currentPct >= 88) {
+              splashStatus.textContent = 'SYNCING VOICE SIGNATURE';
             } else {
               const stageIndex = Math.min(
-                stages.length - 1,
-                Math.floor((pct / 100) * stages.length)
+                stages.length - 2,
+                Math.floor((currentPct / 95) * (stages.length - 1))
               );
-              splashStatus.textContent = stages[stageIndex];
+              splashStatus.textContent = stages[Math.max(0, stageIndex)];
             }
           }
 
-          if (pct >= 100) {
-            clearInterval(bootTimerId);
-            bootTimerId = null;
+          if (currentPct >= 100 && voiceCompleted) {
+            bootRafId = null;
             loaderCompleted = true;
             tryCompleteBoot();
+            return;
           }
-        }, 30);
+
+          bootRafId = requestAnimationFrame(animateBootLoader);
+        }
+
+        bootRafId = requestAnimationFrame(animateBootLoader);
       }, 240);
-    }
-
-    // 3D Tilt on Permission Console
-    if (splashGate) {
-      splashGate.addEventListener('mousemove', (e) => {
-        const rect = splashGate.getBoundingClientRect();
-        const nx = (e.clientX - rect.left) / rect.width - 0.5;
-        const ny = (e.clientY - rect.top) / rect.height - 0.5;
-        splashGate.style.setProperty('--rx', `${(-ny * 8).toFixed(2)}deg`);
-        splashGate.style.setProperty('--ry', `${(nx * 10).toFixed(2)}deg`);
-      });
-
-      splashGate.addEventListener('mouseleave', () => {
-        splashGate.style.setProperty('--rx', '0deg');
-        splashGate.style.setProperty('--ry', '0deg');
-      });
     }
 
     if (enableAudioBtn) {
@@ -3441,18 +3554,25 @@
         liveUrl: 'https://vanisetu-neon.vercel.app/',
         repoUrl: 'https://github.com/sakshamahj2007-ux',
         liveNote: ''
+      },
+      chamcham: {
+        category: 'Web & Apps · Interactive Celebration Experience',
+        title: 'ChamCham — 19th Birthday Interactive',
+        description:
+          'A zero-dependency, mobile-first interactive birthday celebration web app built with CSS 3D transforms, real-time HTML5 Canvas particle physics, and synthesized Web Audio chimes.',
+        highlights: [
+          'Interactive CSS 3D birthday cake with a glowing golden "19" topper, flickering candles, knife-slicing animation, and inner layer reveal.',
+          'High-DPI 2D HTML5 Canvas fireworks engine paired with multi-color DOM confetti showers and Web Audio API triangle-wave chimes.',
+          'Mobile-optimized UX featuring a touch-swipe photo lightbox modal, responsive video gallery, and a floating thumb-friendly action dock.'
+        ],
+        stack: ['HTML5', 'CSS3 3D', 'JavaScript', 'HTML5 Canvas', 'Web Audio API'],
+        liveUrl: 'https://chamcham-sigma.vercel.app/',
+        repoUrl: 'https://github.com/sakshamahj2007-ux',
+        liveNote: ''
       }
     };
 
     const projectModal = document.getElementById('projectModal');
-    const modalCat = document.getElementById('modalCat');
-    const modalTitle = document.getElementById('modalTitle');
-    const modalDesc = document.getElementById('modalDesc');
-    const modalHighlights = document.getElementById('modalHighlights');
-    const modalStack = document.getElementById('modalStack');
-    const modalLiveLink = document.getElementById('modalLiveLink');
-    const modalRepoLink = document.getElementById('modalRepoLink');
-    const modalLiveNote = document.getElementById('modalLiveNote');
     const modalCloseTop = document.getElementById('modalCloseTop');
     const modalCloseBottom = document.getElementById('modalCloseBottom');
 
@@ -3460,54 +3580,81 @@
       const data = PROJECTS[key];
       if (!data || !projectModal) return;
 
-      if (modalCat) modalCat.textContent = data.category;
-      if (modalTitle) modalTitle.textContent = data.title;
-      if (modalDesc) modalDesc.textContent = data.description;
+      const catEl = document.getElementById('modalCat');
+      const titleEl = document.getElementById('modalTitle');
+      const descEl = document.getElementById('modalDesc');
+      const highlightsEl = document.getElementById('modalHighlights');
+      const stackEl = document.getElementById('modalStack');
+      const liveLinkEl = document.getElementById('modalLiveLink');
+      const repoLinkEl = document.getElementById('modalRepoLink');
+      const liveNoteEl = document.getElementById('modalLiveNote');
 
-      if (modalHighlights) {
-        modalHighlights.innerHTML = '';
+      if (catEl) catEl.textContent = data.category;
+      if (titleEl) titleEl.textContent = data.title;
+      if (descEl) descEl.textContent = data.description;
+
+      if (highlightsEl) {
+        highlightsEl.innerHTML = '';
         data.highlights.forEach((item) => {
           const li = document.createElement('li');
           li.textContent = item;
-          modalHighlights.appendChild(li);
+          highlightsEl.appendChild(li);
         });
       }
 
-      if (modalStack) {
-        modalStack.innerHTML = '';
+      if (stackEl) {
+        stackEl.innerHTML = '';
         data.stack.forEach((tech) => {
           const span = document.createElement('span');
           span.textContent = tech;
-          modalStack.appendChild(span);
+          stackEl.appendChild(span);
         });
       }
 
-      if (modalLiveLink) modalLiveLink.href = data.liveUrl;
-      if (modalRepoLink) modalRepoLink.href = data.repoUrl;
+      if (liveLinkEl) liveLinkEl.href = data.liveUrl;
+      if (repoLinkEl) repoLinkEl.href = data.repoUrl;
 
-      if (modalLiveNote) {
+      if (liveNoteEl) {
         if (data.liveNote) {
-          modalLiveNote.textContent = data.liveNote;
-          modalLiveNote.hidden = false;
+          liveNoteEl.textContent = data.liveNote;
+          liveNoteEl.hidden = false;
         } else {
-          modalLiveNote.textContent = '';
-          modalLiveNote.hidden = true;
+          liveNoteEl.textContent = '';
+          liveNoteEl.hidden = true;
         }
       }
 
+      const modalBox = projectModal.querySelector('.modal-box');
+      if (modalBox) modalBox.scrollTop = 0;
+
+      projectModal.style.display = 'grid';
       projectModal.classList.add('is-open');
       projectModal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
     }
 
     function closeProjectModal() {
       if (!projectModal) return;
       projectModal.classList.remove('is-open');
+      projectModal.style.display = 'none';
       projectModal.setAttribute('aria-hidden', 'true');
+      if (!bootSplash || bootDismissed) {
+        document.body.style.overflow = '';
+      }
+    }
+
+    const projectsSection = document.getElementById('projects');
+    if (projectsSection) {
+      projectsSection.addEventListener('click', (e) => {
+        const card = e.target.closest('.project-card[data-project]');
+        if (card) {
+          openProjectModal(card.getAttribute('data-project'));
+        }
+      });
     }
 
     document.querySelectorAll('.project-card[data-project]').forEach((card) => {
       const key = card.getAttribute('data-project');
-      card.addEventListener('click', () => openProjectModal(key));
       card.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
@@ -3525,57 +3672,47 @@
     }
 
     /* =========================================================
-       7. Copy Email Utility (Iframe-Safe ExecCommand + Fallback)
+       7. Quick Jump Command Modal & Clipboard Copy
        ========================================================= */
+    const quickJumpBtn = document.getElementById('quickJumpBtn');
+    const quickJumpModal = document.getElementById('quickJumpModal');
+    const jumpCloseBtn = document.getElementById('jumpCloseBtn');
+    const jumpInput = document.getElementById('jumpInput');
+    const jumpList = document.getElementById('jumpList');
     const copyEmailBtn = document.getElementById('copyEmailBtn');
-    const EMAIL_ADDRESS = 'saksham.ahj2007@gmail.com';
 
-    function copyEmailAddress() {
-      let copied = false;
+    function copyEmailToClipboard() {
+      const email = 'saksham.ahj2007@gmail.com';
       try {
-        const tempInput = document.createElement('textarea');
-        tempInput.value = EMAIL_ADDRESS;
-        tempInput.setAttribute('readonly', '');
-        tempInput.style.position = 'fixed';
-        tempInput.style.opacity = '0';
+        const tempInput = document.createElement('input');
+        tempInput.value = email;
         document.body.appendChild(tempInput);
         tempInput.select();
-        copied = document.execCommand('copy');
-        document.body.removeChild(tempInput);
+        document.execCommand('copy');
+        tempInput.remove();
       } catch (err) {
-        copied = false;
-      }
-
-      if (!copied && navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(EMAIL_ADDRESS).catch(() => {});
+        // Ignore fallback error
       }
 
       if (copyEmailBtn) {
-        const originalText = 'Copy Email Address';
-        copyEmailBtn.textContent = `Copied: ${EMAIL_ADDRESS} ✓`;
+        const originalText = copyEmailBtn.textContent;
+        copyEmailBtn.textContent = 'Copied: saksham.ahj2007@gmail.com ✓';
         setTimeout(() => {
           copyEmailBtn.textContent = originalText;
-        }, 2600);
+        }, 2400);
       }
     }
 
     if (copyEmailBtn) {
-      copyEmailBtn.addEventListener('click', copyEmailAddress);
+      copyEmailBtn.addEventListener('click', copyEmailToClipboard);
     }
-
-    /* =========================================================
-       8. Quick Jump Command Palette (Ctrl+K / Cmd+K)
-       ========================================================= */
-    const quickJumpBtn = document.getElementById('quickJumpBtn');
-    const quickJumpModal = document.getElementById('quickJumpModal');
-    const jumpInput = document.getElementById('jumpInput');
-    const jumpCloseBtn = document.getElementById('jumpCloseBtn');
-    const jumpList = document.getElementById('jumpList');
 
     function openQuickJump() {
       if (!quickJumpModal) return;
+      quickJumpModal.style.display = 'grid';
       quickJumpModal.classList.add('is-open');
       quickJumpModal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
       if (jumpInput) {
         jumpInput.value = '';
         filterJumpItems('');
@@ -3586,26 +3723,24 @@
     function closeQuickJump() {
       if (!quickJumpModal) return;
       quickJumpModal.classList.remove('is-open');
+      quickJumpModal.style.display = 'none';
       quickJumpModal.setAttribute('aria-hidden', 'true');
+      if ((!bootSplash || bootDismissed) && (!projectModal || !projectModal.classList.contains('is-open'))) {
+        document.body.style.overflow = '';
+      }
     }
 
     function filterJumpItems(query) {
       if (!jumpList) return;
       const q = query.trim().toLowerCase();
       jumpList.querySelectorAll('li').forEach((li) => {
-        const match = li.textContent.toLowerCase().includes(q);
-        li.style.display = match ? '' : 'none';
+        const text = li.textContent.toLowerCase();
+        li.style.display = text.includes(q) ? '' : 'none';
       });
     }
 
-    if (quickJumpBtn) {
-      quickJumpBtn.addEventListener('click', openQuickJump);
-    }
-
-    if (jumpCloseBtn) {
-      jumpCloseBtn.addEventListener('click', closeQuickJump);
-    }
-
+    if (quickJumpBtn) quickJumpBtn.addEventListener('click', openQuickJump);
+    if (jumpCloseBtn) jumpCloseBtn.addEventListener('click', closeQuickJump);
     if (quickJumpModal) {
       quickJumpModal.addEventListener('click', (e) => {
         if (e.target === quickJumpModal) closeQuickJump();
@@ -3613,29 +3748,25 @@
     }
 
     if (jumpInput) {
-      jumpInput.addEventListener('input', (e) => {
-        filterJumpItems(e.target.value);
-      });
+      jumpInput.addEventListener('input', (e) => filterJumpItems(e.target.value));
     }
 
     if (jumpList) {
-      jumpList.querySelectorAll('button').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const action = btn.getAttribute('data-action');
-          const target = btn.getAttribute('data-target');
-          closeQuickJump();
+      jumpList.addEventListener('click', (e) => {
+        const btn = e.target.closest('button');
+        if (!btn) return;
+        const action = btn.getAttribute('data-action');
+        const target = btn.getAttribute('data-target');
+        closeQuickJump();
 
-          if (action === 'scroll' && target) {
-            const section = document.querySelector(target);
-            if (section) section.scrollIntoView({ behavior: 'smooth' });
-          } else if (action === 'project' && target) {
-            openProjectModal(target);
-          } else if (action === 'copy-email') {
-            copyEmailAddress();
-            const contactSection = document.getElementById('contact');
-            if (contactSection) contactSection.scrollIntoView({ behavior: 'smooth' });
-          }
-        });
+        if (action === 'scroll' && target) {
+          const el = document.querySelector(target);
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+        } else if (action === 'project' && target) {
+          openProjectModal(target);
+        } else if (action === 'copy-email') {
+          copyEmailToClipboard();
+        }
       });
     }
 
@@ -3645,14 +3776,15 @@
         if (quickJumpModal && quickJumpModal.classList.contains('is-open')) {
           closeQuickJump();
         } else {
+          closeProjectModal();
           openQuickJump();
         }
       } else if (e.key === 'Escape') {
-        if (quickJumpModal && quickJumpModal.classList.contains('is-open')) {
-          closeQuickJump();
-        }
         if (projectModal && projectModal.classList.contains('is-open')) {
           closeProjectModal();
+        }
+        if (quickJumpModal && quickJumpModal.classList.contains('is-open')) {
+          closeQuickJump();
         }
       }
     });
