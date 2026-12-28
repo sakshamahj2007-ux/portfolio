@@ -73,4 +73,551 @@
             aria-label="Select Muted Mode (M)"
             title="Muted Mode (M)"
           >
-            <svg viewBox="0 0 24 24" fill="none"
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+            <span class="gate-symbol-char">M</span>
+          </button>
+        </div>
+
+        <div class="splash-gate-enter-wrap">
+          <button class="gate-enter-btn glow-btn" id="enterWorldBtn" type="button">
+            <span>Enter the World</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+        </div>
+
+        <div class="gate-status-foot" id="gateStatusFoot">ARMED // STADIUM HIT + VOICEOVER</div>
+      </div>
+    </div>
+
+    <div class="splash-slashes" aria-hidden="true">
+      <div class="slash slash-cyan"></div>
+      <div class="slash slash-violet"></div>
+    </div>
+
+    <div class="splash-stage">
+      <div class="splash-aura" aria-hidden="true"></div>
+      <div class="splash-shockwave" aria-hidden="true"></div>
+
+      <div class="splash-emblem" aria-hidden="true">
+        <svg viewBox="0 0 120 104" fill="none">
+          <polygon points="60,5 115,99 5,99" stroke="url(#opsTriStroke)" stroke-width="4.5" />
+          <polygon points="60,25 95,85 25,85" fill="url(#opsTriFill)" />
+          <path d="M49 67L60 45L71 67" stroke="#060913" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+          <defs>
+            <linearGradient id="opsTriStroke" x1="5" y1="5" x2="115" y2="99" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#22D3EE" />
+              <stop offset="1" stop-color="#A855F7" />
+            </linearGradient>
+            <linearGradient id="opsTriFill" x1="25" y1="25" x2="95" y2="85" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#22D3EE" />
+              <stop offset="1" stop-color="#A855F7" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <div class="splash-brand">
+        <span>SAKSHAM</span><span class="accent">.OPS</span>
+      </div>
+
+      <div class="splash-line-box">
+        <div class="splash-bold-line" data-text="IT'S IN THE CODE.">
+          IT'S IN THE CODE.
+          <span class="splash-sheen" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <div class="splash-sub mono">
+        <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>BUILDING · BREAKING · SECURING</span>
+        <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </div>
+    </div>
+
+    <div class="splash-footer">
+      <div class="splash-track">
+        <div class="splash-fill" id="splashFill"></div>
+      </div>
+      <div class="splash-meta mono">
+        <span id="splashStatus">BOOTING SECURITY KERNEL</span>
+        <span id="splashPercent">0%</span>
+      </div>
+      <button class="splash-skip-btn" id="splashSkipBtn" type="button">Skip Intro →</button>
+    </div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#home">
+        <span class="brand-name">saksham<span>.ops</span></span>
+        <span aria-hidden="true" class="live-light"></span>
+      </a>
+
+      <button aria-expanded="false" aria-label="Toggle navigation" class="menu-btn" id="menuBtn" type="button">☰</button>
+
+      <nav aria-label="Main navigation" class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#journey">Journey</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button aria-label="Open quick jump menu" class="quick-jump-btn glow-btn" id="quickJumpBtn" type="button">
+          <span>Quick Jump</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-wrap" id="home">
+      <div class="wrap hero">
+        <div class="hero-copy">
+          <div class="eyebrow mono">&gt; BUILDING · BREAKING · SECURING</div>
+          <h1>
+            I'm <span class="gradient">Saksham Jha.</span><span aria-hidden="true" class="name-light"></span><br />
+            Exploring the world of Cyber Security.
+          </h1>
+          <p>
+            I'm a B.Tech Computer Science and Engineering (Cyber Security) undergraduate at K.R. Mangalam University. Building defensive software, investigating network protocols, and analyzing system vulnerabilities.
+          </p>
+          <div class="micro-note">Currently learning · Python · Linux · UI/UX · Computer Networks</div>
+        </div>
+
+        <div aria-label="Profile overview" class="visual" id="heroVisual">
+          <div class="orbit orbit-1" id="orbitRingAxisA" aria-hidden="true"></div>
+          <div class="orbit orbit-2" id="orbitRingAxisB" aria-hidden="true"></div>
+          <div class="orbit orbit-3" aria-hidden="true"></div>
+
+          <div class="profile-card glow-box">
+            <div class="avatar">
+              <svg aria-label="Abstract profile illustration" role="img" viewBox="0 0 240 190">
+                <defs>
+                  <linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
+                    <stop stop-color="#A855F7"></stop>
+                    <stop offset="1" stop-color="#22D3EE"></stop>
+                  </linearGradient>
+                </defs>
+                <circle cx="120" cy="72" fill="url(#g)" opacity=".95" r="42"></circle>
+                <path d="M43 183c4-47 31-72 77-72s73 25 77 72" fill="url(#g)" opacity=".72"></path>
+                <circle cx="183" cy="36" fill="#8AEBFF" r="8"></circle>
+                <circle cx="48" cy="58" fill="#DDB7FF" opacity=".9" r="5"></circle>
+                <path d="M30 147l15-10m145-74 13-8" opacity=".5" stroke="#F8FAFC" stroke-linecap="round" stroke-width="2"></path>
+              </svg>
+            </div>
+            <h3>Saksham Jha</h3>
+            <p>B.Tech CSE · Cyber Security</p>
+            <div class="status"><i></i> Open to learning &amp; opportunities</div>
+          </div>
+
+          <div class="float-tag tag-one glow-btn" id="planetOne">✦ Curious by nature</div>
+          <div class="float-tag tag-two glow-btn" id="planetTwo">⌘ Learning by building</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 / About Me -->
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <div class="mono">01 / A little introduction</div>
+            <h2>About me</h2>
+          </div>
+          <p>Academic specialization, technical direction, and how I approach building.</p>
+        </div>
+
+        <div class="about-grid reveal">
+          <div class="about-quote glow-box">
+            <div class="quote-header">
+              <span class="quote-mark" aria-hidden="true">“</span>
+              <span class="quote-rule" aria-hidden="true"></span>
+            </div>
+            <blockquote>
+              <span>Stay curious.</span>
+              <span>Keep building.</span>
+              <span class="quote-highlight">Get a little better every day.</span>
+            </blockquote>
+            <div class="quote-footer">
+              <small>My approach to learning</small>
+            </div>
+          </div>
+
+          <div class="about-copy glow-box">
+            <ul class="about-list">
+              <li>
+                <span class="about-label">Specialization</span>
+                <span class="about-val">B.Tech CSE (Cyber Security) at K.R. Mangalam University</span>
+              </li>
+              <li>
+                <span class="about-label">Technical Focus</span>
+                <span class="about-val">Computer systems, network protocols, and secure software development</span>
+              </li>
+              <li>
+                <span class="about-label">Current Pursuits</span>
+                <span class="about-val">Hands-on Linux labs, Python scripting, and practical web builds</span>
+              </li>
+              <li>
+                <span class="about-label">Location</span>
+                <span class="about-val">Gurgaon, Haryana, India</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 / Skills & Interests -->
+    <section id="skills">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <div class="mono">02 / What I'm exploring</div>
+            <h2>Skills &amp; interests</h2>
+          </div>
+          <p>Core areas I'm actively practicing through coursework, labs, and personal builds.</p>
+        </div>
+
+        <div class="skills-grid reveal">
+          <article class="skill-card glow-box">
+            <div class="skill-icon">⌘</div>
+            <h3>Programming</h3>
+            <p>Writing clean, structured logic and building practical command-line and web tools.</p>
+            <div class="chips">
+              <span class="chip">Python</span>
+              <span class="chip">JavaScript</span>
+              <span class="chip">Problem Solving</span>
+            </div>
+          </article>
+
+          <article class="skill-card glow-box">
+            <div class="skill-icon">▤</div>
+            <h3>Systems &amp; tools</h3>
+            <p>Exploring Linux environments, command-line workflows, and how networks communicate.</p>
+            <div class="chips">
+              <span class="chip">Linux</span>
+              <span class="chip">Computer Networks</span>
+              <span class="chip">Git &amp; GitHub</span>
+            </div>
+          </article>
+
+          <article class="skill-card glow-box">
+            <div class="skill-icon">✳</div>
+            <h3>Design thinking</h3>
+            <p>Structuring interfaces so applications remain readable, accessible, and easy to navigate.</p>
+            <div class="chips">
+              <span class="chip">HTML5 &amp; CSS3</span>
+              <span class="chip">UI/UX</span>
+              <span class="chip">Responsive Design</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / Projects & Builds -->
+    <section id="projects">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <div class="mono">03 / Selected work</div>
+            <h2>Projects &amp; builds</h2>
+          </div>
+          <p>Click any project card to inspect highlights, tech stack, and live deployments.</p>
+        </div>
+
+        <div class="projects-grid reveal">
+          <article class="project-card glow-box" data-project="chrysalis" role="button" tabindex="0" aria-label="Inspect Chrysalis — Focus Timer App">
+            <div class="project-top">
+              <span class="project-cat">Web &amp; Apps · Focus &amp; Productivity</span>
+              <span class="project-arrow" aria-hidden="true">↗</span>
+            </div>
+            <h3>Chrysalis — Focus Timer App</h3>
+            <p>Minimal, distraction-free focus timer web app built to structure deep study blocks, break intervals, and daily productivity sessions.</p>
+            <div class="project-tags">
+              <span>HTML5</span>
+              <span>CSS3</span>
+              <span>JavaScript</span>
+              <span>Focus Timer</span>
+              <span>Responsive UI</span>
+            </div>
+          </article>
+
+          <article class="project-card glow-box" data-project="levelpage" role="button" tabindex="0" aria-label="Inspect LevelPage (AccessAble AI)">
+            <div class="project-top">
+              <span class="project-cat">Web &amp; Apps · Accessibility AI</span>
+              <span class="project-arrow" aria-hidden="true">↗</span>
+            </div>
+            <h3>LevelPage (AccessAble AI)</h3>
+            <p>Multi-sensory assistive web document reader adapting PDFs and scanned classroom notes with English/Hindi OCR, OpenDyslexic fonts, Bionic Reading, and Web Speech TTS.</p>
+            <div class="project-tags">
+              <span>Python</span>
+              <span>Flask</span>
+              <span>PyMuPDF</span>
+              <span>Tesseract OCR</span>
+              <span>JavaScript</span>
+            </div>
+          </article>
+
+          <article class="project-card glow-box" data-project="fashionista" role="button" tabindex="0" aria-label="Inspect FASHIONISTA — Store UI">
+            <div class="project-top">
+              <span class="project-cat">Web &amp; Apps · E-Commerce UI</span>
+              <span class="project-arrow" aria-hidden="true">↗</span>
+            </div>
+            <h3>FASHIONISTA — Store UI</h3>
+            <p>Responsive fashion e-commerce storefront featuring structured product cards, category browsing, featured collections, and newsletter signup.</p>
+            <div class="project-tags">
+              <span>HTML5</span>
+              <span>CSS3</span>
+              <span>Flexbox &amp; Grid</span>
+              <span>Responsive UI</span>
+            </div>
+          </article>
+
+          <article class="project-card glow-box" data-project="vanisetu" role="button" tabindex="0" aria-label="Inspect VaniSetu — Live Translation Studio">
+            <div class="project-top">
+              <span class="project-cat">Web &amp; Apps · Multilingual Studio</span>
+              <span class="project-arrow" aria-hidden="true">↗</span>
+            </div>
+            <h3>VaniSetu — Live Translation Studio</h3>
+            <p>Real-time speech, camera/image OCR, bidirectional live call translator, and 180° flippable face-to-face split-screen studio supporting 496 languages.</p>
+            <div class="project-tags">
+              <span>HTML5</span>
+              <span>Tailwind CSS</span>
+              <span>JavaScript</span>
+              <span>Tesseract.js</span>
+              <span>Web Speech API</span>
+            </div>
+          </article>
+
+          <article class="project-card glow-box" data-project="chamcham" role="button" tabindex="0" aria-label="Inspect ChamCham — 19th Birthday Interactive">
+            <div class="project-top">
+              <span class="project-cat">Web &amp; Apps · Interactive Experience</span>
+              <span class="project-arrow" aria-hidden="true">↗</span>
+            </div>
+            <h3>ChamCham — 19th Birthday Interactive</h3>
+            <p>Mobile-first interactive celebration web app featuring a CSS 3D sliceable birthday cake, Canvas fireworks engine, Web Audio chimes, and touch-swipe memory lightbox.</p>
+            <div class="project-tags">
+              <span>HTML5</span>
+              <span>CSS3 3D</span>
+              <span>JavaScript</span>
+              <span>HTML5 Canvas</span>
+              <span>Web Audio API</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 / Education & Milestones — Zig-Zag Lightning Journey -->
+    <section class="journey-section" id="journey">
+      <div class="section-header reveal">
+        <div>
+          <div class="journey-eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            04 / EDUCATION &amp; MILESTONES
+          </div>
+          <h2 class="section-title">Journey</h2>
+        </div>
+        <div class="header-right">
+          <p class="section-subtitle">Academic foundation, hackathon sprints, and AI workshops.</p>
+          <div class="lightning-controls" role="group" aria-label="Lightning travel mode">
+            <button class="mode-btn active" data-mode="simultaneous" type="button">⚡ Simultaneous</button>
+            <button class="mode-btn" data-mode="cascade" type="button">Cascade</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="zigzag-stage reveal" id="zigzag-stage">
+        <canvas id="lightning-canvas" aria-hidden="true"></canvas>
+
+        <!-- Node 1: Left -->
+        <div class="milestone-row" data-side="left" data-accent="cyan" data-step="0">
+          <article class="milestone-card">
+            <div class="card-meta">
+              <span class="status-pill"><span class="pill-dot"></span>2026 — ADMISSION</span>
+              <span class="node-index">NODE // 01</span>
+            </div>
+            <h3 class="card-title">B.Tech CSE (Cyber Security)</h3>
+            <p class="card-org">K.R. Mangalam University · Gurgaon</p>
+            <p class="card-desc">
+              Began undergraduate engineering studies in Cyber Security—building a foundation in programming, Linux environments, computer networks, and defensive software fundamentals through coursework and labs.
+            </p>
+            <div class="card-tags">
+              <span class="tech-tag">Computer Networks</span>
+              <span class="tech-tag">Linux</span>
+              <span class="tech-tag">Cyber Security</span>
+            </div>
+            <span class="anchor-node" data-anchor="0" aria-hidden="true"></span>
+          </article>
+        </div>
+
+        <!-- Node 2: Right -->
+        <div class="milestone-row" data-side="right" data-accent="violet" data-step="1">
+          <article class="milestone-card">
+            <div class="card-meta">
+              <span class="status-pill"><span class="pill-dot"></span>19–20 NOV 2026</span>
+              <span class="node-index">NODE // 02</span>
+            </div>
+            <h3 class="card-title">Arambhthon Hackathon</h3>
+            <p class="card-org">Student Hackathon · 2-Day Build Sprint</p>
+            <p class="card-desc">
+              Participated in a two-day hackathon focused on rapid ideation and prototyping under tight deadlines—turning problem statements into working interfaces and pitching live with teammates.
+            </p>
+            <div class="card-tags">
+              <span class="tech-tag">Hackathon</span>
+              <span class="tech-tag">Rapid Prototyping</span>
+              <span class="tech-tag">Team Build</span>
+            </div>
+            <span class="anchor-node" data-anchor="1" aria-hidden="true"></span>
+          </article>
+        </div>
+
+        <!-- Node 3: Left -->
+        <div class="milestone-row" data-side="left" data-accent="cyan" data-step="2">
+          <article class="milestone-card">
+            <div class="card-meta">
+              <span class="status-pill"><span class="pill-dot"></span>27 DEC 2026</span>
+              <span class="node-index">NODE // 03</span>
+            </div>
+            <h3 class="card-title">be10x AI Tools Workshop</h3>
+            <p class="card-org">be10x · Live AI Productivity Session</p>
+            <p class="card-desc">
+              Attended a practical workshop covering AI-assisted workflows for coding support, structured research, automation, and everyday engineering productivity.
+            </p>
+            <div class="card-tags">
+              <span class="tech-tag">AI Tools</span>
+              <span class="tech-tag">Automation</span>
+              <span class="tech-tag">Productivity</span>
+            </div>
+            <span class="anchor-node" data-anchor="2" aria-hidden="true"></span>
+          </article>
+        </div>
+
+        <!-- Node 4: Right -->
+        <div class="milestone-row" data-side="right" data-accent="violet" data-step="3">
+          <article class="milestone-card">
+            <div class="card-meta">
+              <span class="status-pill"><span class="pill-dot"></span>28 DEC 2026</span>
+              <span class="node-index">NODE // 04</span>
+            </div>
+            <h3 class="card-title">Outskill AI Workshop</h3>
+            <p class="card-org">Outskill · Applied Generative AI</p>
+            <p class="card-desc">
+              Joined a hands-on session exploring generative AI tooling, prompt engineering patterns, and applied workflows for accelerating modern software and web builds.
+            </p>
+            <div class="card-tags">
+              <span class="tech-tag">Generative AI</span>
+              <span class="tech-tag">Prompt Engineering</span>
+              <span class="tech-tag">Workflows</span>
+            </div>
+            <span class="anchor-node" data-anchor="3" aria-hidden="true"></span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 / Contact -->
+    <section id="contact">
+      <div class="wrap">
+        <div class="contact-panel glow-box reveal">
+          <div>
+            <div class="mono">05 / Say hello</div>
+            <h2>Have an idea?<br /><span class="gradient">Let's connect.</span></h2>
+            <p>Always open to discussing security projects, hackathons, or collaborative software builds. Reach out through any of the channels here.</p>
+            <button class="button glow-btn" id="copyEmailBtn" type="button">Copy Email Address</button>
+          </div>
+
+          <div class="contact-details">
+            <a class="contact-link glow-box" href="mailto:saksham.ahj2007@gmail.com">
+              <span>Email</span>
+              <b>saksham.ahj2007@gmail.com ↗</b>
+            </a>
+            <a class="contact-link glow-box" href="https://www.linkedin.com/in/saksham-jha-b56880431/" rel="noopener noreferrer" target="_blank">
+              <span>LinkedIn</span>
+              <b>saksham-jha-b56880431 ↗</b>
+            </a>
+            <a class="contact-link glow-box" href="https://github.com/sakshamahj2007-ux" rel="noopener noreferrer" target="_blank">
+              <span>GitHub</span>
+              <b>sakshamahj2007-ux ↗</b>
+            </a>
+            <div class="contact-link glow-box">
+              <span>Location</span>
+              <b>Gurgaon, Haryana, India</b>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© <span id="year"></span> Saksham Jha. — Understand the system first, then secure it.</span>
+      <a href="#home">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Project Details Modal -->
+  <div aria-hidden="true" class="modal-backdrop" id="projectModal">
+    <div aria-labelledby="modalTitle" aria-modal="true" class="modal-box glow-box" role="dialog">
+      <div class="modal-header">
+        <span class="modal-cat" id="modalCat">Web &amp; Apps</span>
+        <button aria-label="Close project details" class="modal-close-icon glow-btn" id="modalCloseTop" type="button">✕</button>
+      </div>
+      <h3 id="modalTitle">Project Title</h3>
+      <p class="modal-desc" id="modalDesc"></p>
+
+      <div class="modal-section-label">KEY HIGHLIGHTS</div>
+      <ul class="modal-highlights" id="modalHighlights"></ul>
+
+      <div class="modal-section-label">TECH STACK</div>
+      <div class="modal-stack" id="modalStack"></div>
+
+      <div class="modal-actions">
+        <a class="modal-primary-btn glow-btn" href="#" id="modalLiveLink" rel="noopener noreferrer" target="_blank">Live Website ↗</a>
+        <a class="modal-secondary-btn glow-btn" href="#" id="modalRepoLink" rel="noopener noreferrer" target="_blank">View Source on GitHub ↗</a>
+        <button class="modal-text-btn" id="modalCloseBottom" type="button">Close</button>
+      </div>
+      <p class="modal-live-note" id="modalLiveNote" hidden></p>
+    </div>
+  </div>
+
+  <!-- Quick Jump Command Modal -->
+  <div aria-hidden="true" class="modal-backdrop" id="quickJumpModal">
+    <div aria-label="Quick Jump Navigation" aria-modal="true" class="modal-box jump-box glow-box" role="dialog">
+      <div class="jump-search-wrap">
+        <span class="mono">QUICK JUMP</span>
+        <input aria-label="Filter sections and actions" autocomplete="off" id="jumpInput" placeholder="Jump to section, project, or action..." type="text" />
+        <button aria-label="Close quick jump" class="modal-close-icon" id="jumpCloseBtn" type="button">Esc</button>
+      </div>
+      <ul class="jump-list" id="jumpList">
+        <li><button data-action="scroll" data-target="#about" type="button"><span>01 · About Me</span><kbd>Section</kbd></button></li>
+        <li><button data-action="scroll" data-target="#skills" type="button"><span>02 · Skills &amp; Interests</span><kbd>Section</kbd></button></li>
+        <li><button data-action="scroll" data-target="#projects" type="button"><span>03 · Projects &amp; Builds</span><kbd>Section</kbd></button></li>
+        <li><button data-action="scroll" data-target="#journey" type="button"><span>04 · Education &amp; Journey</span><kbd>Section</kbd></button></li>
+        <li><button data-action="scroll" data-target="#contact" type="button"><span>05 · Contact &amp; Links</span><kbd>Section</kbd></button></li>
+        <li><button data-action="project" data-target="chrysalis" type="button"><span>Inspect: Chrysalis — Focus Timer App</span><kbd>Project</kbd></button></li>
+        <li><button data-action="project" data-target="levelpage" type="button"><span>Inspect: LevelPage (AccessAble AI)</span><kbd>Project</kbd></button></li>
+        <li><button data-action="project" data-target="fashionista" type="button"><span>Inspect: FASHIONISTA — Store UI</span><kbd>Project</kbd></button></li>
+        <li><button data-action="project" data-target="vanisetu" type="button"><span>Inspect: VaniSetu — Live Translation Studio</span><kbd>Project</kbd></button></li>
+        <li><button data-action="project" data-target="chamcham" type="button"><span>Inspect: ChamCham — 19th Birthday Interactive</span><kbd>Project</kbd></button></li>
+        <li><button data-action="copy-email" type="button"><span>Copy Email (saksham.ahj2007@gmail.com)</span><kbd>Action</kbd></button></li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>
